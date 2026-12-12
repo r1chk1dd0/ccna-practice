@@ -8,6 +8,6 @@
 // Leave both empty for offline mode: local name profiles in this browser
 // only, no accounts, nothing leaves the device.
 window.CCNA_CONFIG = {
-  SUPABASE_URL: "",        // e.g. "https://abcdefghijkl.supabase.co"
-  SUPABASE_ANON_KEY: "",   // e.g. "eyJhbGciOi..."
+  SUPABASE_URL: "https://qckunvkbbtkmhbxbbuyc.supabase.co",        // e.g. "https://abcdefghijkl.supabase.co"
+  SUPABASE_ANON_KEY: "sb_publishable_uebum7yYSUZkfermkU4omw_I9oljxVM",   // e.g. "eyJhbGciOi..."
 };
