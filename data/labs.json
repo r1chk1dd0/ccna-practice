@@ -1,0 +1,392 @@
+[
+ {
+  "id": 1,
+  "title": "Practice 01",
+  "org": "Northbridge College",
+  "prefix": "NC",
+  "suggestedMinutes": 60,
+  "totalMarks": 100,
+  "parentNetwork": "192.168.24.0/24",
+  "lan1Hosts": 110,
+  "lan2Hosts": 55,
+  "devices": {
+   "pcA": "NC-PC-A",
+   "pcB": "NC-PC-B",
+   "switch": "NC-S1",
+   "router": "NC-R1"
+  },
+  "links": [
+   {
+    "a": "NC-PC-A",
+    "aPort": "Fa0",
+    "b": "NC-S1",
+    "bPort": "Fa0/6"
+   },
+   {
+    "a": "NC-S1",
+    "aPort": "Fa0/5",
+    "b": "NC-R1",
+    "bPort": "G0/0/1"
+   },
+   {
+    "a": "NC-R1",
+    "aPort": "G0/0/0",
+    "b": "NC-PC-B",
+    "bPort": "Fa0"
+   }
+  ],
+  "switchActivePorts": [
+   "Fa0/5",
+   "Fa0/6"
+  ],
+  "security": {
+   "enableSecret": "NCEnable!26",
+   "consolePassword": "NCC0nsole!26",
+   "minPasswordLength": 10,
+   "domain": "nc.example",
+   "sshUsername": "ncadmin",
+   "sshSecret": "NCSsh!2026x",
+   "rsaModulus": 1024
+  },
+  "parts": [
+   {
+    "n": 1,
+    "title": "Assemble the network",
+    "marks": 15
+   },
+   {
+    "n": 2,
+    "title": "Design the IPv4 addressing",
+    "marks": 20
+   },
+   {
+    "n": 3,
+    "title": "Basic configuration",
+    "marks": 25
+   },
+   {
+    "n": 4,
+    "title": "Device security",
+    "marks": 30
+   },
+   {
+    "n": 5,
+    "title": "Hosts and testing",
+    "marks": 10
+   }
+  ],
+  "sourcePdf": "01_student.pdf"
+ },
+ {
+  "id": 2,
+  "title": "Practice 02",
+  "org": "Westfield Medical Centre",
+  "prefix": "WM",
+  "suggestedMinutes": 60,
+  "totalMarks": 100,
+  "parentNetwork": "172.16.45.0/24",
+  "lan1Hosts": 90,
+  "lan2Hosts": 45,
+  "devices": {
+   "pcA": "WM-PC-A",
+   "pcB": "WM-PC-B",
+   "switch": "WM-S1",
+   "router": "WM-R1"
+  },
+  "links": [
+   {
+    "a": "WM-PC-A",
+    "aPort": "Fa0",
+    "b": "WM-S1",
+    "bPort": "Fa0/8"
+   },
+   {
+    "a": "WM-S1",
+    "aPort": "Fa0/7",
+    "b": "WM-R1",
+    "bPort": "G0/0/1"
+   },
+   {
+    "a": "WM-R1",
+    "aPort": "G0/0/0",
+    "b": "WM-PC-B",
+    "bPort": "Fa0"
+   }
+  ],
+  "switchActivePorts": [
+   "Fa0/7",
+   "Fa0/8"
+  ],
+  "security": {
+   "enableSecret": "WMEnable!26",
+   "consolePassword": "WMC0nsole!26",
+   "minPasswordLength": 10,
+   "domain": "wm.example",
+   "sshUsername": "wmadmin",
+   "sshSecret": "WMSsh!2026x",
+   "rsaModulus": 1024
+  },
+  "parts": [
+   {
+    "n": 1,
+    "title": "Assemble the network",
+    "marks": 15
+   },
+   {
+    "n": 2,
+    "title": "Design the IPv4 addressing",
+    "marks": 20
+   },
+   {
+    "n": 3,
+    "title": "Basic configuration",
+    "marks": 25
+   },
+   {
+    "n": 4,
+    "title": "Device security",
+    "marks": 30
+   },
+   {
+    "n": 5,
+    "title": "Hosts and testing",
+    "marks": 10
+   }
+  ],
+  "sourcePdf": "02_student.pdf"
+ },
+ {
+  "id": 3,
+  "title": "Practice 03",
+  "org": "Harbour Logistics",
+  "prefix": "HL",
+  "suggestedMinutes": 60,
+  "totalMarks": 100,
+  "parentNetwork": "10.40.12.0/24",
+  "lan1Hosts": 120,
+  "lan2Hosts": 60,
+  "devices": {
+   "pcA": "HL-PC-A",
+   "pcB": "HL-PC-B",
+   "switch": "HL-S1",
+   "router": "HL-R1"
+  },
+  "links": [
+   {
+    "a": "HL-PC-A",
+    "aPort": "Fa0",
+    "b": "HL-S1",
+    "bPort": "Fa0/10"
+   },
+   {
+    "a": "HL-S1",
+    "aPort": "Fa0/9",
+    "b": "HL-R1",
+    "bPort": "G0/0/1"
+   },
+   {
+    "a": "HL-R1",
+    "aPort": "G0/0/0",
+    "b": "HL-PC-B",
+    "bPort": "Fa0"
+   }
+  ],
+  "switchActivePorts": [
+   "Fa0/9",
+   "Fa0/10"
+  ],
+  "security": {
+   "enableSecret": "HLEnable!26",
+   "consolePassword": "HLC0nsole!26",
+   "minPasswordLength": 10,
+   "domain": "hl.example",
+   "sshUsername": "hladmin",
+   "sshSecret": "HLSsh!2026x",
+   "rsaModulus": 1024
+  },
+  "parts": [
+   {
+    "n": 1,
+    "title": "Assemble the network",
+    "marks": 15
+   },
+   {
+    "n": 2,
+    "title": "Design the IPv4 addressing",
+    "marks": 20
+   },
+   {
+    "n": 3,
+    "title": "Basic configuration",
+    "marks": 25
+   },
+   {
+    "n": 4,
+    "title": "Device security",
+    "marks": 30
+   },
+   {
+    "n": 5,
+    "title": "Hosts and testing",
+    "marks": 10
+   }
+  ],
+  "sourcePdf": "03_student.pdf"
+ },
+ {
+  "id": 4,
+  "title": "Practice 04",
+  "org": "Greenfield Library",
+  "prefix": "GL",
+  "suggestedMinutes": 60,
+  "totalMarks": 100,
+  "parentNetwork": "192.168.83.0/24",
+  "lan1Hosts": 75,
+  "lan2Hosts": 35,
+  "devices": {
+   "pcA": "GL-PC-A",
+   "pcB": "GL-PC-B",
+   "switch": "GL-S1",
+   "router": "GL-R1"
+  },
+  "links": [
+   {
+    "a": "GL-PC-A",
+    "aPort": "Fa0",
+    "b": "GL-S1",
+    "bPort": "Fa0/12"
+   },
+   {
+    "a": "GL-S1",
+    "aPort": "Fa0/11",
+    "b": "GL-R1",
+    "bPort": "G0/0/1"
+   },
+   {
+    "a": "GL-R1",
+    "aPort": "G0/0/0",
+    "b": "GL-PC-B",
+    "bPort": "Fa0"
+   }
+  ],
+  "switchActivePorts": [
+   "Fa0/11",
+   "Fa0/12"
+  ],
+  "security": {
+   "enableSecret": "GLEnable!26",
+   "consolePassword": "GLC0nsole!26",
+   "minPasswordLength": 10,
+   "domain": "gl.example",
+   "sshUsername": "gladmin",
+   "sshSecret": "GLSsh!2026x",
+   "rsaModulus": 1024
+  },
+  "parts": [
+   {
+    "n": 1,
+    "title": "Assemble the network",
+    "marks": 15
+   },
+   {
+    "n": 2,
+    "title": "Design the IPv4 addressing",
+    "marks": 20
+   },
+   {
+    "n": 3,
+    "title": "Basic configuration",
+    "marks": 25
+   },
+   {
+    "n": 4,
+    "title": "Device security",
+    "marks": 30
+   },
+   {
+    "n": 5,
+    "title": "Hosts and testing",
+    "marks": 10
+   }
+  ],
+  "sourcePdf": "04_student.pdf"
+ },
+ {
+  "id": 5,
+  "title": "Practice 05",
+  "org": "Summit Engineering",
+  "prefix": "SE",
+  "suggestedMinutes": 60,
+  "totalMarks": 100,
+  "parentNetwork": "172.20.68.0/24",
+  "lan1Hosts": 105,
+  "lan2Hosts": 48,
+  "devices": {
+   "pcA": "SE-PC-A",
+   "pcB": "SE-PC-B",
+   "switch": "SE-S1",
+   "router": "SE-R1"
+  },
+  "links": [
+   {
+    "a": "SE-PC-A",
+    "aPort": "Fa0",
+    "b": "SE-S1",
+    "bPort": "Fa0/14"
+   },
+   {
+    "a": "SE-S1",
+    "aPort": "Fa0/13",
+    "b": "SE-R1",
+    "bPort": "G0/0/1"
+   },
+   {
+    "a": "SE-R1",
+    "aPort": "G0/0/0",
+    "b": "SE-PC-B",
+    "bPort": "Fa0"
+   }
+  ],
+  "switchActivePorts": [
+   "Fa0/13",
+   "Fa0/14"
+  ],
+  "security": {
+   "enableSecret": "SEEnable!26",
+   "consolePassword": "SEC0nsole!26",
+   "minPasswordLength": 10,
+   "domain": "se.example",
+   "sshUsername": "seadmin",
+   "sshSecret": "SESsh!2026x",
+   "rsaModulus": 1024
+  },
+  "parts": [
+   {
+    "n": 1,
+    "title": "Assemble the network",
+    "marks": 15
+   },
+   {
+    "n": 2,
+    "title": "Design the IPv4 addressing",
+    "marks": 20
+   },
+   {
+    "n": 3,
+    "title": "Basic configuration",
+    "marks": 25
+   },
+   {
+    "n": 4,
+    "title": "Device security",
+    "marks": 30
+   },
+   {
+    "n": 5,
+    "title": "Hosts and testing",
+    "marks": 10
+   }
+  ],
+  "sourcePdf": "05_student.pdf"
+ }
+]

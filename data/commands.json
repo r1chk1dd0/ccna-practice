@@ -1,0 +1,364 @@
+{
+ "commands": [
+  {
+   "command": "enable",
+   "category": "Modes and navigation",
+   "mode": "User EXEC",
+   "prompt": "Switch>",
+   "does": "Enter privileged EXEC mode, which allows configuration and management commands.",
+   "example": "enable",
+   "notes": "The device may ask for the enable secret password. The characters are not shown as you type."
+  },
+  {
+   "command": "disable",
+   "category": "Modes and navigation",
+   "mode": "Privileged EXEC",
+   "prompt": "Switch#",
+   "does": "Return from privileged EXEC mode to user EXEC mode.",
+   "example": "disable",
+   "notes": "Use exit to log out completely."
+  },
+  {
+   "command": "exit",
+   "category": "Modes and navigation",
+   "mode": "Any mode",
+   "prompt": "Switch(config)#",
+   "does": "Move back one mode level. In user EXEC mode, exit logs you out.",
+   "example": "exit",
+   "notes": "You may need to type exit several times to log out."
+  },
+  {
+   "command": "end",
+   "category": "Modes and navigation",
+   "mode": "Configuration modes",
+   "prompt": "Switch(config-if)#",
+   "does": "Return directly to privileged EXEC mode from any configuration mode.",
+   "example": "end",
+   "notes": "A quick way out of configuration modes."
+  },
+  {
+   "command": "configure terminal",
+   "category": "Modes and navigation",
+   "mode": "Privileged EXEC",
+   "prompt": "Switch#",
+   "does": "Enter global configuration mode, where device settings are changed.",
+   "example": "configure terminal",
+   "notes": "Short form: conf t. The prompt changes to (config)#."
+  },
+  {
+   "command": "? (help)",
+   "category": "Modes and navigation",
+   "mode": "Any mode",
+   "prompt": "Switch#",
+   "does": "Show the commands available at the current point.",
+   "example": "show ?",
+   "notes": "Type ? after a word and IOS lists the possible next words."
+  },
+  {
+   "command": "Tab (finish word)",
+   "category": "Modes and navigation",
+   "mode": "Any mode",
+   "prompt": "Switch#",
+   "does": "Complete a partially typed command or keyword, for example conf + Tab.",
+   "example": "conf<Tab>",
+   "notes": "The Tab key is to the left of Q. It reduces typing errors."
+  },
+  {
+   "command": "Up arrow (old command)",
+   "category": "Modes and navigation",
+   "mode": "Any mode",
+   "prompt": "Switch#",
+   "does": "Recall the previous command from the history.",
+   "example": "<Up arrow>",
+   "notes": "Press the up arrow repeatedly for older commands."
+  },
+  {
+   "command": "no ... (undo)",
+   "category": "Modes and navigation",
+   "mode": "Configuration modes",
+   "prompt": "Switch(config)#",
+   "does": "Reverse a command by placing no before it.",
+   "example": "no shutdown",
+   "notes": "For example, shutdown disables an interface and no shutdown enables it."
+  },
+  {
+   "command": "hostname",
+   "category": "Names and messages",
+   "mode": "Global configuration",
+   "prompt": "Switch(config)#",
+   "does": "Set the device name, which appears in the command prompt.",
+   "example": "hostname NC-S1",
+   "notes": "The name cannot contain spaces. SSH requires a hostname to be set."
+  },
+  {
+   "command": "banner motd",
+   "category": "Names and messages",
+   "mode": "Global configuration",
+   "prompt": "Switch(config)#",
+   "does": "Set the message shown to users when they log in.",
+   "example": "banner motd #Allowed users only.#",
+   "notes": "The # character starts and ends the message. Do not use # inside the message."
+  },
+  {
+   "command": "interface gigabitethernet0/0/1",
+   "category": "Interfaces and IP",
+   "mode": "Global configuration",
+   "prompt": "Router(config)#",
+   "does": "Select router interface GigabitEthernet0/0/1 for configuration.",
+   "example": "interface gigabitethernet0/0/1",
+   "notes": "The prompt changes to (config-if)#. Short form: int g0/0/1."
+  },
+  {
+   "command": "interface vlan1",
+   "category": "Interfaces and IP",
+   "mode": "Global configuration",
+   "prompt": "Switch(config)#",
+   "does": "Select the switch virtual interface (SVI) for VLAN 1, which holds the switch management IP address.",
+   "example": "interface vlan1",
+   "notes": "An SVI is a logical interface, not a physical port."
+  },
+  {
+   "command": "interface range fastethernet0/1-4",
+   "category": "Interfaces and IP",
+   "mode": "Global configuration",
+   "prompt": "Switch(config)#",
+   "does": "Select several switch ports at once so the same settings apply to all of them.",
+   "example": "interface range fastethernet0/1-4",
+   "notes": "Useful for shutting down unused ports quickly."
+  },
+  {
+   "command": "ip address",
+   "category": "Interfaces and IP",
+   "mode": "Interface configuration",
+   "prompt": "Router(config-if)#",
+   "does": "Assign an IP address and subnet mask to an interface.",
+   "example": "ip address 192.168.24.1 255.255.255.128",
+   "notes": "Enter the IP address first, then the mask. Check the mask carefully."
+  },
+  {
+   "command": "ip default-gateway",
+   "category": "Interfaces and IP",
+   "mode": "Global configuration",
+   "prompt": "Switch(config)#",
+   "does": "Set the default gateway for the switch, used to reach other networks.",
+   "example": "ip default-gateway 192.168.24.1",
+   "notes": "The switch needs this to reply to devices on other LANs."
+  },
+  {
+   "command": "description",
+   "category": "Interfaces and IP",
+   "mode": "Interface configuration",
+   "prompt": "Router(config-if)#",
+   "does": "Add a text note to an interface for documentation.",
+   "example": "description LAN 1 to NC-S1",
+   "notes": "It does not affect traffic. It helps administrators identify the connection."
+  },
+  {
+   "command": "no shutdown",
+   "category": "Interfaces and IP",
+   "mode": "Interface configuration",
+   "prompt": "Router(config-if)#",
+   "does": "Enable an interface.",
+   "example": "no shutdown",
+   "notes": "Router interfaces are shut down by default, so this step is essential."
+  },
+  {
+   "command": "shutdown",
+   "category": "Interfaces and IP",
+   "mode": "Interface configuration",
+   "prompt": "Switch(config-if)#",
+   "does": "Disable an interface.",
+   "example": "shutdown",
+   "notes": "Shut down unused switch ports so nobody can connect through them."
+  },
+  {
+   "command": "enable secret",
+   "category": "Passwords and security",
+   "mode": "Global configuration",
+   "prompt": "Switch(config)#",
+   "does": "Set the password for privileged EXEC mode. It is stored in encrypted form.",
+   "example": "enable secret NCEnable!26",
+   "notes": "Passwords are case-sensitive."
+  },
+  {
+   "command": "security passwords min-length",
+   "category": "Passwords and security",
+   "mode": "Global configuration",
+   "prompt": "Switch(config)#",
+   "does": "Set the minimum length for passwords on the device.",
+   "example": "security passwords min-length 10",
+   "notes": "Passwords shorter than this will be rejected. Configure it before setting other passwords."
+  },
+  {
+   "command": "service password-encryption",
+   "category": "Passwords and security",
+   "mode": "Global configuration",
+   "prompt": "Switch(config)#",
+   "does": "Encrypt plain-text passwords in the configuration so they cannot be read directly.",
+   "example": "service password-encryption",
+   "notes": "This applies weak encryption to passwords that would otherwise be readable."
+  },
+  {
+   "command": "line console 0",
+   "category": "Passwords and security",
+   "mode": "Global configuration",
+   "prompt": "Switch(config)#",
+   "does": "Enter configuration mode for the console line, used for direct local access.",
+   "example": "line console 0",
+   "notes": "The prompt changes to (config-line)#."
+  },
+  {
+   "command": "line vty 0 4",
+   "category": "Passwords and security",
+   "mode": "Global configuration",
+   "prompt": "Router(config)#",
+   "does": "Enter configuration mode for virtual terminal lines 0 to 4, used for remote access.",
+   "example": "line vty 0 4",
+   "notes": "VTY lines are used for SSH (and Telnet) connections."
+  },
+  {
+   "command": "password",
+   "category": "Passwords and security",
+   "mode": "Line configuration",
+   "prompt": "Switch(config-line)#",
+   "does": "Set the password for the current line.",
+   "example": "password NCC0nsole!26",
+   "notes": "You must also configure login, otherwise the password is not used."
+  },
+  {
+   "command": "login",
+   "category": "Passwords and security",
+   "mode": "Line configuration",
+   "prompt": "Switch(config-line)#",
+   "does": "Require the line password when a user connects.",
+   "example": "login",
+   "notes": "Use this on the console line. For SSH, use login local instead."
+  },
+  {
+   "command": "login local",
+   "category": "Passwords and security",
+   "mode": "Line configuration",
+   "prompt": "Router(config-line)#",
+   "does": "Authenticate users against usernames and passwords configured on the device.",
+   "example": "login local",
+   "notes": "Use this on VTY lines for SSH access."
+  },
+  {
+   "command": "transport input ssh",
+   "category": "Passwords and security",
+   "mode": "Line configuration",
+   "prompt": "Router(config-line)#",
+   "does": "Allow only SSH on the VTY lines and block Telnet.",
+   "example": "transport input ssh",
+   "notes": "Telnet is unencrypted; SSH encrypts the session."
+  },
+  {
+   "command": "ip domain-name",
+   "category": "SSH set-up",
+   "mode": "Global configuration",
+   "prompt": "Router(config)#",
+   "does": "Set the domain name of the device.",
+   "example": "ip domain-name nc.example",
+   "notes": "SSH keys are generated from the hostname plus the domain name, so set the hostname first."
+  },
+  {
+   "command": "crypto key generate rsa modulus",
+   "category": "SSH set-up",
+   "mode": "Global configuration",
+   "prompt": "Router(config)#",
+   "does": "Generate the RSA keys SSH needs to encrypt the session.",
+   "example": "crypto key generate rsa modulus 1024",
+   "notes": "Wait for the device to finish. A larger modulus gives stronger keys."
+  },
+  {
+   "command": "username secret",
+   "category": "SSH set-up",
+   "mode": "Global configuration",
+   "prompt": "Router(config)#",
+   "does": "Create a local user account with an encrypted password, for example for SSH login.",
+   "example": "username ncadmin secret NCSsh!2026x",
+   "notes": "Using secret stores the password in encrypted form."
+  },
+  {
+   "command": "copy running-config startup-config",
+   "category": "Save and check",
+   "mode": "Privileged EXEC",
+   "prompt": "Switch#",
+   "does": "Save the current configuration so it is kept after a restart.",
+   "example": "copy running-config startup-config",
+   "notes": "Press Enter to confirm the filename and look for [OK]."
+  },
+  {
+   "command": "show running-config",
+   "category": "Save and check",
+   "mode": "Privileged EXEC",
+   "prompt": "Switch#",
+   "does": "Display the active configuration in memory.",
+   "example": "show running-config",
+   "notes": "Press Space for more output or Q to stop. Use it to check passwords and settings."
+  },
+  {
+   "command": "show ip interface brief",
+   "category": "Save and check",
+   "mode": "Privileged EXEC",
+   "prompt": "Router#",
+   "does": "Display a summary of interfaces with their IP addresses and status.",
+   "example": "show ip interface brief",
+   "notes": "Up/up means the interface is working. Administratively down means it is shut down."
+  },
+  {
+   "command": "show ip route",
+   "category": "Save and check",
+   "mode": "Privileged EXEC",
+   "prompt": "Router#",
+   "does": "Display the routing table: the paths the router knows to other networks.",
+   "example": "show ip route",
+   "notes": "C marks a directly connected network. Check that both LANs are listed."
+  },
+  {
+   "command": "show vlan brief",
+   "category": "Save and check",
+   "mode": "Privileged EXEC",
+   "prompt": "Switch#",
+   "does": "Display the VLANs on the switch and the ports assigned to each one.",
+   "example": "show vlan brief",
+   "notes": "Check that the expected ports are in VLAN 1."
+  },
+  {
+   "command": "ping (IOS)",
+   "category": "Test from device or PC",
+   "mode": "Privileged EXEC",
+   "prompt": "Router#",
+   "does": "Test connectivity to an IP address from the device. Replies confirm the destination is reachable.",
+   "example": "ping 192.168.24.126",
+   "notes": "! means a reply was received. . means no reply."
+  },
+  {
+   "command": "ping (PC)",
+   "category": "Test from device or PC",
+   "mode": "PC Command Prompt",
+   "prompt": "C:\\>",
+   "does": "Test connectivity to an IP address from a PC. Replies confirm the destination is reachable.",
+   "example": "ping 192.168.24.1",
+   "notes": "Ping the local gateway first, then a device on the remote LAN."
+  },
+  {
+   "command": "ssh -l",
+   "category": "Test from device or PC",
+   "mode": "PC Command Prompt",
+   "prompt": "C:\\>",
+   "does": "Connect to a device using SSH. The -l option specifies the username.",
+   "example": "ssh -l ncadmin 192.168.24.1",
+   "notes": "You are then asked for the password, which is not shown as you type."
+  },
+  {
+   "command": "telnet",
+   "category": "Test from device or PC",
+   "mode": "PC Command Prompt",
+   "prompt": "C:\\>",
+   "does": "Connect to a device using Telnet, an older remote-access protocol without encryption.",
+   "example": "telnet 192.168.24.1",
+   "notes": "In these labs Telnet must fail, because only SSH is allowed."
+  }
+ ]
+}

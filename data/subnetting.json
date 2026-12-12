@@ -1,0 +1,168 @@
+{
+ "intro": "A network connects computers. An IP address is a number for a device. A subnet is a small part of a big network. You split a big network into subnets. Each LAN gets one subnet. A LAN is a small network in one place. A host is a device with an IP address. A router connects subnets. The gateway is the router address used to leave the local network.",
+ "method": [
+  {
+   "title": "Step 1: Count hosts",
+   "body": "Write hosts you need.\n\nExample: LAN needs 110 hosts.\n\nA host is a device with an IP address."
+  },
+  {
+   "title": "Step 2: Find host bits",
+   "body": "Use this rule: usable hosts = 2^h - 2.\n\nh means host bits. A bit is 0 or 1.\n\nWhy -2? Two addresses are special. Network address and broadcast address.\n\nFind smallest h. 2^h - 2 must be big enough."
+  },
+  {
+   "title": "Step 3: Find prefix and mask",
+   "body": "Prefix = 32 - h.\n\nPrefix looks like /25.\n\nMask is the long form. /25 mask is 255.255.255.128.\n\nMask shows network part of address."
+  },
+  {
+   "title": "Step 4: Find block size",
+   "body": "Block size = 256 - last mask number.\n\nExample: mask ends .128. Block size = 256 - 128 = 128.\n\nBlock size means number of addresses in subnet."
+  },
+  {
+   "title": "Step 5: Write 4 key addresses",
+   "body": "**Network address** = first address. Name of subnet.\n\n**First usable** = network + 1.\n\n**Last usable** = broadcast - 1.\n\n**Broadcast address** = last address. It talks to all hosts.\n\nDo not give network or broadcast to devices."
+  },
+  {
+   "title": "Step 6: Start next subnet",
+   "body": "Next subnet starts after broadcast address.\n\nExample: broadcast is .127. Next subnet starts at .128.\n\nNo gap. No overlap. Overlap means same address two times."
+  },
+  {
+   "title": "Step 7: Give addresses to devices",
+   "body": "In these labs, use this plan:\n\n- Router: first usable address.\n- Switch: second usable address.\n- PC: last usable address.\n\nGateway for PC is router in same LAN."
+  }
+ ],
+ "table": {
+  "headers": [
+   "Prefix",
+   "Mask",
+   "Block size",
+   "Usable hosts"
+  ],
+  "rows": [
+   [
+    "/24",
+    "255.255.255.0",
+    "256",
+    "254"
+   ],
+   [
+    "/25",
+    "255.255.255.128",
+    "128",
+    "126"
+   ],
+   [
+    "/26",
+    "255.255.255.192",
+    "64",
+    "62"
+   ],
+   [
+    "/27",
+    "255.255.255.224",
+    "32",
+    "30"
+   ],
+   [
+    "/28",
+    "255.255.255.240",
+    "16",
+    "14"
+   ],
+   [
+    "/29",
+    "255.255.255.248",
+    "8",
+    "6"
+   ],
+   [
+    "/30",
+    "255.255.255.252",
+    "4",
+    "2"
+   ]
+  ]
+ },
+ "examples": [
+  {
+   "title": "Lab 01 LAN 1 - 110 hosts",
+   "lines": [
+    "Big network: 192.168.24.0/24.",
+    "Hosts needed: 110.",
+    "Try h = 6: 2^6 - 2 = 62. Too small.",
+    "Try h = 7: 2^7 - 2 = 126. Enough.",
+    "Prefix = 32 - 7 = /25.",
+    "Mask = 255.255.255.128.",
+    "Block size = 256 - 128 = 128.",
+    "Network address: 192.168.24.0.",
+    "First usable: 192.168.24.1.",
+    "Last usable: 192.168.24.126.",
+    "Broadcast: 192.168.24.127.",
+    "Router NC-R1: 192.168.24.1. Switch NC-S1: 192.168.24.2. PC NC-PC-A: 192.168.24.126."
+   ]
+  },
+  {
+   "title": "Lab 01 LAN 2 - 55 hosts",
+   "lines": [
+    "Hosts needed: 55.",
+    "Try h = 5: 2^5 - 2 = 30. Too small.",
+    "Try h = 6: 2^6 - 2 = 62. Enough.",
+    "Prefix = 32 - 6 = /26.",
+    "Mask = 255.255.255.192.",
+    "Block size = 256 - 192 = 64.",
+    "LAN 1 broadcast is 192.168.24.127.",
+    "LAN 2 starts at next address: 192.168.24.128.",
+    "First usable: 192.168.24.129.",
+    "Last usable: 192.168.24.190.",
+    "Broadcast: 192.168.24.191.",
+    "Router NC-R1: 192.168.24.129. PC NC-PC-B: 192.168.24.190."
+   ]
+  },
+  {
+   "title": "Lab 03 LAN 1 - 120 hosts",
+   "lines": [
+    "Big network: 10.40.12.0/24.",
+    "Hosts needed: 120.",
+    "Try h = 6: 2^6 - 2 = 62. Too small.",
+    "Try h = 7: 2^7 - 2 = 126. Enough.",
+    "Prefix = 32 - 7 = /25.",
+    "Mask = 255.255.255.128.",
+    "Block size = 128.",
+    "Network address: 10.40.12.0.",
+    "First usable: 10.40.12.1.",
+    "Last usable: 10.40.12.126.",
+    "Broadcast: 10.40.12.127.",
+    "Router HL-R1: 10.40.12.1. Switch HL-S1: 10.40.12.2. PC HL-PC-A: 10.40.12.126."
+   ]
+  },
+  {
+   "title": "Lab 05 LAN 2 - 48 hosts",
+   "lines": [
+    "Big network: 172.20.68.0/24.",
+    "LAN 1 is /25. It ends at 172.20.68.127.",
+    "Hosts needed for LAN 2: 48.",
+    "Try h = 5: 2^5 - 2 = 30. Too small.",
+    "Try h = 6: 2^6 - 2 = 62. Enough.",
+    "Prefix = /26. Mask = 255.255.255.192. Block size = 64.",
+    "Network address: 172.20.68.128.",
+    "First usable: 172.20.68.129.",
+    "Last usable: 172.20.68.190.",
+    "Broadcast: 172.20.68.191.",
+    "Router SE-R1: 172.20.68.129. PC SE-PC-B: 172.20.68.190."
+   ]
+  }
+ ],
+ "remember": [
+  "Usable hosts = 2^h - 2. Do not forget -2.",
+  "Choose smallest good subnet. Save addresses.",
+  "Network and broadcast are special. Do not give them to devices.",
+  "Next subnet starts after broadcast address.",
+  "Gateway is router IP in same LAN."
+ ],
+ "mistakes": [
+  "You forget -2. Fix: usable hosts = 2^h - 2.",
+  "Subnet too small. Fix: test h. Hosts must fit.",
+  "LAN 2 overlaps LAN 1. Fix: start after LAN 1 broadcast.",
+  "Wrong mask on PC. Fix: copy mask from your table.",
+  "Wrong gateway on PC. Fix: gateway is router in same LAN."
+ ]
+}
