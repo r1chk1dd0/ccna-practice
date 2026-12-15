@@ -1366,3 +1366,45 @@ h2, h3 { overflow-wrap: anywhere; }
   white-space: normal;
 }
 .ai-box .btn:disabled, .ai-input:disabled { opacity: .55; }
+
+/* ── Question actions flow naturally (no sticky bar) ──
+   Matthew found the fixed Next button confusing stacked above the
+   tab menu. Check/Next now sits in the page flow after the options,
+   feedback and AI tutor; the tab bar is the only fixed element. */
+#qActions {
+  position: static;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-top: 1rem;
+}
+body.focus-mode #qActions { bottom: auto; }
+#qActions .btn { min-height: 56px; }
+.next-question-btn {
+  width: 100%;
+  font-size: 1.08rem;
+  font-weight: 800;
+  padding: 1rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+}
+#flashActions { position: static; margin-top: 1rem; }
+#flashActions .btn { min-height: 56px; }
+
+/* AI tutor: impossible to miss. Accent border + tint, big primary
+   robot button directly under the feedback. */
+.ai-box {
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgba(0,0,0,.10);
+}
+.ai-head { font-size: 1.05rem; }
+.ai-ask-label { font-weight: 700; margin: .45rem 0 0; overflow-wrap: anywhere; }
+.ai-explain-btn {
+  min-height: 58px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.ai-box-cta .ai-explain-btn:disabled { opacity: .75; }

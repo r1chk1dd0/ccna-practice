@@ -1713,7 +1713,10 @@ function finishPracticeQuestion(p, rerender, skipFeedback = false) {
   mountAiQuestion(document.getElementById("qAi"), p);
   const last = s.index === s.items.length - 1;
   document.getElementById("qActions").innerHTML =
-    `<button class="btn" id="nextBtn">${last ? "See summary" : "Next question →"}</button>`;
+    `<button class="btn next-question-btn" id="nextBtn">${last ? "See summary →" : "Next question →"}</button>`;
+  // Bring feedback + AI tutor + Next into view (nothing is sticky now).
+  const fbEl = document.getElementById("qFeedback");
+  if (fbEl && fbEl.innerHTML) fbEl.scrollIntoView({ behavior: "smooth", block: "start" });
   document.getElementById("nextBtn").onclick = () => {
     if (last) showPracticeSummary(false);
     else { s.index += 1; renderPractice(); }
@@ -1907,19 +1910,21 @@ function aiTextHtml(text) {
 function mountAiBox(container, opts) {
   if (!container) return;
   if (!aiAvailable()) {
-    container.innerHTML = `<div class="ai-box">
-      <div class="ai-head">🤖 AI tutor</div>
-      <p class="muted small" style="margin:0">Sign in with your account to use the AI tutor. It explains in simple English.</p>
+    container.innerHTML = `<div class="ai-box ai-box-cta">
+      <div class="ai-head">🤖 AI tutor <span class="muted small">· simple English</span></div>
+      ${opts.explainLabel ? `<button class="btn block ai-explain-btn" disabled>${esc(opts.explainLabel)}</button>` : ""}
+      <p class="muted small" style="margin:.5rem 0 0">Sign in with your account to use the AI tutor. It explains in simple English.</p>
     </div>`;
     return;
   }
   const history = opts.history || [];
   container.innerHTML = `<div class="ai-box">
     <div class="ai-head">🤖 AI tutor <span class="muted small">· simple English</span></div>
+    ${opts.mode === "hint" ? `<p class="ai-ask-label">💬 Ask AI for a hint</p>` : ""}
     ${opts.mode === "hint"
       ? `<p class="muted small ai-note">Before you answer, the AI gives hints only — not the answer.</p>` : ""}
     ${opts.explainLabel
-      ? `<button class="btn secondary block ai-explain-btn">${esc(opts.explainLabel)}</button>` : ""}
+      ? `<button class="btn block ai-explain-btn">${esc(opts.explainLabel)}</button>` : ""}
     <div class="ai-thread" aria-live="polite"></div>
     <p class="ai-error" hidden></p>
     <div class="ai-ask-row">
