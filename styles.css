@@ -1112,3 +1112,182 @@ body.focus-mode .app { padding-bottom: 1.5rem; }
 .leader-score { text-align: right; display: flex; flex-direction: column; }
 .leader-score strong { font-size: 1.05rem; }
 .leader-score small { color: var(--muted); font-size: .78rem; }
+
+/* ═══════════ Mobile-first / large-text fixes ═══════════
+   The app must fit an iPhone screen at any text size: nothing wider
+   than the screen, no sideways swipe, and every answer option
+   reachable by normal page scrolling. These rules fix the causes
+   (fixed minimum widths, no-wrap rows, grids that cannot shrink,
+   inputs small enough to trigger iOS focus zoom) rather than only
+   hiding the overflow. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Anchored/focused content clears the sticky top bar and tab bar. */
+  scroll-padding-top: 6rem;
+  scroll-padding-bottom: calc(9rem + env(safe-area-inset-bottom));
+}
+html, body { max-width: 100%; overflow-x: clip; }
+body { overflow-wrap: break-word; }
+img, svg, video, canvas { max-width: 100%; }
+img { height: auto; }
+
+/* Inputs at 16px+ so iOS does not zoom in on focus (that zoom is
+   what makes the page wider than the screen). */
+input, select, textarea { font-size: max(1rem, 1em); max-width: 100%; min-width: 0; }
+
+/* Layout containers can always shrink to the screen. */
+.app {
+  width: 100%;
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  /* Room to scroll the last option/button clear of the tab bar,
+     even when large text makes the tab bar taller. */
+  padding-bottom: calc(9.5rem + env(safe-area-inset-bottom));
+}
+body.focus-mode .app { padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+.card, .q-card, .hero, .lab-head, .modal, .auth-card { max-width: 100%; min-width: 0; }
+.card { padding: 1.1rem max(.95rem, env(safe-area-inset-left)); }
+
+/* Top bar wraps instead of pushing the page sideways. */
+.topbar { flex-wrap: wrap; row-gap: .45rem; }
+.brand { flex: 1 1 10rem; min-width: 0; }
+.brand-mark { flex: 0 0 auto; }
+.brand-text { min-width: 0; overflow-wrap: anywhere; }
+.topbar-right { flex-wrap: wrap; justify-content: flex-end; min-width: 0; margin-left: auto; }
+.head-chip, .storage-badge, .profile-chip { white-space: normal; overflow-wrap: anywhere; text-align: center; }
+@media (max-width: 26em) {
+  /* Very narrow / very large text: keep only the essentials up top. */
+  .head-chip { display: none; }
+  .brand-text small { display: none; }
+}
+
+/* Tab bar: always inside the screen, labels wrap, never overflow. */
+.tabbar { width: min(560px, calc(100% - 1rem)); }
+.tab { flex: 1 1 0; min-width: 0; min-height: 52px; }
+.tab span { max-width: 100%; overflow-wrap: anywhere; line-height: 1.15; }
+.tab svg { flex: 0 0 auto; }
+
+/* Buttons wrap their text and stack when space is tight. */
+.btn { white-space: normal; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
+.btn-row { min-width: 0; }
+.btn-row .btn { flex: 1 1 min(100%, 11rem); min-width: 0; }
+.pill { min-height: 48px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+.choice-row .pill { flex: 1 1 auto; min-width: 0; }
+.flag-btn { min-height: 48px; white-space: normal; }
+
+/* Grids shrink/stack instead of forcing a minimum page width. */
+.mode-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.mode-card { min-width: 0; overflow-wrap: break-word; }
+.mode-card.wide { grid-column: 1 / -1; }
+.stat-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+.stat { min-width: 0; }
+.stat .stat-value { overflow-wrap: anywhere; }
+.kv-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+.kv { min-width: 0; }
+.hero-row { gap: 1rem; }
+.ring-wrap { width: min(118px, 42vw); height: auto; aspect-ratio: 1; }
+.ring-wrap svg { width: 100%; height: 100%; }
+.hero-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); min-width: 0; flex: 1 1 12rem; }
+.hero-stat { min-width: 0; overflow-wrap: break-word; }
+.tools-row, .lab-grid, .match-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 45em) {
+  .tools-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .match-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+}
+.big-choice-main, .today-main, .lesson-main, .rm-node-body, .leader-name { min-width: 0; }
+.big-choice, .today-row, .lesson-row, .rm-node, .alert-card { flex-wrap: wrap; }
+.alert-card .alert-cta { white-space: normal; }
+@media (max-width: 26em) { .alert-card .alert-cta { margin-left: 0; } }
+
+/* Meta/head rows wrap; nothing is forced onto one line. */
+.q-meta, .exam-head, .history-row, .daily-head, .readiness-card .readiness-head,
+.cmd-ref-head, .gloss-head, .leader-row, .lab-head-row, .guide-step-head {
+  flex-wrap: wrap; min-width: 0;
+}
+.q-meta > *, .exam-head > *, .history-row > * { min-width: 0; overflow-wrap: anywhere; }
+.hud, .chapter-meta, .rm-stage-count, .check-item .pts,
+details.part > summary .part-marks, .rm-here, .rm-chip { white-space: normal; }
+.chapter-row { grid-template-columns: minmax(0, 1fr) auto; }
+.chapter-name { min-width: 0; overflow-wrap: anywhere; }
+details.part > summary { flex-wrap: wrap; }
+.leader-score { min-width: 0; overflow-wrap: anywhere; }
+.leader-rank { flex: 0 0 2.2rem; }
+
+/* Question screens: the whole page scrolls; every option is
+   reachable and tappable. Long words (IP/MAC addresses, commands)
+   break instead of widening the page. */
+.q-text, .review-q, .feedback, .explanation, .review-line,
+.explain-simply, .hint-box, .lesson-card, .guide-step, .concept-card {
+  overflow-wrap: anywhere;
+}
+.options { margin-bottom: 1.25rem; }
+.option { min-height: 56px; min-width: 0; }
+.option .opt-body { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.option img { max-width: 100%; }
+.match-item, .check-item, .scratch-item { min-height: 52px; min-width: 0; overflow-wrap: anywhere; }
+.scratch-item { flex-wrap: wrap; }
+.scratch-text { min-width: 0; overflow-wrap: anywhere; }
+.scratch-btns button { width: 44px; height: 44px; }
+.nav-cell { width: 44px; height: 44px; flex: 0 0 auto; }
+.exhibit-img { max-width: 100%; }
+.exhibit-text, .cmd-example, .cmd-block, .solution-box, pre, code {
+  max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
+}
+.table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.topo-table td, .ws-table td, .learn-table td, .learn-table th { overflow-wrap: anywhere; }
+.ws-input, .cmd-input { min-width: 0; }
+.cmd-flex { flex-wrap: wrap; }
+.cmd-flex .cmd-input { flex: 1 1 11rem; min-width: 0; }
+.cmd-flex .btn { flex: 1 1 8rem; }
+
+/* Check/Next stays reachable above the tab bar without covering
+   the options: it sticks inside the card, and the options above
+   it scroll normally so the last one is always tappable. */
+#qActions {
+  position: sticky;
+  bottom: calc(6.2rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: .55rem;
+  margin-top: .8rem;
+}
+#qActions:empty { display: none; }
+body.focus-mode #qActions { bottom: calc(.8rem + env(safe-area-inset-bottom)); }
+#qActions .btn { min-height: 54px; }
+
+/* Flashcards on phones: no fixed-height inner scroll box. The card
+   grows with its content and the page scrolls, so long questions
+   and all answers are reachable. (Desktop keeps the 3D flip.) */
+@media (max-width: 45em) {
+  .flashcard { perspective: none; }
+  .flashcard-inner { min-height: 0; transform: none !important; }
+  .flash-face { position: static; overflow: visible; backface-visibility: visible; -webkit-backface-visibility: visible; }
+  .flash-back { transform: none; display: none; }
+  .flashcard.flipped .flash-front { display: none; }
+  .flashcard.flipped .flash-back { display: block; }
+}
+
+/* Score and headings scale with the screen, not past it. */
+.score-hero .score { font-size: clamp(2.1rem, 15vw, 3rem); overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.35rem, 7vw, 1.7rem); overflow-wrap: anywhere; }
+h2, h3 { overflow-wrap: anywhere; }
+.readiness-pct, .lab-score { overflow-wrap: anywhere; }
+
+/* Overlays stay inside the screen at any text size. */
+.modal-backdrop { padding: max(.6rem, env(safe-area-inset-left)); }
+.modal { width: 100%; max-height: 92dvh; }
+.modal.sheet { max-height: 92dvh; }
+.toast-root { max-width: calc(100% - 1.5rem); width: max-content; }
+.toast { text-align: center; overflow-wrap: anywhere; border-radius: 18px; }
+.viewer-hint { white-space: normal; text-align: center; width: calc(100% - 2rem); }
+.auth-wrap { max-width: 100%; }
+.auth-tabs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pw-wrap input { min-width: 0; }
+/* Exam Prev / Flag / Next share one row when they fit, stack when not. */
+.q-card .btn-row .btn { flex: 1 1 min(100%, 7.5rem); }

@@ -3001,7 +3001,7 @@ function renderLab(preserveScroll = false) {
         <div class="small" style="color:rgba(255,255,255,.87)">Live score${labProgress[lab.id] ? ` · best ${Math.round(labProgress[lab.id].bestScore || 0)}` : ""}</div></div>
         <div><div class="lab-timer" id="labTimer">${guideMode ? "—" : fmtTime(labSession.secondsLeft)}</div>
         <div class="small" style="color:rgba(255,255,255,.87)">${guideMode ? "Guide mode. No timer." : "Lab timer"}</div></div>
-        ${guideMode ? "" : `<div class="btn-row" style="flex:1;min-width:220px">
+        ${guideMode ? "" : `<div class="btn-row" style="flex:1 1 14rem;min-width:0">
           <button class="btn secondary" id="labTimerToggle">${labSession.running ? "⏸ Pause" : "▶ Start timer"}</button>
           <button class="btn secondary" id="labTimerReset">↺ Reset timer</button>
         </div>`}
