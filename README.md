@@ -15,8 +15,9 @@ glossary covers the networking terms you need.
 There are five tabs at the bottom. Each thing has one home:
 
 - **Home** — one big **Continue** button (your next step), your exam-ready
-  %, your daily goal and streak, and **Today**: your next 3 steps. If you
-  have mistakes to fix, a link to them shows here too.
+  %, your daily goal and streak, and **Today**: your next 3 steps. The
+  **🏆 Class leaderboard** card lives here too (also linked from Exam).
+  If you have mistakes to fix, a link to them shows here too.
 - **Learn** — your path from Chapter 1 to exam-ready (7 stages), with
   **Tools** at the top: **Key words**, **Commands** and the **Subnetting
   tutor** (the subnetting drill lives inside the tutor). Tap a chapter to
@@ -32,7 +33,7 @@ There are five tabs at the bottom. Each thing has one home:
   or **Exam mode** (timed, no help, like the real test).
 - **Exam** — start a mock exam (20/40/60/100 questions), see your past
   exams, and check the exam gate (two mocks at 85%+, one with 60+
-  questions).
+  questions). A card here links to the class leaderboard.
 
 Back always goes to the screen you came from. In an exam or a lab the tab
 bar hides and a clear **Exit** button takes you out. Your accuracy, streak
@@ -122,6 +123,20 @@ account/profile (tap your name at the top).
   each chapter page; exam history and the exam gate on Exam
 - **Keyboard shortcuts** — 1–5 / A–E to answer, Enter for next, F to flag
   in exams, Space to flip flashcards
+- **🏆 Class leaderboard** — a friendly ranking table for the class, with
+  medals for the top 3 and your own row highlighted. Two views:
+  **Best mock score** (highest mock exam %; ties go to the longer exam,
+  then to whoever got it first) and **Most active** (most questions
+  answered, with accuracy shown). It lives on Home, with a link card on
+  Exam. Classmates only ever see each other's username, best mock score,
+  exam count, questions answered and accuracy — never answers or private
+  progress. Needs the one-time SQL step below; until then the screen
+  kindly says it is not switched on yet
+- **Clear next steps** — every results screen (practice, mock exam,
+  flashcards, speed round, subnetting, diagnostic) shows what to do next
+  at the **top** and the bottom — practise your mistakes, take another
+  mock, see the leaderboard, go Home — so finishing a test is never a
+  dead end
 - **Accounts** — with Supabase configured, everyone (you + classmates)
   creates their own username/password account (no email collected);
   progress is private per account and syncs across devices. Without
@@ -209,6 +224,28 @@ Postgres, private to their account and synced across devices.
    username, and from then on their progress is theirs alone, on any
    device.
 
+### Switch on the class leaderboard (one-time, additive)
+
+The leaderboard needs one extra SQL file. It is **additive only** — it
+does not drop tables or touch anyone's progress, and it is safe to run
+on a live project where classmates already have data:
+
+1. In Supabase: **SQL Editor → New query**.
+2. Paste the contents of [`supabase/leaderboard.sql`](supabase/leaderboard.sql)
+   and click **Run**.
+3. Open the app → Home → **🏆 Class leaderboard**. You should see the
+   table (people appear once they have answered questions or taken a
+   mock exam).
+
+> ⚠️ **Already live?** Do **not** re-run `supabase/schema.sql` to get the
+> leaderboard — that file drops and recreates the progress tables (it is
+> for first-time setup). Run `supabase/leaderboard.sql` on its own. The
+> same leaderboard code is also at the end of `schema.sql`, clearly
+> marked, so new projects get it in one paste.
+
+Until this step is done, the leaderboard screen simply says it is not
+switched on yet and shows each person their own results — nothing breaks.
+
 ### Forgotten passwords (admin reset)
 
 There is **no self-service password reset** — without email addresses
@@ -242,6 +279,12 @@ The anon key is safe to publish — that's what it's for. On its own it can
 access nothing: every table requires a signed-in user, and row-level
 security (`auth.uid() = user_id`) means each account only ever sees its
 own progress, even though everyone shares the same site and database.
+The one deliberate exception is the leaderboard function
+(`supabase/leaderboard.sql`): signed-in classmates can see each other's
+username, best mock score, exam count, questions answered and accuracy —
+the summary numbers that make the ranking work. It never exposes user
+ids, email addresses, per-question answers, lab work or path progress,
+and signed-out requests cannot call it at all.
 Passwords are handled entirely by Supabase Auth; the app never stores
 them beyond the sign-in request. No email addresses are collected — the
 synthetic `username@users.ccna-practice.app` addresses exist only inside
@@ -264,6 +307,8 @@ data/subnetting.json subnetting tutor method + worked lab examples
 data/glossary.json  137 networking terms explained in clear English
 images/             exhibit images
 supabase/schema.sql accounts tables + row-level security policies
+                    (+ leaderboard function at the end, clearly marked)
+supabase/leaderboard.sql leaderboard only — additive, safe on a live project
 ```
 
 ## Question data

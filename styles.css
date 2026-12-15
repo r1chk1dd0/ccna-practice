@@ -1089,3 +1089,26 @@ body.auth-gated .topbar-right { display: none; }
 body.focus-mode .tabbar { display: none; }
 body.focus-mode .app { padding-bottom: 1.5rem; }
 .exam-head .btn { padding: .45rem .8rem; }
+
+/* Results screens: clear next-step buttons at the top and bottom, so
+   finishing a test never feels like a dead end. */
+.summary-actions { margin-bottom: 1.1rem; }
+.summary-actions .btn { min-height: 52px; }
+
+/* Class leaderboard */
+.leaderboard-card { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.leader-row {
+  display: flex; align-items: center; gap: .8rem;
+  padding: .65rem .2rem; border-bottom: 1px solid var(--border);
+}
+.leader-row:last-child { border-bottom: 0; }
+.leader-row.me {
+  background: var(--surface-2); border-radius: 12px;
+  padding-left: .6rem; padding-right: .6rem;
+  outline: 1.5px solid var(--accent);
+}
+.leader-rank { flex: 0 0 2rem; text-align: center; font-size: 1.15rem; font-weight: 800; }
+.leader-name { flex: 1; font-weight: 700; overflow-wrap: anywhere; }
+.leader-score { text-align: right; display: flex; flex-direction: column; }
+.leader-score strong { font-size: 1.05rem; }
+.leader-score small { color: var(--muted); font-size: .78rem; }

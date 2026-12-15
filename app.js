@@ -839,6 +839,173 @@ function setFocusMode() { document.body.classList.add("focus-mode"); }
 function returnTarget(s, label, fn) {
   return (s && s.returnTo) || { label, fn };
 }
+
+/* Results screens must never feel like a dead end: clear next-step buttons
+   at the TOP (before any long review list) and again at the bottom, with
+   the tab bar always visible. */
+function summaryActionsHtml(prefix, actions) {
+  return `<div class="btn-row summary-actions">${actions.map((a, i) =>
+    `<button class="btn${a.primary ? "" : " secondary"}" id="${prefix}${i}">${esc(a.label)}</button>`).join("")}</div>`;
+}
+function wireSummaryActions(prefix, actions) {
+  actions.forEach((a, i) => {
+    const btn = document.getElementById(`${prefix}${i}`);
+    if (btn) btn.onclick = a.fn;
+  });
+}
+function showSummaryTab(tab) { setActiveTab(tab); updateChrome(); }
+
+/* ───────────────────────── class leaderboard ─────────────────────────
+   Fun ranking for the class. Data comes from the leaderboard() function
+   in Supabase (see supabase/leaderboard.sql), which only shares each
+   person's username, best mock score, exam count, questions answered
+   and accuracy. If that SQL has not been run yet, the screen says so
+   kindly instead of breaking. */
+let leaderboardRows = null;   // cached rows from Supabase, or null
+let leaderboardState = "idle"; // idle | loading | ready | off | error
+async function loadLeaderboard() {
+  if (!SUPABASE_ON || !authSession) { leaderboardState = "local"; return; }
+  leaderboardState = "loading";
+  try {
+    const rows = await sbFetch("rpc/leaderboard", {
+      method: "POST", body: JSON.stringify({}),
+    });
+    leaderboardRows = Array.isArray(rows) ? rows : [];
+    leaderboardState = "ready";
+  } catch (e) {
+    console.warn("Leaderboard unavailable:", e);
+    leaderboardRows = null;
+    leaderboardState = "off";
+  }
+}
+function ownLeaderboardRow() {
+  const answered = Object.values(stats).reduce((a, x) => a + (x.seen || 0), 0);
+  const correct = Object.values(stats).reduce((a, x) => a + (x.correct || 0), 0);
+  let best = null;
+  for (const e of exams) {
+    const pct = e.total ? (e.score / e.total) * 100 : 0;
+    if (!best || pct > best.pct ||
+        (pct === best.pct && e.total > best.total) ||
+        (pct === best.pct && e.total === best.total &&
+         String(e.taken_at) < String(best.at))) {
+      best = { pct, total: e.total, at: e.taken_at };
+    }
+  }
+  return {
+    username: profile || "You",
+    best_mock_pct: best ? Math.round(best.pct * 10) / 10 : null,
+    best_mock_total: best ? best.total : null,
+    best_mock_at: best ? best.at : null,
+    exam_count: exams.length,
+    questions_answered: answered,
+    accuracy_pct: answered ? Math.round((correct / answered) * 1000) / 10 : null,
+    is_me: true,
+  };
+}
+function sortLeaderboard(rows, view) {
+  const list = rows.slice();
+  if (view === "active") {
+    return list
+      .filter((r) => Number(r.questions_answered) > 0)
+      .sort((a, b) =>
+        (Number(b.questions_answered) - Number(a.questions_answered)) ||
+        ((Number(b.accuracy_pct) || 0) - (Number(a.accuracy_pct) || 0)) ||
+        String(a.username).localeCompare(String(b.username)));
+  }
+  return list
+    .filter((r) => r.best_mock_pct !== null && r.best_mock_pct !== undefined)
+    .sort((a, b) =>
+      (Number(b.best_mock_pct) - Number(a.best_mock_pct)) ||
+      ((Number(b.best_mock_total) || 0) - (Number(a.best_mock_total) || 0)) ||
+      String(a.best_mock_at || "9999").localeCompare(String(b.best_mock_at || "9999")) ||
+      String(a.username).localeCompare(String(b.username)));
+}
+function leaderboardRowsHtml(rows, view) {
+  const medals = ["🥇", "🥈", "🥉"];
+  if (!rows.length) {
+    return `<p class="muted">${view === "active"
+      ? "No one has answered questions yet. Answer some questions and you will be first!"
+      : "No mock exam scores yet. Take a mock exam and you will be first!"}</p>`;
+  }
+  return rows.map((r, i) => {
+    const main = view === "active"
+      ? `${Number(r.questions_answered).toLocaleString()} questions`
+      : (r.best_mock_pct === null || r.best_mock_pct === undefined
+          ? "No mock yet" : `${Math.round(Number(r.best_mock_pct))}%`);
+    const sub = view === "active"
+      ? `${r.accuracy_pct === null || r.accuracy_pct === undefined ? "—" : Math.round(Number(r.accuracy_pct)) + "% correct"}`
+      : `best mock · ${Number(r.exam_count) || 0} mock${Number(r.exam_count) === 1 ? "" : "s"} taken`;
+    return `<div class="leader-row${r.is_me ? " me" : ""}">
+      <span class="leader-rank">${medals[i] || (i + 1)}</span>
+      <span class="leader-name">${esc(r.username)}${r.is_me ? ` <span class="tag good">You</span>` : ""}</span>
+      <span class="leader-score"><strong>${esc(main)}</strong><small>${esc(sub)}</small></span>
+    </div>`;
+  }).join("");
+}
+async function showLeaderboard(view = "best") {
+  stopAllTimers();
+  session = null;
+  showSummaryTab("home");
+  const render = () => {
+    let body = "";
+    if (leaderboardState === "loading") {
+      body = `<p class="muted">Loading the leaderboard…</p>`;
+    } else if (leaderboardState === "off") {
+      body = `<p class="muted">🏆 The leaderboard is not switched on yet.
+        Ask your teacher or class admin to switch it on — it takes one minute.
+        Your own results are below.</p>
+        ${leaderboardRowsHtml([ownLeaderboardRow()], view)}`;
+    } else if (leaderboardState === "local" || !SUPABASE_ON || !authSession) {
+      body = `<p class="muted">🏆 The class leaderboard needs an account, so everyone
+        can see the same table. On this device you can see your own results:</p>
+        ${leaderboardRowsHtml([ownLeaderboardRow()], view)}`;
+    } else {
+      body = leaderboardRowsHtml(sortLeaderboard(leaderboardRows || [], view), view) +
+        `<p class="muted small" style="margin-top:.8rem">${view === "best"
+          ? "Best mock exam score wins. If two scores are the same, the longer exam wins, then the person who got it first."
+          : "Most questions answered wins. Your accuracy is shown next to your name."}</p>`;
+    }
+    $app.innerHTML = `
+      <button class="btn secondary" id="leaderBack" style="margin-bottom:.9rem">← Home</button>
+      <h1>🏆 Class leaderboard</h1>
+      <p class="muted">See how you are doing next to your classmates. Friendly competition — keep going!</p>
+      <div class="choice-row" role="tablist" aria-label="Leaderboard view">
+        <button class="pill ${view === "best" ? "selected" : ""}" id="leaderBest">🎯 Best mock score</button>
+        <button class="pill ${view === "active" ? "selected" : ""}" id="leaderActive">🔥 Most active</button>
+      </div>
+      <div class="card">${body}</div>
+      <div class="btn-row">
+        <button class="btn secondary" id="leaderExam">Take a mock exam</button>
+        <button class="btn" id="leaderPractice">Practise questions</button>
+      </div>`;
+    document.getElementById("leaderBack").onclick = showHome;
+    document.getElementById("leaderBest").onclick = () => showLeaderboard("best");
+    document.getElementById("leaderActive").onclick = () => showLeaderboard("active");
+    document.getElementById("leaderExam").onclick = showExamSetup;
+    document.getElementById("leaderPractice").onclick = showPractice;
+    window.scrollTo(0, 0);
+  };
+  render();
+  if (SUPABASE_ON && authSession && leaderboardState !== "ready") {
+    await loadLeaderboard();
+    render();
+  } else if (SUPABASE_ON && authSession) {
+    loadLeaderboard().then(render).catch(() => {});
+  }
+}
+function leaderboardCardHtml() {
+  return `<button class="alert-card leaderboard-card" id="leaderboardCard">
+    <span class="alert-ico" aria-hidden="true">🏆</span>
+    <span><strong>Class leaderboard</strong><br>
+    <span class="muted small">Best mock scores and most active classmates. Where are you?</span></span>
+    <span class="alert-cta">See table →</span>
+  </button>`;
+}
+function wireLeaderboardCard() {
+  const card = document.getElementById("leaderboardCard");
+  if (card) card.onclick = () => showLeaderboard("best");
+}
+
 function examHistoryHtml(limit = 10) {
   if (!exams.length) return `<p class="muted">No mock exams yet — your results will appear here.</p>`;
   return exams.slice(0, limit).map((e) => {
@@ -933,6 +1100,8 @@ function showHome() {
       : `<p class="muted">All steps done. You are exam ready. 🎉 Keep sharp with a mock exam.</p>`}
     </div>
 
+    ${leaderboardCardHtml()}
+
     ${mistakes ? `<button class="alert-card" id="mistakesAlert">
       <span class="alert-ico" aria-hidden="true">🎯</span>
       <span>You have ${mistakes} mistake${mistakes === 1 ? "" : "s"} to fix.</span>
@@ -946,6 +1115,7 @@ function showHome() {
       if (node) openNode(node);
     };
   });
+  wireLeaderboardCard();
   const alert = document.getElementById("mistakesAlert");
   if (alert) alert.onclick = () =>
     startPractice(shuffle(mistakesPool()), "My mistakes",
@@ -1126,7 +1296,8 @@ function showExamSetup() {
     <div class="card">
       <h2>Your past exams</h2>
       ${examHistoryHtml(15)}
-    </div>`;
+    </div>
+    ${leaderboardCardHtml()}`;
   const note = () => {
     document.getElementById("examTimeNote").textContent =
       `${count} questions · ${fmtTime(parseInt(count, 10) * SECONDS_PER_QUESTION)} on the clock.`;
@@ -1136,6 +1307,7 @@ function showExamSetup() {
   document.getElementById("startExamBtn").onclick = () =>
     startExam(shuffle(examPool).slice(0, parseInt(count, 10)),
       { returnTo: { label: "Exam", fn: showExamSetup } });
+  wireLeaderboardCard();
   window.scrollTo(0, 0);
 }
 
@@ -1573,6 +1745,18 @@ function showPracticeSummary(endedEarly) {
       }
     }
   }
+  const backTarget = returnTarget(s, "Home", showHome);
+  const drillWrong = () => startPractice(shuffle(wrong.map((p) => p.q)), "My mistakes",
+    { tab: s.returnTo && /^Chapter/.test(s.returnTo.label) ? "learn" : undefined,
+      returnTo: s.returnTo });
+  const actions = [
+    ...(wrong.length
+      ? [{ label: `🎯 Practise these ${wrong.length} again`, primary: true, fn: drillWrong }]
+      : [{ label: "Continue →", primary: true, fn: showHome }]),
+    { label: `← ${backTarget.label}`, fn: () => backTarget.fn() },
+    ...(backTarget.label !== "Home"
+      ? [{ label: "🏠 Home", fn: showHome }] : []),
+  ];
   $app.innerHTML = `
     <div class="card score-hero">
       <div class="score">${score}/${attempted.length}</div>
@@ -1580,18 +1764,15 @@ function showPracticeSummary(endedEarly) {
       <p class="muted">${esc(s.title)} complete · ⭐ ${s.xp || 0} XP earned · 🔥 best streak ${streak.best}</p>
       ${roadmapNote ? `<p class="muted"><strong>${esc(roadmapNote)}</strong></p>` : ""}
     </div>
+    ${summaryActionsHtml("practiceTop", actions)}
     ${wrong.length ? `<div class="card"><h2>Review your mistakes</h2>
       ${wrong.map((p) => reviewItemHtml(p)).join("")}</div>`
       : `<div class="card empty">🎉 No mistakes in this session.</div>`}
-    <div class="btn-row">
-      <button class="btn secondary" id="summaryBack">← ${esc(returnTarget(s, "Home", showHome).label)}</button>
-      ${wrong.length ? `<button class="btn" id="drillWrong">Practise these ${wrong.length} again</button>` : ""}
-    </div>`;
-  document.getElementById("summaryBack").onclick = () => returnTarget(s, "Home", showHome).fn();
-  const drill = document.getElementById("drillWrong");
-  if (drill) drill.onclick = () => startPractice(shuffle(wrong.map((p) => p.q)), "My mistakes",
-    { tab: s.returnTo && /^Chapter/.test(s.returnTo.label) ? "learn" : undefined,
-      returnTo: s.returnTo });
+    ${summaryActionsHtml("practiceBottom", actions)}`;
+  showSummaryTab(backTarget.label === "Home" ? "home"
+    : /^Chapter/.test(backTarget.label) ? "learn" : "practice");
+  wireSummaryActions("practiceTop", actions);
+  wireSummaryActions("practiceBottom", actions);
   checkStageCelebrations();
   window.scrollTo(0, 0);
 }
@@ -1814,12 +1995,28 @@ async function submitExam() {
 function showExamResults(s, record) {
   const pct = Math.round((record.score / record.total) * 100);
   const passed = pct >= PASS_MARK;
+  const wrong = s.items.filter((p) => !p.isCorrect);
+  const backTarget = returnTarget(s, "Exam", showExamSetup);
+  const actions = [
+    ...(wrong.length
+      ? [{ label: `🎯 Practise my ${wrong.length} mistake${wrong.length === 1 ? "" : "s"}`,
+           primary: true,
+           fn: () => startPractice(shuffle(wrong.map((p) => p.q)), "My mistakes",
+             { returnTo: { label: "Exam", fn: showExamSetup } }) }]
+      : [{ label: "🎉 Perfect score — continue →", primary: true, fn: showHome }]),
+    { label: "⏱️ Take another mock", fn: showExamSetup },
+    { label: "🏆 Leaderboard", fn: () => showLeaderboard("best") },
+    ...(backTarget.label !== "Exam"
+      ? [{ label: `← ${backTarget.label}`, fn: () => backTarget.fn() }] : []),
+    { label: "🏠 Home", fn: showHome },
+  ];
   $app.innerHTML = `
     <div class="card score-hero">
       <div class="score">${record.score}/${record.total}</div>
       <p class="${passed ? "pass" : "fail"}">${pct}% — ${passed ? "PASS ✓" : `below the ${PASS_MARK}% pass mark`}</p>
       <p class="muted">Time used ${fmtTime(record.duration_s)} of ${fmtTime(record.total * SECONDS_PER_QUESTION)} · ⭐ ${s.xp || 0} XP earned</p>
     </div>
+    ${summaryActionsHtml("examTop", actions)}
     <div class="card">
       <h2>Chapter breakdown</h2>
       ${Object.keys(record.breakdown).sort((a, b) => a - b).map((ch) => {
@@ -1837,18 +2034,10 @@ function showExamResults(s, record) {
       <h2>Review every question</h2>
       ${s.items.map((p) => reviewItemHtml(p)).join("")}
     </div>
-    <div class="btn-row">
-      <button class="btn secondary" id="resultsBack">← ${esc(returnTarget(s, "Exam", showExamSetup).label)}</button>
-      <button class="btn" id="resultsMistakes">Practise my mistakes</button>
-    </div>`;
-  setActiveTab("exam");
-  document.getElementById("resultsBack").onclick = () => returnTarget(s, "Exam", showExamSetup).fn();
-  document.getElementById("resultsMistakes").onclick = () => {
-    const wrong = s.items.filter((p) => !p.isCorrect).map((p) => p.q);
-    if (!wrong.length) { toast("No mistakes — perfect score."); return; }
-    startPractice(shuffle(wrong), "My mistakes",
-      { returnTo: { label: "Exam", fn: showExamSetup } });
-  };
+    ${summaryActionsHtml("examBottom", actions)}`;
+  showSummaryTab("exam");
+  wireSummaryActions("examTop", actions);
+  wireSummaryActions("examBottom", actions);
   animateBars($app);
   checkStageCelebrations();
   window.scrollTo(0, 0);
@@ -1946,6 +2135,17 @@ function showFlashcardSummary() {
   const attempted = s.items.slice(0, s.results.length);
   const known = s.results.filter(Boolean).length;
   const unknown = attempted.filter((p) => !p.isCorrect);
+  const backTarget = returnTarget(s, "Learn", showLearn);
+  const actions = [
+    ...(unknown.length
+      ? [{ label: "🎯 Practise the don't-knows", primary: true,
+           fn: () => startPractice(shuffle(unknown.map((p) => p.q)), "My mistakes",
+             { tab: s.returnTo && /^Chapter/.test(s.returnTo.label) ? "learn" : undefined,
+               returnTo: s.returnTo }) }]
+      : [{ label: "Continue →", primary: true, fn: showHome }]),
+    { label: `← ${backTarget.label}`, fn: () => backTarget.fn() },
+    { label: "🏠 Home", fn: showHome },
+  ];
   $app.innerHTML = `
     <div class="card score-hero">
       <div class="score">${known}/${attempted.length}</div>
@@ -1954,15 +2154,11 @@ function showFlashcardSummary() {
         ? `${unknown.length} card${unknown.length === 1 ? "" : "s"} added to My mistakes in Practice.`
         : "You knew them all. 🎉"}</p>
     </div>
-    <div class="btn-row">
-      <button class="btn secondary" id="summaryBack">← ${esc(returnTarget(s, "Learn", showLearn).label)}</button>
-      ${unknown.length ? `<button class="btn" id="drillUnknown">Practise the don't-knows</button>` : ""}
-    </div>`;
-  document.getElementById("summaryBack").onclick = () => returnTarget(s, "Learn", showLearn).fn();
-  const drill = document.getElementById("drillUnknown");
-  if (drill) drill.onclick = () => startPractice(shuffle(unknown.map((p) => p.q)), "My mistakes",
-    { tab: s.returnTo && /^Chapter/.test(s.returnTo.label) ? "learn" : undefined,
-      returnTo: s.returnTo });
+    ${summaryActionsHtml("flashTop", actions)}
+    ${summaryActionsHtml("flashBottom", actions)}`;
+  showSummaryTab("learn");
+  wireSummaryActions("flashTop", actions);
+  wireSummaryActions("flashBottom", actions);
   checkStageCelebrations();
   window.scrollTo(0, 0);
 }
@@ -2058,23 +2254,31 @@ function finishSpeed() {
   const best = Math.max(s.score, Number(localStorage.getItem(bestKey) || 0));
   try { localStorage.setItem(bestKey, String(best)); } catch (e) {}
   const accuracy = s.attempted ? Math.round((s.score / s.attempted) * 100) : 0;
+  const actions = [
+    { label: "⚡ Go again", primary: true, fn: startSpeed },
+    ...(s.wrong.length
+      ? [{ label: `🎯 Practise the ${s.wrong.length} you missed`,
+           fn: () => startPractice(shuffle(s.wrong.map((p) => p.q)), "My mistakes",
+             { returnTo: { label: "Practice", fn: showPractice } }) }]
+      : []),
+    { label: "← Practice", fn: showPractice },
+    { label: "🏠 Home", fn: showHome },
+  ];
   $app.innerHTML = `
     <div class="card score-hero">
       <div class="score">${s.score}</div>
       <p class="muted">correct in 60 seconds · ${s.attempted} attempted · ${accuracy}% accuracy</p>
       <p class="muted">⭐ ${s.xp || 0} XP earned · best round: ${best} correct</p>
     </div>
+    ${summaryActionsHtml("speedTop", actions)}
     ${s.wrong.length ? `<div class="card"><h2>What you missed</h2>
       ${s.wrong.map((p) => reviewItemHtml(p)).join("")}</div>`
       : `<div class="card empty">🎉 No misses that round.</div>`}
-    <div class="btn-row">
-      <button class="btn secondary" id="summaryBack">← Practice</button>
-      <button class="btn" id="againSpeed">Go again</button>
-    </div>`;
+    ${summaryActionsHtml("speedBottom", actions)}`;
   session = null;
-  setActiveTab("practice");
-  document.getElementById("summaryBack").onclick = showPractice;
-  document.getElementById("againSpeed").onclick = startSpeed;
+  showSummaryTab("practice");
+  wireSummaryActions("speedTop", actions);
+  wireSummaryActions("speedBottom", actions);
   window.scrollTo(0, 0);
 }
 
@@ -2268,6 +2472,14 @@ function showSubnetSummary() {
       milestoneNote = "Finish a full 10-question drill for the milestone to count.";
     }
   }
+  const difficulty = s.difficulty, total = s.total,
+    meta = { milestone: s.milestone, fromRoadmap: s.fromRoadmap, returnTo: s.returnTo };
+  const back = returnTarget(s, "Subnetting tutor", showSubnetTutor);
+  const actions = [
+    { label: "🔁 Drill again", primary: true, fn: () => startSubnet(difficulty, total, meta) },
+    { label: `← ${back.label}`, fn: () => back.fn() },
+    { label: "🏠 Home", fn: showHome },
+  ];
   $app.innerHTML = `
     <div class="card score-hero">
       <div class="score">${s.score}/${s.results.length}</div>
@@ -2275,16 +2487,12 @@ function showSubnetSummary() {
       <p class="muted">Subnetting drill (${esc(s.difficulty)}) · ⭐ ${s.xp || 0} XP earned</p>
       ${milestoneNote ? `<p class="muted"><strong>${esc(milestoneNote)}</strong></p>` : ""}
     </div>
-    <div class="btn-row">
-      <button class="btn secondary" id="summaryBack">← ${esc(returnTarget(s, "Subnetting tutor", showSubnetTutor).label)}</button>
-      <button class="btn" id="againSubnet">Drill again</button>
-    </div>`;
-  const difficulty = s.difficulty, total = s.total,
-    meta = { milestone: s.milestone, fromRoadmap: s.fromRoadmap, returnTo: s.returnTo };
-  const back = returnTarget(s, "Subnetting tutor", showSubnetTutor);
+    ${summaryActionsHtml("subnetTop", actions)}
+    ${summaryActionsHtml("subnetBottom", actions)}`;
   session = null;
-  document.getElementById("summaryBack").onclick = () => back.fn();
-  document.getElementById("againSubnet").onclick = () => startSubnet(difficulty, total, meta);
+  showSummaryTab("learn");
+  wireSummaryActions("subnetTop", actions);
+  wireSummaryActions("subnetBottom", actions);
   checkStageCelebrations();
   window.scrollTo(0, 0);
 }
@@ -2863,6 +3071,9 @@ function renderLab(preserveScroll = false) {
       ${SUPABASE_ON ? "in Supabase" : "on this device"} as you go — leave and resume any time.</p>
       <div class="btn-row">
         <button class="btn secondary" id="labReset">Reset this lab</button>
+        <button class="btn secondary" id="labHome">🏠 Home</button>
+        ${LABS.some((l) => l.id === lab.id + 1)
+          ? `<button class="btn" id="labNext">Save &amp; next lab →</button>` : ""}
         <button class="btn" id="labDone">Save &amp; back to labs</button>
       </div>
     </div>`;
@@ -2873,6 +3084,16 @@ function renderLab(preserveScroll = false) {
     stopLabTimer();
     toast(`Lab saved — ${Math.round(finalScore)}/${total}.`);
     showLabs();
+  };
+  document.getElementById("labHome").onclick = () => {
+    saveLabSession(); stopLabTimer(); showHome();
+  };
+  const labNextBtn = document.getElementById("labNext");
+  if (labNextBtn) labNextBtn.onclick = () => {
+    const finalScore = saveLabSession();
+    stopLabTimer();
+    toast(`Lab saved — ${Math.round(finalScore)}/${total}.`);
+    showLabChoice(lab.id + 1);
   };
   document.getElementById("labReset").onclick = () => {
     if (!confirm(`Reset ${lab.title} (${lab.org})? Checklist, worksheet and timer go back to blank. Best score is kept.`)) return;
@@ -3822,6 +4043,10 @@ function showNodeSheet(node) {
 }
 function showDiagnosticResults(s, record, newTestedOut) {
   const pct = Math.round((record.score / record.total) * 100);
+  const actions = [
+    { label: "See your path in Learn →", primary: true, fn: showLearn },
+    { label: "🏠 Home", fn: showHome },
+  ];
   $app.innerHTML = `
     <div class="card score-hero">
       <div class="score">${record.score}/${record.total}</div>
@@ -3833,14 +4058,12 @@ function showDiagnosticResults(s, record, newTestedOut) {
           : "No chapters tested out this time — every chapter on the path will still be quick wins where you scored well."}</p>
       <p class="muted">Exam readiness is now <strong>${readiness().pct}%</strong>.</p>
     </div>
+    ${summaryActionsHtml("diagTop", actions)}
     <div class="card"><h2>Review</h2>${s.items.map((p) => reviewItemHtml(p)).join("")}</div>
-    <div class="btn-row">
-      <button class="btn secondary" id="diagHome">Home</button>
-      <button class="btn" id="diagRoadmap">See your path in Learn →</button>
-    </div>`;
-  setActiveTab("learn");
-  document.getElementById("diagHome").onclick = showHome;
-  document.getElementById("diagRoadmap").onclick = showLearn;
+    ${summaryActionsHtml("diagBottom", actions)}`;
+  showSummaryTab("learn");
+  wireSummaryActions("diagTop", actions);
+  wireSummaryActions("diagBottom", actions);
   animateBars($app);
   checkStageCelebrations();
   window.scrollTo(0, 0);
