@@ -132,6 +132,14 @@ account/profile (tap your name at the top).
   exam count, questions answered and accuracy — never answers or private
   progress. Needs the one-time SQL step below; until then the screen
   kindly says it is not switched on yet
+- **🤖 AI tutor** — on practice questions, mistake reviews and lessons:
+  **"Why is my answer wrong?"** explains the mistake in simple English
+  with a real-life example, and **"Ask AI"** is a small chat about the
+  question. Before answering, the AI gives hints only — never the
+  answer — and it is **not available in mock exams** (exam conditions).
+  Powered by Google Gemini through a Supabase Edge Function that holds
+  the API key privately; needs the one-time setup below, and until then
+  the box kindly says it is not switched on yet
 - **Clear next steps** — every results screen (practice, mock exam,
   flashcards, speed round, subnetting, diagnostic) shows what to do next
   at the **top** and the bottom — practise your mistakes, take another
@@ -246,6 +254,52 @@ on a live project where classmates already have data:
 Until this step is done, the leaderboard screen simply says it is not
 switched on yet and shows each person their own results — nothing breaks.
 
+### Switch on the AI tutor (one-time)
+
+The AI tutor uses Google Gemini. The API key lives **only** in Supabase
+secrets — never in GitHub, never in `config.js`, never in the app. The
+app calls a Supabase Edge Function
+([`supabase/functions/ai-tutor/index.ts`](supabase/functions/ai-tutor/index.ts)),
+which checks the student is signed in, then asks Gemini.
+
+1. **Get a free Gemini key:** go to
+   [Google AI Studio](https://aistudio.google.com) → sign in with a
+   Google account → **Get API key** → **Create API key**. Copy the key.
+   No card is needed for the free tier.
+2. **Deploy the function:** in Supabase → **Edge Functions** →
+   **Deploy a new function** → choose **Via Editor** → name it exactly
+   **`ai-tutor`** → delete the example code, paste the whole contents of
+   `supabase/functions/ai-tutor/index.ts` → **Deploy**. Leave
+   **Verify JWT** switched **on** (the app sends each student's sign-in
+   token, and the function also checks it — signed-out visitors cannot
+   use your quota).
+   *(CLI alternative, if you use the Supabase CLI:
+   `supabase functions deploy ai-tutor` from this folder.)*
+3. **Add the key as a secret:** Supabase → **Edge Functions** →
+   **Secrets** (or **Settings → Edge Functions**) → add a secret named
+   **`GEMINI_API_KEY`** with the key from step 1 as the value. Optional:
+   add `GEMINI_MODEL` to change the model — it defaults to
+   `gemini-3.5-flash-lite`.
+4. **Test:** open the app, sign in, do a practice question, get one
+   wrong on purpose, and tap **🤖 Why is my answer wrong?** You should
+   get a simple-English explanation in a few seconds. If the box says
+   "not switched on yet", the function is not deployed or the secret is
+   missing; if it says "busy", the free limit is used up for now.
+
+> ⚠️ **Never** put the Gemini key in GitHub, `config.js`, or chat. Anyone
+> who finds it can spend your quota. If it ever leaks, delete it in
+> Google AI Studio and make a new one, then update the Supabase secret.
+
+Free-tier notes: Gemini Flash-Lite free tier is roughly **500 requests
+per day shared by the whole class** (the app caches explanations on each
+phone to save requests, and the function limits each student per hour).
+When the day's limit is used up, the tutor kindly says it is busy and
+everything else keeps working. On Google's free tier, content sent to
+Gemini **may be used by Google to improve its products** — that is
+questions and answers from this app, no names or passwords. If that ever
+matters, enabling billing on the Google project moves you to the paid
+tier, where content is not used that way.
+
 ### Forgotten passwords (admin reset)
 
 There is **no self-service password reset** — without email addresses
@@ -285,6 +339,9 @@ username, best mock score, exam count, questions answered and accuracy —
 the summary numbers that make the ranking work. It never exposes user
 ids, email addresses, per-question answers, lab work or path progress,
 and signed-out requests cannot call it at all.
+The AI tutor's Gemini key is a Supabase secret read only by the Edge
+Function; it is never sent to the browser or stored in this repo, and
+the function refuses signed-out callers.
 Passwords are handled entirely by Supabase Auth; the app never stores
 them beyond the sign-in request. No email addresses are collected — the
 synthetic `username@users.ccna-practice.app` addresses exist only inside
@@ -309,6 +366,9 @@ images/             exhibit images
 supabase/schema.sql accounts tables + row-level security policies
                     (+ leaderboard function at the end, clearly marked)
 supabase/leaderboard.sql leaderboard only — additive, safe on a live project
+supabase/functions/ai-tutor/index.ts
+                        AI tutor Edge Function (holds the Gemini key in
+                        Supabase secrets; deploy once, see setup above)
 ```
 
 ## Question data

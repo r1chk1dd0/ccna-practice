@@ -1600,6 +1600,7 @@ function renderPractice() {
       <div id="qHint"></div>
       <div id="qBody"></div>
       <div id="qFeedback"></div>
+      <div id="qAi"></div>
       <div class="btn-row" id="qActions"></div>
     </div>
     <button class="btn secondary block" id="quitSession">End session</button>`;
@@ -1686,6 +1687,7 @@ function renderPractice() {
       document.getElementById("markWrong").onclick = () => selfMark(false);
     };
   }
+  mountAiQuestion(document.getElementById("qAi"), p);
   window.scrollTo(0, 0);
 }
 function finishPracticeQuestion(p, rerender, skipFeedback = false) {
@@ -1707,6 +1709,8 @@ function finishPracticeQuestion(p, rerender, skipFeedback = false) {
     </div>`;
     wireLessonModalButtons(fb);
   }
+  // Answered now: swap the hint box for the full explanation box.
+  mountAiQuestion(document.getElementById("qAi"), p);
   const last = s.index === s.items.length - 1;
   document.getElementById("qActions").innerHTML =
     `<button class="btn" id="nextBtn">${last ? "See summary" : "Next question →"}</button>`;
@@ -1766,17 +1770,18 @@ function showPracticeSummary(endedEarly) {
     </div>
     ${summaryActionsHtml("practiceTop", actions)}
     ${wrong.length ? `<div class="card"><h2>Review your mistakes</h2>
-      ${wrong.map((p) => reviewItemHtml(p)).join("")}</div>`
+      ${wrong.map((p, i) => reviewItemHtml(p, i)).join("")}</div>`
       : `<div class="card empty">🎉 No mistakes in this session.</div>`}
     ${summaryActionsHtml("practiceBottom", actions)}`;
   showSummaryTab(backTarget.label === "Home" ? "home"
     : /^Chapter/.test(backTarget.label) ? "learn" : "practice");
   wireSummaryActions("practiceTop", actions);
   wireSummaryActions("practiceBottom", actions);
+  wireReviewAi(wrong);
   checkStageCelebrations();
   window.scrollTo(0, 0);
 }
-function reviewItemHtml(p) {
+function reviewItemHtml(p, aiIndex = null) {
   const q = p.q;
   return `<div class="review-item">
     <div class="q-meta"><span>Q${q.num}${q.variant ? " (alt)" : ""} · Ch ${chapterOf(q)} · Topic ${esc(q.topic || "")}</span>
@@ -1790,7 +1795,243 @@ function reviewItemHtml(p) {
     ${explainSimplyHtml(q)}
     ${q.explanation ? `<details class="full-explanation"><summary>Full explanation (exam words)</summary>
       <p class="muted small" style="white-space:pre-wrap">${esc(q.explanation)}</p></details>` : ""}
+    ${aiIndex === null ? "" : `<div class="ai-slot" data-ai-review="${aiIndex}"></div>`}
   </div>`;
+}
+/* Wire AI tutor boxes into review items. Only practice-style reviews
+   pass items here — mock exam and diagnostic reviews never do, so exam
+   conditions stay clean. */
+function wireReviewAi(items) {
+  document.querySelectorAll("[data-ai-review]").forEach((slot) => {
+    const p = items[parseInt(slot.dataset.aiReview, 10)];
+    if (p) mountAiQuestion(slot, p);
+  });
+}
+
+/* ───────────────────────── AI tutor (Phase 1) ─────────────────────────
+   "Why is my answer wrong?" + "Ask AI about this question", powered by
+   the Supabase Edge Function in supabase/functions/ai-tutor (it holds
+   the Gemini key; no key ever lives in this app or the repo).
+   Practice and lessons only — never in mock exam mode. Before the
+   student answers, the AI gets no correct answer and gives hints only.
+   If the function is not deployed yet, the box says so kindly. */
+const AI_CACHE_KEY = "ccna-ai-cache-v1";
+let aiCache = null;
+function loadAiCache() {
+  if (aiCache) return aiCache;
+  try { aiCache = JSON.parse(localStorage.getItem(AI_CACHE_KEY) || "{}"); }
+  catch (e) { aiCache = {}; }
+  return aiCache;
+}
+function saveAiCache() {
+  try {
+    const entries = Object.entries(loadAiCache()).slice(-50);
+    aiCache = Object.fromEntries(entries);
+    localStorage.setItem(AI_CACHE_KEY, JSON.stringify(aiCache));
+  } catch (e) { /* storage full/blocked — cache is optional */ }
+}
+function aiAvailable() {
+  return SUPABASE_ON && Boolean(authSession);
+}
+function aiErrorMessage(code) {
+  if (code === "not_configured" || code === "not_deployed")
+    return "The AI tutor is not switched on yet. Ask your class admin to switch it on. The normal explanations still work.";
+  if (code === "quota_exhausted" || code === "rate_limited")
+    return "The AI tutor is busy right now (the class free limit). Please try again later.";
+  if (code === "unauthorized")
+    return "Please sign in again to use the AI tutor.";
+  if (code === "offline")
+    return "No connection. Check your internet and try again.";
+  return "The AI tutor could not answer. Please try again in a moment.";
+}
+async function callAiTutor(mode, context, messages) {
+  if (!aiAvailable()) throw { code: "unauthorized" };
+  await ensureFreshSession();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  let res;
+  try {
+    res = await fetch(`${cfg.SUPABASE_URL}/functions/v1/ai-tutor`, {
+      method: "POST",
+      headers: {
+        apikey: cfg.SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${authSession.access_token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ mode, context, messages }),
+      signal: controller.signal,
+    });
+  } catch (e) {
+    throw { code: "offline" };
+  } finally {
+    clearTimeout(timer);
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    // 404 = function not deployed yet on this Supabase project.
+    const code = (data && data.error) ||
+      (res.status === 404 ? "not_deployed" : "upstream_error");
+    throw { code };
+  }
+  if (!data || !data.reply) throw { code: "empty_reply" };
+  return data.reply;
+}
+/* Context sent to the AI. Before answering (answered=false) the correct
+   answer, the student's pick and the official explanation are left out
+   on purpose, so the AI can only give a hint. */
+function aiContextFor(p, answered) {
+  const q = p.q;
+  const ch = chapterOf(q);
+  const ctx = {
+    chapter: `Chapter ${ch} · ${CHAPTERS[ch] || ""}`,
+    topic: q.topic || "",
+    question: q.question || "",
+    options: q.type === "choice"
+      ? (q.options || []).map((o) => o.text)
+      : [],
+  };
+  if (answered) {
+    ctx.correctAnswer = correctAnswerText(p);
+    ctx.yourAnswer = yourAnswerText(p);
+    ctx.explanation = q.explanation || "";
+  }
+  return ctx;
+}
+function aiTextHtml(text) {
+  return String(text || "").split(/\n{2,}/).map((para) =>
+    `<p>${para.split("\n").map((line) => richInline(line)).join("<br>")}</p>`
+  ).join("");
+}
+/* One AI box: optional one-tap explanation button + small chat.
+   opts: { mode, context, explainLabel, cacheKey, placeholder, history } */
+function mountAiBox(container, opts) {
+  if (!container) return;
+  if (!aiAvailable()) {
+    container.innerHTML = `<div class="ai-box">
+      <div class="ai-head">🤖 AI tutor</div>
+      <p class="muted small" style="margin:0">Sign in with your account to use the AI tutor. It explains in simple English.</p>
+    </div>`;
+    return;
+  }
+  const history = opts.history || [];
+  container.innerHTML = `<div class="ai-box">
+    <div class="ai-head">🤖 AI tutor <span class="muted small">· simple English</span></div>
+    ${opts.mode === "hint"
+      ? `<p class="muted small ai-note">Before you answer, the AI gives hints only — not the answer.</p>` : ""}
+    ${opts.explainLabel
+      ? `<button class="btn secondary block ai-explain-btn">${esc(opts.explainLabel)}</button>` : ""}
+    <div class="ai-thread" aria-live="polite"></div>
+    <p class="ai-error" hidden></p>
+    <div class="ai-ask-row">
+      <input class="ai-input" type="text" maxlength="1000"
+        placeholder="${esc(opts.placeholder || "Ask about this question…")}"
+        autocomplete="off" aria-label="Ask the AI tutor">
+      <button class="btn ai-send-btn">Ask</button>
+    </div>
+  </div>`;
+  const thread = container.querySelector(".ai-thread");
+  const errorBox = container.querySelector(".ai-error");
+  const input = container.querySelector(".ai-input");
+  const sendBtn = container.querySelector(".ai-send-btn");
+  const explainBtn = container.querySelector(".ai-explain-btn");
+  let busy = false;
+
+  const renderThread = (thinking) => {
+    thread.innerHTML = history.map((m) =>
+      `<div class="ai-msg ${m.role === "user" ? "ai-msg-user" : "ai-msg-ai"}">
+        ${m.role === "user" ? `<p>${esc(m.content)}</p>` : aiTextHtml(m.content)}
+      </div>`).join("") +
+      (thinking
+        ? `<div class="ai-msg ai-msg-ai ai-thinking">🤖 Thinking…</div>` : "");
+  };
+  const setBusy = (on) => {
+    busy = on;
+    sendBtn.disabled = on;
+    input.disabled = on;
+    if (explainBtn) explainBtn.disabled = on;
+    renderThread(on);
+  };
+  const showError = (code) => {
+    errorBox.textContent = aiErrorMessage(code);
+    errorBox.hidden = false;
+  };
+  const ask = async (mode, userText, cacheKey) => {
+    if (busy) return;
+    errorBox.hidden = true;
+    if (cacheKey) {
+      const cached = loadAiCache()[cacheKey];
+      if (cached) {
+        history.push({ role: "model", content: cached });
+        renderThread(false);
+        return;
+      }
+    }
+    history.push({ role: "user", content: userText });
+    setBusy(true);
+    try {
+      const reply = await callAiTutor(mode, opts.context, history.slice(-12));
+      history.push({ role: "model", content: reply });
+      if (cacheKey) {
+        loadAiCache()[cacheKey] = reply;
+        saveAiCache();
+      }
+    } catch (e) {
+      history.pop(); // let them retry the same question
+      showError(e && e.code);
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (explainBtn) {
+    explainBtn.onclick = () => {
+      explainBtn.hidden = true;
+      ask("explain",
+        opts.explainPrompt ||
+          "Why is my answer wrong? Explain in simple English and give a real-life example.",
+        opts.cacheKey || null);
+    };
+  }
+  const send = () => {
+    const text = input.value.trim();
+    if (!text || busy) return;
+    input.value = "";
+    const mode = opts.mode === "hint" ? "hint"
+      : opts.mode === "lesson" ? "lesson" : "chat";
+    ask(mode, text, null);
+  };
+  sendBtn.onclick = send;
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); send(); }
+  });
+  renderThread(false);
+}
+/* AI box for a practice/review question. Before answering: hint mode.
+   After answering: one-tap explanation + full chat. */
+function mountAiQuestion(container, p) {
+  if (!p.aiHistory) p.aiHistory = [];
+  if (!p.answered) {
+    mountAiBox(container, {
+      mode: "hint",
+      context: aiContextFor(p, false),
+      history: p.aiHistory,
+      placeholder: "Ask for a hint…",
+    });
+    return;
+  }
+  const wrong = !p.isCorrect;
+  mountAiBox(container, {
+    mode: "chat",
+    context: aiContextFor(p, true),
+    history: p.aiHistory,
+    explainLabel: wrong
+      ? "🤖 Why is my answer wrong?"
+      : "🤖 Explain more simply",
+    explainPrompt: wrong
+      ? "Why is my answer wrong? Explain in simple English where my thinking went wrong, and give a real-life example."
+      : "Explain this answer more simply in simple English, with a real-life example.",
+    cacheKey: `explain:${qkey(p.q)}:${yourAnswerText(p)}`,
+    placeholder: "Ask about this question…",
+  });
 }
 
 /* ───────────────────────── exam session ───────────────────────── */
@@ -2272,13 +2513,14 @@ function finishSpeed() {
     </div>
     ${summaryActionsHtml("speedTop", actions)}
     ${s.wrong.length ? `<div class="card"><h2>What you missed</h2>
-      ${s.wrong.map((p) => reviewItemHtml(p)).join("")}</div>`
+      ${s.wrong.map((p, i) => reviewItemHtml(p, i)).join("")}</div>`
       : `<div class="card empty">🎉 No misses that round.</div>`}
     ${summaryActionsHtml("speedBottom", actions)}`;
   session = null;
   showSummaryTab("practice");
   wireSummaryActions("speedTop", actions);
   wireSummaryActions("speedBottom", actions);
+  wireReviewAi(s.wrong);
   window.scrollTo(0, 0);
 }
 
@@ -4215,6 +4457,7 @@ function showLesson(ch, backTo) {
         ${linked.length ? `<button class="btn" id="lessonQuestions">📚 Lesson questions (${linked.length})</button>` : ""}
         <button class="btn secondary" id="lessonFlash">🃏 Flashcards</button>
       </div>
+      <div id="lessonAi"></div>
       <button class="btn secondary block" id="lessonChapter" style="margin-top:.7rem">
         ← Back to Chapter ${ch} steps</button>
       ${next ? `<button class="btn secondary block" id="lessonNext" style="margin-top:.7rem">
@@ -4237,6 +4480,14 @@ function showLesson(ch, backTo) {
   document.getElementById("lessonChapter").onclick = () => showChapter(ch);
   const nx = document.getElementById("lessonNext");
   if (nx) nx.onclick = () => showChapter(ch + 1);
+  mountAiBox(document.getElementById("lessonAi"), {
+    mode: "lesson",
+    context: {
+      chapter: `Chapter ${ch} · ${CHAPTERS[ch] || ""}`,
+      lessonTitle: lesson.title || "",
+    },
+    placeholder: "Ask about this lesson…",
+  });
   window.scrollTo(0, 0);
 }
 
