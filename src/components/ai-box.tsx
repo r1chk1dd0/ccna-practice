@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Bot, Send, Loader2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Bot, Send, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RichText } from "./shared";
@@ -56,44 +57,63 @@ export function AiBox({ mode, context, explainLabel, cacheKey }: {
   };
 
   return (
-    <div className="rounded-lg border bg-card p-4">
-      <div className="flex items-center gap-2 font-medium">
-        <Bot className="size-5 text-primary" /> AI tutor
-        <span className="text-sm font-normal text-muted-foreground">· simple English</span>
+    <div className="card-shadow relative overflow-hidden rounded-3xl border border-primary/25 bg-card p-5">
+      <div aria-hidden className="pointer-events-none absolute -right-12 -top-16 size-36 rounded-full bg-violet/15 blur-2xl" />
+      <div className="relative flex items-center gap-3">
+        <span className="hero-mesh flex size-11 shrink-0 items-center justify-center rounded-2xl">
+          <Bot className="size-6" />
+        </span>
+        <div>
+          <p className="flex items-center gap-1.5 font-extrabold tracking-tight">
+            AI tutor <Sparkles className="size-4 text-amber-ink" />
+          </p>
+          <p className="text-sm text-muted-foreground">Simple English, step by step</p>
+        </div>
       </div>
       {mode === "hint" && (
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="relative mt-3 text-sm text-muted-foreground">
           Ask for a hint. Before you answer, the AI gives hints only — not the answer.
         </p>
       )}
       {!user ? (
         <>
-          {explainLabel && <Button className="mt-3 w-full" disabled>{explainLabel}</Button>}
-          <p className="mt-2 text-sm text-muted-foreground">
+          {explainLabel && <Button className="relative mt-4 w-full rounded-full" disabled>{explainLabel}</Button>}
+          <p className="relative mt-2 text-sm text-muted-foreground">
             Sign in with your account to use the AI tutor.
           </p>
         </>
       ) : (
         <>
           {explainLabel && (
-            <Button className="mt-3 w-full" size="lg" disabled={busy}
+            <Button className="relative mt-4 w-full rounded-full" size="lg" disabled={busy}
               onClick={() => ask([{ role: "user", content: explainLabel }], true)}>
               {busy ? <Loader2 className="animate-spin" /> : <Bot />} {explainLabel}
             </Button>
           )}
           {thread.length > 0 && (
-            <div className="mt-4 space-y-3" aria-live="polite">
+            <div className="relative mt-4 space-y-3" aria-live="polite">
+              <AnimatePresence initial={false}>
               {thread.map((m, i) => (
-                <div key={i} className={m.role === "user"
-                  ? "ml-8 rounded-lg bg-accent px-3.5 py-2.5 text-accent-foreground"
-                  : "mr-2 rounded-lg bg-secondary px-3.5 py-2.5"}>
+                <motion.div key={i}
+                  initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                  className={m.role === "user"
+                    ? "ml-10 rounded-3xl rounded-br-lg bg-primary px-4 py-3 font-medium text-primary-foreground"
+                    : "mr-4 rounded-3xl rounded-bl-lg bg-secondary px-4 py-3"}>
                   <RichText text={m.content} />
-                </div>
+                </motion.div>
               ))}
+              </AnimatePresence>
+              {busy && (
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                  className="mr-4 flex items-center gap-2 rounded-3xl rounded-bl-lg bg-secondary px-4 py-3 text-sm font-semibold text-muted-foreground">
+                  <Loader2 className="size-4 animate-spin" /> Thinking…
+                </motion.div>
+              )}
             </div>
           )}
-          {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
-          <form className="mt-3 flex gap-2" onSubmit={(e) => {
+          {error && <p className="relative mt-3 rounded-2xl bg-destructive-bg px-4 py-3 text-sm font-medium text-destructive">{error}</p>}
+          <form className="relative mt-4 flex gap-2" onSubmit={(e) => {
             e.preventDefault();
             const text = input.trim();
             if (!text || busy) return;
@@ -104,8 +124,9 @@ export function AiBox({ mode, context, explainLabel, cacheKey }: {
           }}>
             <Input value={input} onChange={(e) => setInput(e.target.value)}
               placeholder={mode === "hint" ? "Ask for a hint…" : "Ask about this…"}
+              className="rounded-full"
               aria-label="Ask the AI tutor" />
-            <Button type="submit" size="icon" className="min-h-12 min-w-12 shrink-0"
+            <Button type="submit" size="icon" className="min-h-13 min-w-13 shrink-0 rounded-full"
               disabled={busy || !input.trim()} aria-label="Send">
               {busy ? <Loader2 className="animate-spin" /> : <Send />}
             </Button>

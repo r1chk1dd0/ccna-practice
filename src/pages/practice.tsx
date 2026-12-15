@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Shuffle, Target, Timer, Check, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Shuffle, Target, Timer, Check, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { PageTitle, EmptyState } from "@/components/shared";
+import { PageTitle, EmptyState, IconTile, SectionTitle, Ring, celebrate } from "@/components/shared";
 import { PracticeSession } from "./practice-session";
 import { useStore } from "@/lib/store";
 import { mistakesPool, prepare } from "@/lib/logic";
@@ -23,57 +24,69 @@ export function PracticePage({ nav }: { nav: Navigate }) {
       <PageTitle title="Practice"
         sub={seen ? `${seen} questions answered · ${Math.round((correct / seen) * 100)}% correct overall`
           : "Questions from all 17 chapters, with help after every answer."} />
-      <Card>
-        <CardContent className="space-y-4 p-5">
-          <div className="flex items-center gap-3">
-            <Shuffle className="size-6 text-primary" />
+      <div className="hero-mesh relative overflow-hidden rounded-[2rem] p-5 sm:p-6">
+        <div aria-hidden className="pointer-events-none absolute -right-12 -top-16 size-44 rounded-full border-[14px] border-white/10" />
+        <div className="relative space-y-4">
+          <div className="flex items-center gap-3.5">
+            <span className="flex size-13 shrink-0 items-center justify-center rounded-[1.1rem] bg-white/15 backdrop-blur-sm">
+              <Shuffle className="size-6" />
+            </span>
             <div>
-              <p className="font-medium">Mixed practice</p>
-              <p className="text-sm text-muted-foreground">All chapters mixed together.</p>
+              <p className="text-lg font-extrabold tracking-tight">Mixed practice</p>
+              <p className="hero-dim text-sm font-medium">All chapters mixed together.</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="How many questions">
             {[10, 20, 40].map((n) => (
-              <Button key={n} variant={count === n ? "default" : "outline"}
-                onClick={() => setCount(n)} className="flex-1">{n} questions</Button>
+              <button key={n} onClick={() => setCount(n)} aria-pressed={count === n}
+                className={`min-h-12 flex-1 rounded-full px-4 font-extrabold tabular-nums transition-all active:scale-95 ${
+                  count === n ? "bg-lime text-ink shadow-lg" : "bg-white/15 text-white hover:bg-white/25"}`}>
+                {n} questions
+              </button>
             ))}
           </div>
-          <Button size="lg" className="w-full" onClick={() => {
-            saveRoadmap({ ...roadmap, mixedCount: (roadmap.mixedCount || 0) + count });
-            nav({ name: "mixed", count });
-          }}>
-            Start practice <ArrowRight />
-          </Button>
-        </CardContent>
-      </Card>
-      <button onClick={() => nav({ name: "mistakes" })}
-        className="flex w-full items-center gap-3.5 rounded-lg border bg-card p-4 text-left hover:border-primary/50">
-        <Target className="size-6 shrink-0 text-primary" />
+          <motion.div whileTap={{ scale: 0.98 }}>
+            <Button size="lg" variant="lime" className="group w-full rounded-full" onClick={() => {
+              saveRoadmap({ ...roadmap, mixedCount: (roadmap.mixedCount || 0) + count });
+              nav({ name: "mixed", count });
+            }}>
+              Start practice <ArrowRight className="transition-transform group-hover:translate-x-1" />
+            </Button>
+          </motion.div>
+        </div>
+      </div>
+      <motion.button whileTap={{ scale: 0.98 }} onClick={() => nav({ name: "mistakes" })}
+        className="card-shadow flex w-full items-center gap-3.5 rounded-[1.75rem] border border-border/70 bg-card p-4 text-left">
+        <IconTile icon={Target} tone="amber" />
         <span className="flex-1">
-          <span className="block font-medium">My mistakes</span>
+          <span className="block font-bold">My mistakes</span>
           <span className="block text-sm text-muted-foreground">
             {mistakes ? `${mistakes} question${mistakes === 1 ? "" : "s"} to fix` : "Nothing here. Well done."}
           </span>
         </span>
-        <ArrowRight className="size-5 text-muted-foreground" />
-      </button>
-      <button onClick={() => nav({ name: "speed" })}
-        className="flex w-full items-center gap-3.5 rounded-lg border bg-card p-4 text-left hover:border-primary/50">
-        <Timer className="size-6 shrink-0 text-primary" />
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary">
+          <ArrowRight className="size-5" />
+        </span>
+      </motion.button>
+      <motion.button whileTap={{ scale: 0.98 }} onClick={() => nav({ name: "speed" })}
+        className="card-shadow flex w-full items-center gap-3.5 rounded-[1.75rem] border border-border/70 bg-card p-4 text-left">
+        <IconTile icon={Zap} tone="pink" />
         <span className="flex-1">
-          <span className="block font-medium">Speed round</span>
+          <span className="block font-bold">Speed round</span>
           <span className="block text-sm text-muted-foreground">As many as you can in 60 seconds.</span>
         </span>
-        <ArrowRight className="size-5 text-muted-foreground" />
-      </button>
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary">
+          <ArrowRight className="size-5" />
+        </span>
+      </motion.button>
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Practice one chapter</h2>
+        <SectionTitle>Practice one chapter</SectionTitle>
         <div className="flex flex-wrap gap-2">
           {Object.keys(CHAPTERS).map((k) => (
-            <Button key={k} variant="outline" className="min-h-11"
-              onClick={() => nav({ name: "chapterPractice", chapter: Number(k) })}>
+            <button key={k} onClick={() => nav({ name: "chapterPractice", chapter: Number(k) })}
+              className="min-h-12 rounded-full border-[1.5px] border-input bg-card px-4 font-bold tabular-nums transition-all hover:border-primary/50 hover:bg-accent/60 active:scale-95">
               Ch {k}
-            </Button>
+            </button>
           ))}
         </div>
       </section>
@@ -99,7 +112,7 @@ export function MistakesPage({ nav }: { nav: Navigate }) {
         <PageTitle title="My mistakes" />
         <EmptyState title="No mistakes to fix"
           sub="Questions you answer wrong will wait for you here.">
-          <Button onClick={() => nav(tabRoute("practice"))}>Go to practice</Button>
+          <Button className="rounded-full" onClick={() => nav(tabRoute("practice"))}>Go to practice</Button>
         </EmptyState>
       </div>
     );
@@ -131,7 +144,7 @@ export function SpeedPage({ nav }: { nav: Navigate }) {
     window.clearInterval(timer.current);
     timer.current = window.setInterval(() => {
       setSeconds((s) => {
-        if (s <= 1) { window.clearInterval(timer.current); setRunning(false); return 0; }
+        if (s <= 1) { window.clearInterval(timer.current); setRunning(false); celebrate(); return 0; }
         return s - 1;
       });
     }, 1000);
@@ -156,41 +169,48 @@ export function SpeedPage({ nav }: { nav: Navigate }) {
           <p className="font-medium">Speed round</p>
           <p className="text-sm text-muted-foreground">60 seconds · one correct answer each</p>
         </div>
-        <span className="ml-auto text-2xl font-semibold tabular-nums">{fmtTime(seconds)}</span>
+        <span className={`ml-auto rounded-full px-3.5 py-1.5 text-xl font-extrabold tabular-nums ${running && seconds <= 10 ? "bg-destructive-bg text-destructive" : "bg-secondary"}`}>{fmtTime(seconds)}</span>
       </div>
-      <Progress value={(seconds / 60) * 100} />
+      <Progress value={(seconds / 60) * 100} tone={seconds <= 10 && running ? "amber" : "brand"} />
       {!running && seconds === 60 && (
-        <Card><CardContent className="space-y-4 p-5 text-center">
-          <p className="text-muted-foreground">Answer as many questions as you can in 60 seconds.</p>
-          <Button size="lg" className="w-full" onClick={start}>Start</Button>
-        </CardContent></Card>
+        <div className="hero-mesh rounded-[2rem] p-6 text-center">
+          <Zap className="floaty mx-auto size-10 text-lime" />
+          <p className="mt-3 text-lg font-bold">Answer as many questions as you can in 60 seconds.</p>
+          <Button size="lg" variant="lime" className="mt-4 w-full rounded-full" onClick={start}>Start</Button>
+        </div>
       )}
       {!running && seconds === 0 && (
         <div className="space-y-4">
-          <div className="rounded-lg border bg-card p-6 text-center">
-            <p className="text-5xl font-semibold tabular-nums">{score}/{answered}</p>
-            <p className="mt-1 text-muted-foreground">Time is up. Good speed.</p>
+          <div className="hero-mesh flex flex-col items-center rounded-[2rem] p-6 text-center">
+            <Ring value={answered ? (score / answered) * 100 : 0} label="Speed round score" sub="correct" size={140} tone="lime" />
+            <p className="mt-4 text-xl font-extrabold tabular-nums">{score}/{answered}</p>
+            <p className="hero-dim mt-1 font-semibold">Time is up. Good speed.</p>
           </div>
-          <Button size="lg" className="w-full" onClick={start}>Play again</Button>
-          <Button variant="outline" className="w-full" onClick={() => nav(tabRoute("practice"))}>
+          <Button size="lg" variant="lime" className="w-full rounded-full" onClick={start}>Play again</Button>
+          <Button variant="outline" className="w-full rounded-full" onClick={() => nav(tabRoute("practice"))}>
             Back to practice
           </Button>
         </div>
       )}
       {running && (
         <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">Score {score} · Answered {answered}</p>
-          <h2 className="whitespace-pre-wrap text-lg font-medium leading-relaxed">{q.question}</h2>
+          <p className="flex gap-2 text-sm font-bold tabular-nums">
+            <span className="rounded-full bg-success-bg px-3 py-1 text-success">Score {score}</span>
+            <span className="rounded-full bg-secondary px-3 py-1 text-muted-foreground">Answered {answered}</span>
+          </p>
+          <h2 className="whitespace-pre-wrap text-[1.3rem] font-bold leading-snug tracking-tight">{q.question}</h2>
           <div className="space-y-2.5">
             {p.options.map((o, i) => (
-              <button key={i} onClick={() => pick(i)}
-                className={`flex min-h-14 w-full items-center gap-3 rounded-lg border bg-card px-4 py-3.5 text-left transition-colors ${
+              <motion.button key={i} onClick={() => pick(i)} whileTap={{ scale: 0.98 }}
+                animate={picked === i && !o.correct ? { x: [0, -7, 7, -5, 5, 0] } : { x: 0 }}
+                transition={{ duration: 0.35 }}
+                className={`card-shadow flex min-h-16 w-full items-center gap-3 rounded-3xl border-2 bg-card px-4 py-4 text-left font-medium transition-colors ${
                   picked !== null && o.correct ? "border-success bg-success-bg"
-                  : picked === i ? "border-destructive bg-destructive-bg" : "hover:border-primary/50"}`}>
-                <span className="flex-1 [overflow-wrap:anywhere]">{o.text}</span>
+                  : picked === i ? "border-destructive bg-destructive-bg" : "border-border/70 hover:border-primary/45"}`}>
+                <span className="flex-1 leading-snug [overflow-wrap:anywhere]">{o.text}</span>
                 {picked !== null && o.correct && <Check className="size-5 text-success" />}
                 {picked === i && !o.correct && <X className="size-5 text-destructive" />}
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>

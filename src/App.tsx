@@ -13,7 +13,7 @@ import { PracticePage, MixedPage, MistakesPage, SpeedPage } from "@/pages/practi
 import { ExamPage, ExamRunPage } from "@/pages/exam";
 import { LabsPage, LabPage } from "@/pages/labs";
 import { Leaderboard } from "@/components/leaderboard";
-import { PageTitle } from "@/components/shared";
+import { PageTitle, Avatar, SkeletonRows } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 
 const TABS: { tab: Tab; label: string; icon: typeof Home }[] = [
@@ -46,13 +46,15 @@ function Shell() {
 
   if (!ready || !data)
     return (
-      <main className="flex min-h-dvh items-center justify-center px-5">
+      <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-5">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
-            <Network className="size-7" />
+          <div className="hero-mesh floaty mx-auto mb-5 flex size-16 items-center justify-center rounded-[1.4rem]">
+            <Network className="size-8" />
           </div>
-          <p className="text-muted-foreground">{ready ? "Could not load the questions. Check your connection and refresh." : "Loading…"}</p>
+          <p className="text-lg font-bold tracking-tight">CCNA Practice</p>
+          <p className="mt-1 text-muted-foreground">{ready ? "Could not load the questions. Check your connection and refresh." : "Loading your path…"}</p>
         </div>
+        {!ready && <div className="mt-8"><SkeletonRows rows={3} /></div>}
       </main>
     );
 
@@ -60,14 +62,19 @@ function Shell() {
 
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-30 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-14 w-full max-w-2xl items-center gap-2.5 px-4">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Network className="size-4.5" />
+      <header className="sticky top-0 z-30 bg-background/75 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 w-full max-w-2xl items-center gap-2.5 px-4">
+          <span className="hero-mesh flex size-10 items-center justify-center rounded-2xl">
+            <Network className="size-5" />
           </span>
-          <span className="font-semibold tracking-tight">CCNA Practice</span>
-          <span className="ml-auto flex items-center gap-1">
-            {username && <span className="hidden max-w-32 truncate text-sm text-muted-foreground sm:block">{username}</span>}
+          <span className="text-[1.05rem] font-extrabold tracking-tight">CCNA <span className="text-gradient">Practice</span></span>
+          <span className="ml-auto flex items-center gap-2">
+            {username && (
+              <span className="flex items-center gap-2">
+                <span className="hidden max-w-32 truncate text-sm font-semibold sm:block">{username}</span>
+                <Avatar name={username} className="size-9" />
+              </span>
+            )}
             {user && (
               <Button variant="ghost" size="icon" aria-label="Sign out"
                 onClick={() => { if (window.confirm("Sign out?")) void signOut(); }}>
@@ -78,11 +85,11 @@ function Shell() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-6">
+      <main className="mx-auto w-full max-w-2xl px-4 pb-36 pt-5">
         <AnimatePresence mode="wait">
           <motion.div key={JSON.stringify(route)}
-            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }}>
+            initial={{ opacity: 0, y: 14, scale: 0.995 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}>
             {route.name === "tab" && route.tab === "home" && <HomePage nav={nav} />}
             {route.name === "tab" && route.tab === "learn" && <LearnPage nav={nav} />}
             {route.name === "tab" && route.tab === "practice" && <PracticePage nav={nav} />}
@@ -109,7 +116,7 @@ function Shell() {
         </AnimatePresence>
 
         {route.name === "tab" && route.tab === "home" && user && (
-          <div className="mt-10 border-t pt-5 text-center">
+          <div className="mt-10 pt-2 text-center">
             <button className="text-sm text-muted-foreground underline-offset-4 hover:underline"
               onClick={() => {
                 if (window.confirm("Delete all your progress? This can't be undone."))
@@ -123,22 +130,25 @@ function Shell() {
 
       {!inSession && (
         <nav aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-30 border-t bg-card pb-[env(safe-area-inset-bottom)]">
-          <div className="mx-auto grid w-full max-w-2xl grid-cols-5">
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="glass pointer-events-auto mx-auto grid w-full max-w-xl grid-cols-5 rounded-[1.75rem] p-1.5">
             {TABS.map(({ tab: t, label, icon: Icon }) => {
               const active = tab === t;
               return (
                 <button key={t} onClick={() => nav(tabRoute(t))}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative flex min-h-16 flex-col items-center justify-center gap-1 px-1 py-2 text-xs font-medium transition-colors",
-                    active ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
+                    "relative flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[1.35rem] px-1 py-1.5 text-[0.72rem] font-bold transition-colors active:scale-95",
+                    active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
                   {active && (
                     <motion.span layoutId="tab-pill"
-                      className="absolute inset-x-2 inset-y-1.5 rounded-lg bg-accent"
-                      transition={{ type: "spring", stiffness: 500, damping: 40 }} />
+                      className="btn-primary-shadow absolute inset-0 rounded-[1.35rem] bg-primary"
+                      transition={{ type: "spring", stiffness: 480, damping: 38 }} />
                   )}
-                  <Icon className="relative size-6" />
+                  <motion.span className="relative" animate={{ scale: active ? 1.12 : 1, y: active ? -1 : 0 }}
+                    transition={{ type: "spring", stiffness: 500, damping: 28 }}>
+                    <Icon className="size-6" strokeWidth={active ? 2.5 : 2} />
+                  </motion.span>
                   <span className="relative">{label}</span>
                 </button>
               );
@@ -150,7 +160,7 @@ function Shell() {
       <AnimatePresence>
         {toast && (
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }}
-            className="fixed inset-x-4 bottom-24 z-50 mx-auto max-w-md rounded-lg bg-foreground px-4 py-3 text-center text-sm text-background shadow-lg"
+            className="pop-shadow fixed inset-x-4 bottom-28 z-50 mx-auto max-w-md rounded-full bg-ink px-5 py-3.5 text-center text-sm font-semibold text-white"
             role="status">
             {toast}
           </motion.div>
