@@ -1,0 +1,1518 @@
+{
+  "lessons": [
+    {
+      "chapter": 1,
+      "title": "Networking Today",
+      "minutes": 5,
+      "intro": "A network connects computers. Computers in a network can share files and services.",
+      "cards": [
+        {
+          "heading": "What is a network?",
+          "body": "A **host** is a device on a network.\nA phone, laptop and printer can be hosts.\nA **server** gives a service to other devices.\nA **client** asks a server for a service.\nOne device can be a client and a server.\nA home printer can share printing with laptops.",
+          "example": "Your laptop asks a web server for a page.\nYour laptop is the client.\nThe web server is the server."
+        },
+        {
+          "heading": "Peer-to-peer and client-server",
+          "body": "In a **peer-to-peer** network, devices share directly.\nNo central server controls the sharing.\nThis is simple and cheap for a small home.\nIn a **client-server** network, a server gives services.\nThis is better for many users.\nIt is easier to control and protect.",
+          "table": {
+            "headers": [
+              "Type",
+              "Main idea",
+              "Good for"
+            ],
+            "rows": [
+              [
+                "Peer-to-peer",
+                "Devices share directly",
+                "Small home"
+              ],
+              [
+                "Client-server",
+                "Server gives services",
+                "School or office"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "LAN, WAN and the internet",
+          "body": "A **LAN** is a local area network.\nIt covers a small place, like one building.\nA **WAN** is a wide area network.\nIt connects places that are far apart.\nThe **internet** connects many networks in the world.\nAn **intranet** is a private network for one organisation.\nAn **extranet** gives safe access to outside partners."
+        },
+        {
+          "heading": "Speed and cloud services",
+          "body": "**Bandwidth** is how much data can move in one second.\nMore bandwidth can move more data.\n**Throughput** is the real speed you get.\nThroughput is often lower than bandwidth.\n**Cloud computing** means services run on internet servers.\nYou use the service. You do not own the server.\nThis can save money and time.",
+          "example": "A road can hold 100 cars.\nOnly 40 cars use the road now.\nBandwidth is like 100. Throughput is like 40."
+        },
+        {
+          "heading": "Common security words",
+          "body": "**Malware** is malicious software.\n**Spyware** secretly collects information about you.\n**Adware** shows unwanted advertisements.\n**Antivirus** finds and removes malicious software.\n**Antispyware** finds and removes spyware.\nA **firewall** controls traffic in and out.\nAn **IPS** watches traffic and can stop attacks.\nA **VPN** makes a private, safe path on a public network.",
+          "table": {
+            "headers": [
+              "Word",
+              "Simple meaning"
+            ],
+            "rows": [
+              [
+                "Spyware",
+                "Collects information secretly"
+              ],
+              [
+                "Adware",
+                "Shows unwanted advertisements"
+              ],
+              [
+                "Firewall",
+                "Controls traffic"
+              ],
+              [
+                "VPN",
+                "Private safe path"
+              ]
+            ]
+          }
+        }
+      ],
+      "remember": [
+        "A client asks. A server gives.",
+        "A LAN is small. A WAN is wide.",
+        "Bandwidth is maximum. Throughput is real speed.",
+        "A VPN makes a private safe path."
+      ],
+      "questionKeys": [
+        "9v0",
+        "135v0",
+        "65v0",
+        "143v0"
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "Basic Switch and End Device Configuration",
+      "minutes": 5,
+      "intro": "A switch connects devices in one local network. You must set up a switch in a safe way.",
+      "cards": [
+        {
+          "heading": "Switch, console and CLI",
+          "body": "A **switch** connects devices in one local network.\nIt sends data to the correct device.\nThe **console** is a direct cable connection for setup.\nYou use the console for first setup.\nThe **CLI** is the command line.\nYou type commands in the CLI.\nPress `?` to see help for commands.",
+          "example": "Type `en` and press Enter.\nThis is short for `enable`."
+        },
+        {
+          "heading": "Three main modes",
+          "body": "User EXEC mode has the prompt `Switch>`.\nYou can look, but you cannot change settings.\nPrivileged EXEC mode has the prompt `Switch#`.\nType `enable` to enter this mode.\nGlobal configuration mode has `Switch(config)#`.\nType `configure terminal` to enter it.\nYou change device settings in this mode.",
+          "table": {
+            "headers": [
+              "Mode",
+              "Prompt",
+              "Use"
+            ],
+            "rows": [
+              [
+                "User EXEC",
+                "Switch>",
+                "Look only"
+              ],
+              [
+                "Privileged EXEC",
+                "Switch#",
+                "Check and save"
+              ],
+              [
+                "Global config",
+                "Switch(config)#",
+                "Change settings"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Names and passwords",
+          "body": "Give the device a clear name.\nUse `hostname S1` in global configuration mode.\nProtect privileged mode with `enable secret`.\nProtect console access with a password.\nProtect remote access with a password.\nUse strong passwords. Do not use easy words.\nA **banner** is a message at login.\nUse `banner motd # Authorised users only #`."
+        },
+        {
+          "heading": "Telnet and SSH",
+          "body": "**Telnet** gives remote CLI access.\nTelnet sends passwords as plain text.\nOther people can read plain text.\n**SSH** also gives remote CLI access.\nSSH encrypts the data.\n**Encryption** converts data into a form that only authorised users can read.\nUse SSH, not Telnet.\nSSH protects your password and session.",
+          "table": {
+            "headers": [
+              "Method",
+              "Safe?",
+              "Why"
+            ],
+            "rows": [
+              [
+                "Telnet",
+                "No",
+                "Plain text"
+              ],
+              [
+                "SSH",
+                "Yes",
+                "Encrypted"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Save your work",
+          "body": "**RAM** holds the running configuration.\nRAM loses data when power stops.\n**NVRAM** holds the startup configuration.\nNVRAM keeps data when power stops.\nType `copy running-config startup-config` to save.\nShort form: `copy run start`.\n`show startup-config` shows the saved configuration.\n`service password-encryption` hides plain passwords in files."
+        }
+      ],
+      "remember": [
+        "`Switch>` is user mode. `Switch#` is privileged mode.",
+        "Use SSH for remote access. Do not use Telnet.",
+        "Save with `copy run start`.",
+        "RAM is temporary. NVRAM keeps saved settings."
+      ],
+      "questionKeys": [
+        "66v0",
+        "103v0",
+        "139v0",
+        "81v0"
+      ]
+    },
+    {
+      "chapter": 3,
+      "title": "Protocols and Models",
+      "minutes": 6,
+      "intro": "A protocol is an agreed set of rules. Devices use protocols to communicate with each other.",
+      "cards": [
+        {
+          "heading": "What is a protocol?",
+          "body": "A **protocol** is a set of rules.\nDevices follow agreed rules when they communicate.\nRules say how to send a message.\nRules say how to answer a message.\nAn **open standard** is public.\nMany companies can use an open standard.\nA **proprietary protocol** belongs to one company.\nOnly that company controls it.",
+          "example": "People need common rules to talk.\nComputers also need common rules."
+        },
+        {
+          "heading": "Message rules",
+          "body": "Protocols define three important things.\n1. **Encoding**: change data into signals.\n2. **Formatting**: put data in the correct form.\n3. **Timing**: control speed and waiting time.\n**Size** also matters for messages.\nBig messages are cut into small pieces.\n**Delivery options** say who gets the message.\nOne device, many devices, or all devices."
+        },
+        {
+          "heading": "The OSI model: 7 layers",
+          "body": "The **OSI model** has 7 layers.\nA **layer** is one level with one job.\nLayer 7 Application: services for users.\nLayer 6 Presentation: format and encryption.\nLayer 5 Session: start and manage conversations.\nLayer 4 Transport: deliver to the correct program.\nLayer 3 Network: IP addresses and routing.\nLayer 2 Data Link: MAC addresses and frames.\nLayer 1 Physical: cables, signals and bits.",
+          "table": {
+            "headers": [
+              "Layer",
+              "Name",
+              "Key word"
+            ],
+            "rows": [
+              [
+                "7",
+                "Application",
+                "User service"
+              ],
+              [
+                "6",
+                "Presentation",
+                "Format"
+              ],
+              [
+                "5",
+                "Session",
+                "Conversation"
+              ],
+              [
+                "4",
+                "Transport",
+                "Port"
+              ],
+              [
+                "3",
+                "Network",
+                "IP"
+              ],
+              [
+                "2",
+                "Data Link",
+                "MAC"
+              ],
+              [
+                "1",
+                "Physical",
+                "Bit"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "The TCP/IP model: 4 layers",
+          "body": "The **TCP/IP model** has 4 layers.\nApplication layer: HTTP, DNS, DHCP, FTP.\nTransport layer: TCP and UDP.\nInternet layer: IP. It routes packets.\nNetwork Access layer: Ethernet and Wi-Fi.\nTCP/IP Application equals OSI layers 5, 6 and 7.\nTCP/IP Internet equals OSI Network layer.",
+          "table": {
+            "headers": [
+              "TCP/IP layer",
+              "OSI layers"
+            ],
+            "rows": [
+              [
+                "Application",
+                "5, 6, 7"
+              ],
+              [
+                "Transport",
+                "4"
+              ],
+              [
+                "Internet",
+                "3"
+              ],
+              [
+                "Network Access",
+                "1, 2"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Encapsulation and PDU names",
+          "body": "**Encapsulation** means add headers around data.\nA **header** is control information at the front.\nEach layer adds its own header.\nA **PDU** is the data unit at one layer.\nApplication PDU: **data**.\nTransport PDU: **segment** for TCP, **datagram** for UDP.\nNetwork PDU: **packet**.\nData Link PDU: **frame**.\nPhysical PDU: **bits**.",
+          "table": {
+            "headers": [
+              "Layer",
+              "PDU name"
+            ],
+            "rows": [
+              [
+                "Application",
+                "Data"
+              ],
+              [
+                "Transport",
+                "Segment / datagram"
+              ],
+              [
+                "Network",
+                "Packet"
+              ],
+              [
+                "Data Link",
+                "Frame"
+              ],
+              [
+                "Physical",
+                "Bits"
+              ]
+            ]
+          },
+          "example": "Data goes in a segment.\nThe segment goes in a packet.\nThe packet goes in a frame."
+        }
+      ],
+      "remember": [
+        "A protocol is a set of rules.",
+        "OSI has 7 layers. TCP/IP has 4 layers.",
+        "Data, segment, packet, frame, bits.",
+        "Internet layer routes packets between networks."
+      ],
+      "questionKeys": [
+        "3v0",
+        "36v0",
+        "147v0",
+        "38v0"
+      ]
+    },
+    {
+      "chapter": 4,
+      "title": "Physical Layer",
+      "minutes": 5,
+      "intro": "The physical layer moves bits. Bits travel as electrical, light or radio signals.",
+      "cards": [
+        {
+          "heading": "Bits and signals",
+          "body": "A **bit** is a 0 or a 1.\nThe physical layer moves bits.\nCopper cable uses electrical signals.\nFibre cable uses light signals.\nWireless uses radio signals.\n**Bandwidth** is how much data can move in one second.\nWe measure bandwidth in bits per second.\nExample: 1 Gbps means 1 billion bits per second."
+        },
+        {
+          "heading": "Copper cable problems",
+          "body": "**Attenuation** means a signal gets weaker.\nLong cables cause more attenuation.\n**EMI** is interference from electrical devices.\nFluorescent lights can cause EMI.\n**RFI** is interference from radio signals.\n**Crosstalk** is signal leak between wire pairs.\nTwisting wires helps stop crosstalk.\nBad cable ends also cause errors.",
+          "table": {
+            "headers": [
+              "Problem",
+              "Simple meaning"
+            ],
+            "rows": [
+              [
+                "Attenuation",
+                "Signal gets weaker"
+              ],
+              [
+                "EMI",
+                "Electrical interference"
+              ],
+              [
+                "Crosstalk",
+                "Leak between pairs"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "UTP cable",
+          "body": "**UTP** means unshielded twisted pair.\nIt has 4 pairs of copper wires.\nWires in each pair are twisted together.\nTwisting helps stop crosstalk and EMI.\nThe connector is called **RJ-45**.\nKeep untwisted wire very short at the end.\nUse correct cable categories, like Cat 6.\nFollow cable standards for safe installation.",
+          "example": "Ethernet LAN cable uses RJ-45.\nA phone cable often uses a smaller plug."
+        },
+        {
+          "heading": "Fibre-optic cable",
+          "body": "**Fibre** cable carries light in glass.\nFibre is fast and can go far.\nFibre does not have EMI problems.\n**Single-mode fibre** goes very far.\nIt uses a laser light source.\n**Multimode fibre** goes a shorter distance.\nIt uses an LED light source.\nFibre costs more. It needs special skills.",
+          "table": {
+            "headers": [
+              "Fibre type",
+              "Distance",
+              "Light"
+            ],
+            "rows": [
+              [
+                "Single-mode",
+                "Long",
+                "Laser"
+              ],
+              [
+                "Multimode",
+                "Shorter",
+                "LED"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Wireless",
+          "body": "**Wireless** sends data with radio waves.\nWalls can block or weaken radio signals.\nOther devices can cause interference.\nDistance also weakens the signal.\nPlan access point places with care.\nAn **access point** connects wireless devices to a LAN.\n**Zigbee** uses low power and low data rate.\nIt is popular for home automation and IoT.\n**IoT** means everyday objects connected to a network."
+        }
+      ],
+      "remember": [
+        "Physical layer moves bits as signals.",
+        "Attenuation means signal gets weaker.",
+        "Twisted wires help stop crosstalk.",
+        "UTP Ethernet uses RJ-45 connectors.",
+        "Fibre uses light. It has no EMI."
+      ],
+      "questionKeys": [
+        "34v0",
+        "117v0",
+        "122v0",
+        "2v0"
+      ]
+    },
+    {
+      "chapter": 5,
+      "title": "Number Systems",
+      "minutes": 6,
+      "intro": "Computers use binary numbers. Binary uses only 0 and 1.",
+      "cards": [
+        {
+          "heading": "Decimal and binary",
+          "body": "**Decimal** is our normal number system.\nDecimal uses digits 0 to 9.\n**Binary** uses only 0 and 1.\nEach binary digit is a **bit**.\n8 bits make one **byte**.\nAn IPv4 address has 32 bits.\nIt has 4 bytes. Example: `192.168.1.10`.\nEach byte is a number from 0 to 255."
+        },
+        {
+          "heading": "Bit values in one byte",
+          "body": "Write these values from left to right.\n`128 64 32 16 8 4 2 1`\nEach value is double the next value.\nA 1 means use this value.\nA 0 means do not use this value.\nAdd the values with a 1.\nThe total is the decimal number.",
+          "table": {
+            "headers": [
+              "Bit value",
+              "128",
+              "64",
+              "32",
+              "16",
+              "8",
+              "4",
+              "2",
+              "1"
+            ],
+            "rows": [
+              [
+                "Example bit",
+                "1",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "example": "Binary `11000000` means 128 + 64.\n128 + 64 = 192."
+        },
+        {
+          "heading": "Binary to decimal: steps",
+          "body": "1. Write `128 64 32 16 8 4 2 1`.\n2. Write the 8 binary bits under the values.\n3. Circle values with bit 1.\n4. Add the circled values.\nExample: `10101010`.\nValues with 1: 128, 32, 8, 2.\n128 + 32 + 8 + 2 = 170.",
+          "example": "`00001010` = 8 + 2 = 10.\n`11111111` = 255."
+        },
+        {
+          "heading": "Decimal to binary: steps",
+          "body": "1. Start with the biggest value, 128.\n2. Is the number 128 or more?\n3. Yes: write 1. Subtract 128.\n4. No: write 0.\n5. Repeat with 64, 32, 16, 8, 4, 2, 1.\nExample: make 10 in binary.\n10 has 8 and 2. So `00001010`."
+        },
+        {
+          "heading": "Hexadecimal",
+          "body": "**Hexadecimal** is short name **hex**.\nHex uses digits 0 to 9 and A to F.\nA=10, B=11, C=12, D=13, E=14, F=15.\nOne hex digit equals 4 bits.\nTwo hex digits equal one byte.\nIPv6 addresses use hex.\nMAC addresses also use hex.",
+          "table": {
+            "headers": [
+              "Hex",
+              "Decimal",
+              "Binary"
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "0000"
+              ],
+              [
+                "9",
+                "9",
+                "1001"
+              ],
+              [
+                "A",
+                "10",
+                "1010"
+              ],
+              [
+                "F",
+                "15",
+                "1111"
+              ]
+            ]
+          },
+          "example": "Hex `FF` = 255 in decimal.\nHex `10` = 16 in decimal."
+        }
+      ],
+      "remember": [
+        "Binary uses only 0 and 1.",
+        "Byte values: 128 64 32 16 8 4 2 1.",
+        "Add values where the bit is 1.",
+        "One hex digit equals 4 bits."
+      ],
+      "questionKeys": [
+        "120v0"
+      ]
+    },
+    {
+      "chapter": 6,
+      "title": "Data Link Layer",
+      "minutes": 6,
+      "intro": "The data link layer moves frames on one local network. A frame carries a packet to the next device.",
+      "cards": [
+        {
+          "heading": "What this layer does",
+          "body": "A **frame** is data with a header and trailer.\nA **header** is control information at the front.\nA **trailer** is control information at the end.\nThis layer uses **MAC addresses**.\nA MAC address identifies a network card.\nThis layer delivers frames on the local network.\nIt also checks frames for errors.\nIt controls access to the shared media.\n**Media** means cable or radio waves."
+        },
+        {
+          "heading": "LLC and MAC sublayers",
+          "body": "A **sublayer** is a smaller part of a layer.\n**LLC** is the top sublayer.\nLLC talks to the network layer above.\nLLC identifies which protocol is inside.\n**MAC** is the bottom sublayer.\nMAC talks to the physical layer below.\nMAC uses MAC addresses.\nMAC controls access to the media.",
+          "table": {
+            "headers": [
+              "Sublayer",
+              "Main job"
+            ],
+            "rows": [
+              [
+                "LLC",
+                "Talks to network layer"
+              ],
+              [
+                "MAC",
+                "Addresses and media access"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Frame fields",
+          "body": "A frame has important fields.\n**Destination MAC**: who receives the frame.\n**Source MAC**: who sent the frame.\n**Type/Length**: what protocol is inside.\n**Data**: the packet inside the frame.\n**FCS** is in the trailer.\nFCS checks if the frame changed.\nThe receiver calculates FCS again.\nDifferent FCS means an error. Drop the frame.",
+          "table": {
+            "headers": [
+              "Field",
+              "Job"
+            ],
+            "rows": [
+              [
+                "Destination MAC",
+                "Receiver"
+              ],
+              [
+                "Source MAC",
+                "Sender"
+              ],
+              [
+                "Type",
+                "Protocol inside"
+              ],
+              [
+                "FCS",
+                "Error check"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Media access: CSMA/CD and CSMA/CA",
+          "body": "**Contention** means devices compete for media.\nOld wired Ethernet used **CSMA/CD**.\nDevices listen before they send.\nIf two send together, a **collision** happens.\nDevices stop, wait a random time, then retry.\nWireless uses **CSMA/CA**.\nWireless devices try to avoid collisions.\nThey wait before they send.",
+          "example": "CSMA/CD: detect a collision.\nCSMA/CA: avoid a collision."
+        },
+        {
+          "heading": "Frames change at routers",
+          "body": "A **router** connects different networks.\nA router receives a frame.\nIt removes the old frame header and trailer.\nIt looks at the packet inside.\nIt makes a new frame for the next network.\nNew frame has new source and destination MACs.\nIP addresses in the packet do not change.\nThis is true when NAT is not used."
+        }
+      ],
+      "remember": [
+        "Data link layer uses MAC addresses and frames.",
+        "LLC is top. MAC is bottom.",
+        "FCS checks for errors.",
+        "Wired old Ethernet: CSMA/CD. Wireless: CSMA/CA.",
+        "Routers remove old frames. They make new frames."
+      ],
+      "questionKeys": [
+        "83v0",
+        "69v0",
+        "82v0",
+        "138v0"
+      ]
+    },
+    {
+      "chapter": 7,
+      "title": "Ethernet Switching",
+      "minutes": 6,
+      "intro": "Ethernet is a common LAN technology. A switch sends frames to the correct device.",
+      "cards": [
+        {
+          "heading": "Ethernet and MAC addresses",
+          "body": "**Ethernet** is a common wired LAN technology.\nA **switch** connects devices in one LAN.\nA **NIC** is the network card in a device.\nEach NIC has a **MAC address**.\nA MAC address has 48 bits.\nWe write it in hex. Example: `00:1A:2B:3C:4D:5E`.\nFirst half identifies the company.\nSecond half identifies the device."
+        },
+        {
+          "heading": "How a switch learns",
+          "body": "A switch keeps a **MAC address table**.\nThe table links MAC addresses to ports.\nA **port** is a socket on the switch.\n1. A frame arrives on port 1.\n2. Switch reads the source MAC.\n3. Switch saves: this MAC is on port 1.\nThe switch learns from source addresses only.",
+          "example": "PC1 sends from port 1.\nSwitch learns PC1 MAC = port 1."
+        },
+        {
+          "heading": "Forward, flood or filter",
+          "body": "Switch reads the destination MAC.\nKnown destination: send to one port only.\nThis is **forwarding**.\nUnknown destination: send to all ports except incoming.\nThis is **flooding**.\nBroadcast destination: also flood.\nBroadcast MAC is `FF:FF:FF:FF:FF:FF`.\nDestination on same port: do not send.\nThis is **filtering**.",
+          "table": {
+            "headers": [
+              "Destination",
+              "Switch action"
+            ],
+            "rows": [
+              [
+                "Known",
+                "Forward to one port"
+              ],
+              [
+                "Unknown",
+                "Flood"
+              ],
+              [
+                "Broadcast",
+                "Flood"
+              ],
+              [
+                "Same port",
+                "Filter"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Switching methods",
+          "body": "**Store-and-forward**: receive full frame first.\nCheck FCS. Drop bad frames.\nThis is safe but a little slower.\n**Cut-through**: start sending very early.\nIt reads destination MAC, then sends.\nThis is fast but bad frames can pass.\n**Fragment-free**: wait for first 64 bytes.\nThen start sending.",
+          "table": {
+            "headers": [
+              "Method",
+              "FCS check?",
+              "Speed"
+            ],
+            "rows": [
+              [
+                "Store-and-forward",
+                "Yes",
+                "Slower"
+              ],
+              [
+                "Cut-through",
+                "No",
+                "Fastest"
+              ],
+              [
+                "Fragment-free",
+                "Part check",
+                "Middle"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Duplex and speed",
+          "body": "**Half-duplex** means send or receive, not both.\nOld hubs used half-duplex. Collisions could happen.\n**Full-duplex** means send and receive together.\nSwitch ports normally use full-duplex.\nNo collisions in full-duplex.\n**Auto-negotiation** lets devices agree speed and duplex.\nBoth ends must match.\nMismatch causes slow speed and errors."
+        }
+      ],
+      "remember": [
+        "Switch learns from source MAC addresses.",
+        "Known destination: forward. Unknown: flood.",
+        "Store-and-forward checks FCS and drops bad frames.",
+        "Full-duplex sends and receives together."
+      ],
+      "questionKeys": [
+        "86v0",
+        "95v0",
+        "97v0",
+        "115v0"
+      ]
+    },
+    {
+      "chapter": 8,
+      "title": "Network Layer",
+      "minutes": 6,
+      "intro": "The network layer uses IP addresses. It moves packets between different networks.",
+      "cards": [
+        {
+          "heading": "IP addresses and packets",
+          "body": "A **packet** is data with an IP header.\nAn **IP address** identifies a device on a network.\nA **router** connects different networks.\nRouters read destination IP addresses.\nRouters choose the best path.\nThis job is called **routing**.\nMAC addresses work on one LAN.\nIP addresses work across many networks.",
+          "example": "MAC is like a name in one room.\nIP is like a home address in a city."
+        },
+        {
+          "heading": "How IP works",
+          "body": "IP is **connectionless**.\nNo connection is made before sending.\nIP is **best effort**.\nIP tries, but does not promise delivery.\nIP does not fix lost packets.\nTCP can fix lost data. IP cannot.\nIP is **media independent**.\nIP works on cable, fibre and wireless.",
+          "table": {
+            "headers": [
+              "IP feature",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "Connectionless",
+                "No setup first"
+              ],
+              [
+                "Best effort",
+                "No delivery promise"
+              ],
+              [
+                "Media independent",
+                "Works on many media"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "IPv4 header and TTL",
+          "body": "An IPv4 header has source and destination IP.\n**TTL** means Time To Live.\nTTL is a number in the packet.\nEach router reduces TTL by 1.\nTTL = 0: router drops the packet.\nThis stops packets going forever in a loop.\nRouter sends an ICMP error message back.\nIPv6 uses **Hop Limit** for the same job."
+        },
+        {
+          "heading": "IPv4 and IPv6 headers",
+          "body": "IPv4 addresses have 32 bits.\nIPv6 addresses have 128 bits.\nIPv6 header is simpler than IPv4 header.\nIPv6 has no header checksum.\nIPv6 routers do not fragment packets.\n**Fragment** means cut a packet into pieces.\nIPv6 uses extension headers for extra options.\nThis makes IPv6 routing faster.",
+          "table": {
+            "headers": [
+              "",
+              "IPv4",
+              "IPv6"
+            ],
+            "rows": [
+              [
+                "Address size",
+                "32 bits",
+                "128 bits"
+              ],
+              [
+                "TTL field",
+                "TTL",
+                "Hop Limit"
+              ],
+              [
+                "Header checksum",
+                "Yes",
+                "No"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Routing table",
+          "body": "A **routing table** is a list of paths.\nIt shows networks and next steps.\n**Directly connected** means network is on this router.\nRouter sends packet out that interface.\nAn **interface** is a router port with settings.\n**Remote** network is not directly connected.\nRouter sends packet to a **next-hop** router.\nDefault route `0.0.0.0/0` matches all destinations.\nOn Windows, use `route print` or `netstat -r`."
+        }
+      ],
+      "remember": [
+        "Network layer uses IP and routing.",
+        "IP is connectionless and best effort.",
+        "Each router reduces TTL by 1.",
+        "Routing table shows best paths."
+      ],
+      "questionKeys": [
+        "39v0",
+        "74v0",
+        "141v0",
+        "155v0"
+      ]
+    },
+    {
+      "chapter": 9,
+      "title": "Address Resolution",
+      "minutes": 6,
+      "intro": "Devices need IP and MAC addresses. ARP finds a MAC address from an IP address.",
+      "cards": [
+        {
+          "heading": "MAC stays local, IP goes far",
+          "body": "A **MAC address** works on one LAN.\nAn **IP address** works across networks.\nOn one journey, IP addresses stay the same.\nThis is true when NAT is not used.\nMAC addresses change at each router.\nA **router** connects different networks.\nEach new frame has new MAC addresses.\nThe packet inside keeps the same IPs.",
+          "example": "Send a letter to another city.\nFinal home address stays the same.\nEach local driver is different."
+        },
+        {
+          "heading": "What is ARP?",
+          "body": "**ARP** means Address Resolution Protocol.\nA **protocol** is a set of rules.\nARP finds a MAC address.\nYou give ARP an IPv4 address.\nARP asks: who has this IP?\nThe owner answers with its MAC address.\nDevices save answers in an **ARP cache**.\nA cache is a small memory table.\nCache saves time. No need to ask again."
+        },
+        {
+          "heading": "ARP request and reply",
+          "body": "1. PC1 wants to send to PC2.\n2. PC1 checks its ARP cache.\n3. No entry? PC1 sends an ARP request.\n4. Request is **broadcast**: to all devices.\n5. Only PC2 answers. This is ARP reply.\n6. Reply is **unicast**: to PC1 only.\n7. PC1 saves PC2 MAC in cache.\n8. Now PC1 can send the frame.",
+          "table": {
+            "headers": [
+              "Message",
+              "Sent to"
+            ],
+            "rows": [
+              [
+                "ARP request",
+                "All devices (broadcast)"
+              ],
+              [
+                "ARP reply",
+                "One device (unicast)"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Remote destination: use gateway",
+          "body": "The **gateway** is the router address used for traffic leaving the local network.\nUsually the gateway is a router.\nDestination on another network?\nDo not ARP for the far device.\nARP for the default gateway instead.\nFrame destination MAC = gateway MAC.\nPacket destination IP = far device IP.\nRouter then forwards the packet.",
+          "example": "Packet IP: far server.\nFrame MAC: local gateway router."
+        },
+        {
+          "heading": "ARP problems and IPv6 way",
+          "body": "Too many ARP messages cause problems.\nThey use bandwidth and device CPU.\n**Bandwidth** is data capacity per second.\nBroadcasts go to every device.\nEvery device must process broadcasts.\nIPv6 does not use ARP.\nIPv6 uses **Neighbor Discovery** with ICMPv6.\nMessages: Neighbor Solicitation and Advertisement.\nThey find MAC addresses in IPv6."
+        }
+      ],
+      "remember": [
+        "ARP finds MAC from IPv4 address.",
+        "ARP request is broadcast. Reply is unicast.",
+        "Remote network: ARP for gateway.",
+        "IP stays same. MAC changes each hop."
+      ],
+      "questionKeys": [
+        "20v0",
+        "49v0",
+        "134v0",
+        "136v0"
+      ]
+    },
+    {
+      "chapter": 10,
+      "title": "Basic Router Configuration",
+      "minutes": 5,
+      "intro": "A router connects different networks. Hosts need a default gateway to leave their network.",
+      "cards": [
+        {
+          "heading": "Router basics",
+          "body": "A **router** connects different networks.\nAn **interface** is a port with settings.\nEach router interface is in a different network.\nEach interface needs its own IP address.\nSet IP with `ip address 192.168.1.1 255.255.255.0`.\nTurn interface on with `no shutdown`.\nRouter interfaces are off by default.\nSwitch ports are on by default."
+        },
+        {
+          "heading": "Default gateway",
+          "body": "The **default gateway** is the router address used for traffic leaving the local network.\nIt is usually the local router interface.\nHost wants a remote network?\nHost sends packet to default gateway.\nGateway IP must be in host local network.\nWrong gateway: local traffic still works.\nWrong gateway: remote traffic fails.\nNo gateway: host cannot leave local network.",
+          "example": "Host: `192.168.1.10`\nGateway: `192.168.1.1`\nBoth are in `192.168.1.0/24`."
+        },
+        {
+          "heading": "Check interfaces",
+          "body": "Use `show ip interface brief`.\nShort form: `show ip int brief`.\nIt shows interface IP addresses.\nIt shows interface status.\n`up/up` means interface works.\n`administratively down` means shut down by admin.\nUse `show running-config` for current settings.\nUse `show ip route` for routing table.",
+          "table": {
+            "headers": [
+              "Status",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "up/up",
+                "Works"
+              ],
+              [
+                "down/down",
+                "Problem or no cable"
+              ],
+              [
+                "administratively down",
+                "Turned off"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Switch management IP",
+          "body": "A Layer 2 **switch** forwards frames.\nIt does not need IP for forwarding.\nBut admin needs IP to manage it remotely.\nSet IP on **SVI**, usually `interface vlan1`.\nExample: `ip address 192.168.1.2 255.255.255.0`.\nThen `no shutdown`.\nSet gateway with `ip default-gateway 192.168.1.1`.\nThis lets switch talk to remote networks.\nIt is for management traffic only."
+        },
+        {
+          "heading": "Basic secure setup steps",
+          "body": "1. Set hostname: `hostname R1`.\n2. Set `enable secret` password.\n3. Set console and VTY passwords.\n4. Use SSH, not Telnet.\n5. Set banner message.\n6. Set interface IPs. Use `no shutdown`.\n7. Save: `copy run start`.\n8. Check: `show ip int brief`."
+        }
+      ],
+      "remember": [
+        "Router interfaces need IP and `no shutdown`.",
+        "The gateway is used to reach remote networks.",
+        "Wrong gateway: remote traffic fails.",
+        "Switch SVI IP is for management."
+      ],
+      "questionKeys": [
+        "48v0",
+        "56v0",
+        "144v0",
+        "153v0"
+      ]
+    },
+    {
+      "chapter": 11,
+      "title": "IPv4 Addressing",
+      "minutes": 8,
+      "intro": "An IPv4 address has 32 bits. Subnetting cuts one network into smaller networks.",
+      "cards": [
+        {
+          "heading": "Parts of an IPv4 address",
+          "body": "An IPv4 address has 4 numbers.\nExample: `192.168.1.10`.\nEach number is 0 to 255.\nA **subnet mask** splits address into two parts.\n**Network part** identifies the network.\n**Host part** identifies the device.\nMask `255.255.255.0` is written `/24`.\n`/24` means 24 network bits.\nRemaining 8 bits are for hosts.",
+          "example": "`192.168.1.10/24`\nNetwork: `192.168.1.0`\nHost part: `10`"
+        },
+        {
+          "heading": "Network, broadcast, usable hosts",
+          "body": "First address is **network address**.\nHost bits are all 0.\nLast address is **broadcast address**.\nHost bits are all 1.\nYou cannot give these to devices.\nAddresses between them are **usable hosts**.\nUsable hosts = 2^host bits − 2.\n`/24`: 8 host bits. 256 − 2 = 254 hosts.",
+          "table": {
+            "headers": [
+              "Prefix",
+              "Mask",
+              "Usable hosts"
+            ],
+            "rows": [
+              [
+                "/24",
+                "255.255.255.0",
+                "254"
+              ],
+              [
+                "/25",
+                "255.255.255.128",
+                "126"
+              ],
+              [
+                "/26",
+                "255.255.255.192",
+                "62"
+              ],
+              [
+                "/27",
+                "255.255.255.224",
+                "30"
+              ],
+              [
+                "/28",
+                "255.255.255.240",
+                "14"
+              ],
+              [
+                "/29",
+                "255.255.255.248",
+                "6"
+              ],
+              [
+                "/30",
+                "255.255.255.252",
+                "2"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Choose mask for host count",
+          "body": "1. Count devices. Add network and broadcast.\n2. Find smallest block that fits.\nNeed 25 devices: need 27 addresses.\nNext block size is 32. That is `/27`.\n`/27` gives 30 usable hosts.\nNeed 61 devices: use `/26`, 62 hosts.\nNeed 90 devices: use `/25`, 126 hosts.\nNeed 4 devices: use `/29`, 6 hosts.\nNeed 200 devices: use `/24`, 254 hosts."
+        },
+        {
+          "heading": "Find the subnet of an address",
+          "body": "**Block size** = 256 − mask last number.\nMask `255.255.255.192`: block = 64.\nSubnets start at 0, 64, 128, 192.\nAddress `192.168.1.96` is in subnet 64.\nNetwork: `192.168.1.64/26`.\nBroadcast: `192.168.1.127`.\nUsable: `.65` to `.126`.\nAlways check network and broadcast first.",
+          "example": "`.96` is between 64 and 127.\nSo subnet is `.64/26`."
+        },
+        {
+          "heading": "Private, public and special addresses",
+          "body": "**Private** addresses work inside local networks.\nThey are not routed on the internet.\nRanges: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`.\n**Public** addresses work on the internet.\n`127.0.0.1` is **loopback**: test yourself.\n`169.254.x.x` is link-local, from failed DHCP.\nHost also needs mask, gateway and DNS.",
+          "table": {
+            "headers": [
+              "Type",
+              "Range"
+            ],
+            "rows": [
+              [
+                "Private",
+                "10.0.0.0/8"
+              ],
+              [
+                "Private",
+                "172.16.0.0 – 172.31.255.255"
+              ],
+              [
+                "Private",
+                "192.168.0.0/16"
+              ],
+              [
+                "Loopback",
+                "127.0.0.1"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "VLSM: different sizes",
+          "body": "**VLSM** means variable length subnet mask.\nUse different subnet sizes for different needs.\nBig network gets big block.\nSmall network gets small block.\nThis wastes fewer addresses.\nAlways start with biggest network first.\nThen give next block to next network.\nDo not overlap address ranges.",
+          "example": "Need 50 hosts: use `/26`.\nNeed 10 hosts: use `/28`.\nNeed 2 hosts: use `/30`."
+        }
+      ],
+      "remember": [
+        "Usable hosts = 2^host bits − 2.",
+        "Network and broadcast cannot go to devices.",
+        "Block size = 256 − mask number.",
+        "Private: 10, 172.16–31, 192.168.",
+        "VLSM: biggest network first."
+      ],
+      "questionKeys": [
+        "23v0",
+        "42v0",
+        "133v0",
+        "89v0",
+        "121v0"
+      ]
+    },
+    {
+      "chapter": 12,
+      "title": "IPv6 Addressing",
+      "minutes": 7,
+      "intro": "IPv6 addresses have 128 bits. IPv6 gives us very many addresses.",
+      "cards": [
+        {
+          "heading": "Why IPv6?",
+          "body": "IPv4 has 32 bits. Addresses ran out.\nIPv6 has 128 bits. Very many addresses.\n**NAT** lets many private devices share one public IP.\nNAT helped IPv4 live longer.\nBut NAT breaks true end-to-end connection.\nIPv6 removes need for NAT.\nWrite IPv6 in hex groups.\nExample: `2001:0db8:0000:0001:0000:0000:0000:0001`."
+        },
+        {
+          "heading": "Shorten IPv6 addresses",
+          "body": "Remove leading zeros in each group.\n`0db8` becomes `db8`.\nReplace one long run of zero groups with `::`.\nUse `::` only one time in an address.\nExample becomes `2001:db8:0:1::1`.\n`::1` is loopback. Test yourself.\n`::` means all zeros, unspecified.",
+          "example": "`2001:0db8:0000:0000:0000:0000:0000:0001`\nShort: `2001:db8::1`"
+        },
+        {
+          "heading": "Global unicast address parts",
+          "body": "**Unicast** means one sender, one receiver.\n**Global unicast** works on the internet.\nIt has three parts.\n1. **Global routing prefix**: given by provider.\n2. **Subnet ID**: your internal networks.\n3. **Interface ID**: the device part.\nCommon size is `/64`.\nFirst 64 bits: network. Last 64: interface.",
+          "table": {
+            "headers": [
+              "Part",
+              "Job"
+            ],
+            "rows": [
+              [
+                "Global prefix",
+                "Provider network"
+              ],
+              [
+                "Subnet ID",
+                "Your subnets"
+              ],
+              [
+                "Interface ID",
+                "Device"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Link-local and multicast",
+          "body": "**Link-local** works only on local link.\nRange: `FE80::/10`. Usually starts `FE80`.\nEvery IPv6 interface needs link-local.\nRouters do not forward link-local.\n**Multicast** means one sender, group receivers.\nMulticast starts with `FF`.\n`FF02::1` means all nodes on link.\n`FF02::2` means all routers on link.",
+          "table": {
+            "headers": [
+              "Address",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "FE80::/10",
+                "Link-local"
+              ],
+              [
+                "FF02::1",
+                "All nodes"
+              ],
+              [
+                "FF02::2",
+                "All routers"
+              ],
+              [
+                "::1",
+                "Loopback"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "EUI-64 and SLAAC",
+          "body": "**EUI-64** makes interface ID from MAC.\n1. Split MAC in middle.\n2. Insert `FFFE` in middle.\n3. Flip 7th bit of first byte.\nMAC `1C-6F-65-C2-BD-F8` becomes `1E6F:65FF:FEC2:BDF8`.\n**SLAAC** lets host make own address.\nRouter sends prefix in Router Advertisement.\nHost adds interface ID. Then checks duplicate.\nThis check is **DAD**: Duplicate Address Detection."
+        },
+        {
+          "heading": "Subnetting IPv6",
+          "body": "Organisation gets a prefix, like `/56`.\nSubnet ID bits = 64 − 56 = 8 bits.\nSubnets = 2^8 = 256 subnets.\nEach subnet is `/64`.\nRouter needs `ipv6 unicast-routing` command.\nThis turns on IPv6 routing.\nWithout it, router does not forward IPv6."
+        }
+      ],
+      "remember": [
+        "IPv6 has 128 bits. Use `::` one time.",
+        "Global unicast: prefix, subnet, interface ID.",
+        "Link-local is `FE80::/10`.",
+        "`FF02::2` is all routers.",
+        "SLAAC: host makes address, then DAD check."
+      ],
+      "questionKeys": [
+        "79v0",
+        "87v0",
+        "91v0",
+        "130v0"
+      ]
+    },
+    {
+      "chapter": 13,
+      "title": "ICMP",
+      "minutes": 5,
+      "intro": "ICMP sends error and test messages. Ping and traceroute use ICMP.",
+      "cards": [
+        {
+          "heading": "What is ICMP?",
+          "body": "**ICMP** sends control messages about IP.\nIt reports errors. It tests connection.\nICMP does not carry user data.\nExamples: destination unreachable.\nExamples: time exceeded.\nRouters and hosts send ICMP messages.\n**Ping** uses ICMP echo request and reply.\nReply means device is reachable."
+        },
+        {
+          "heading": "Ping: test step by step",
+          "body": "**Ping** tests if a device answers.\n1. Ping `127.0.0.1`. Tests your own IP software.\n2. Ping your own IP address.\n3. Ping default gateway.\n**Gateway**: the router address used to reach other networks.\n4. Ping a remote IP address.\nFirst failure shows problem area.\nGateway ping fails, remote ping works?\nGateway may block ping, but still route."
+        },
+        {
+          "heading": "Traceroute",
+          "body": "**Traceroute** shows path to destination.\nWindows command is `tracert`.\nIt sends packets with small TTL.\n**TTL** is a number. Routers reduce it.\nTTL reaches 0: router drops packet.\nRouter sends ICMP time exceeded.\nTraceroute learns that router address.\nTTL grows by 1 each time.\nThis finds each hop on path.",
+          "example": "TTL 1 finds first router.\nTTL 2 finds second router.\nTTL 3 finds third router."
+        },
+        {
+          "heading": "ICMPv6 extra jobs",
+          "body": "ICMPv6 does more than ICMPv4.\nIt helps find neighbours on link.\n**Neighbour** means device on same link.\nNeighbor Solicitation asks for MAC.\nNeighbor Advertisement answers with MAC.\nRouter Solicitation asks for routers.\nRouter Advertisement gives prefix and gateway.\nIPv6 has no ARP. ICMPv6 does that job.",
+          "table": {
+            "headers": [
+              "ICMPv6 message",
+              "Job"
+            ],
+            "rows": [
+              [
+                "Neighbor Solicitation",
+                "Find MAC"
+              ],
+              [
+                "Neighbor Advertisement",
+                "Give MAC"
+              ],
+              [
+                "Router Advertisement",
+                "Give prefix"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Read ping results",
+          "body": "Reply received: path works both ways.\nRequest timed out: no reply came.\nDestination unreachable: router has no path.\nTTL expired: packet loop or traceroute.\nPing IP works, ping name fails?\nProblem is probably DNS.\n**DNS** changes names to IP addresses."
+        }
+      ],
+      "remember": [
+        "Ping uses ICMP echo request and reply.",
+        "Traceroute uses TTL and time exceeded.",
+        "ICMPv6 replaces ARP in IPv6.",
+        "Ping IP ok, name fails: check DNS."
+      ],
+      "questionKeys": [
+        "51v0",
+        "131v0",
+        "158v0"
+      ]
+    },
+    {
+      "chapter": 14,
+      "title": "Transport Layer",
+      "minutes": 7,
+      "intro": "Transport layer delivers data to correct program. TCP is reliable. UDP is fast and simple.",
+      "cards": [
+        {
+          "heading": "Ports: program numbers",
+          "body": "A **port** is a number for a program.\nIP finds the device. Port finds program.\n**Source port** is sender program.\n**Destination port** is receiver program.\nClient uses random high source port.\nServer uses known destination port.\nPorts 0–1023 are well-known ports.\nMany programs can run at same time.",
+          "example": "IP is building address.\nPort is flat number inside."
+        },
+        {
+          "heading": "TCP: reliable delivery",
+          "body": "**TCP** is connection-oriented.\nIt makes connection before data.\nTCP numbers every byte: sequence numbers.\nReceiver sends **ACK**: I received data.\nLost data is sent again.\nData arrives in correct order.\nTCP controls speed with window.\nUse TCP for web, email, files."
+        },
+        {
+          "heading": "UDP: fast, no promises",
+          "body": "**UDP** is connectionless.\nNo connection setup. No ACK.\nNo re-send. No order promise.\nUDP header is small. UDP is fast.\nUse UDP for voice and video.\nLate voice data is useless.\nUse UDP for DNS and DHCP.\n**RTP** carries voice and video over UDP.",
+          "table": {
+            "headers": [
+              "",
+              "TCP",
+              "UDP"
+            ],
+            "rows": [
+              [
+                "Connection",
+                "Yes",
+                "No"
+              ],
+              [
+                "Reliable",
+                "Yes",
+                "No"
+              ],
+              [
+                "Speed",
+                "Slower",
+                "Faster"
+              ],
+              [
+                "Use",
+                "Web, email",
+                "Voice, DNS"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "TCP three-way handshake",
+          "body": "**Handshake** means agree to start connection.\n1. Client sends **SYN**: I want to connect.\n2. Server sends **SYN-ACK**: Yes, I agree.\n3. Client sends **ACK**: Good, start now.\nNow data can flow.\nEnd connection with FIN and ACK.\n**FIN** means I finished sending."
+        },
+        {
+          "heading": "Window and flow control",
+          "body": "**Flow control** stops sender going too fast.\nReceiver tells sender its **window size**.\nWindow is bytes receiver can accept.\nSender can send window bytes before ACK.\nThis is called **sliding window**.\nWindow 0 means stop sending.\nBigger window can mean faster transfer.\nCongestion control also slows sender if network busy."
+        },
+        {
+          "heading": "Ports you must know",
+          "body": "Learn these destination ports.\nFTP 21, SSH 22, Telnet 23.\nSMTP 25, DNS 53, DHCP 67/68.\nTFTP 69, HTTP 80, POP3 110.\nIMAP 143, HTTPS 443.\nDNS uses UDP and TCP port 53.\nDHCP uses UDP. TFTP uses UDP.",
+          "table": {
+            "headers": [
+              "Port",
+              "Service"
+            ],
+            "rows": [
+              [
+                "21",
+                "FTP"
+              ],
+              [
+                "22",
+                "SSH"
+              ],
+              [
+                "25",
+                "SMTP"
+              ],
+              [
+                "53",
+                "DNS"
+              ],
+              [
+                "67",
+                "DHCP server"
+              ],
+              [
+                "69",
+                "TFTP"
+              ],
+              [
+                "80",
+                "HTTP"
+              ],
+              [
+                "110",
+                "POP3"
+              ],
+              [
+                "143",
+                "IMAP"
+              ],
+              [
+                "443",
+                "HTTPS"
+              ]
+            ]
+          }
+        }
+      ],
+      "remember": [
+        "Port finds program on device.",
+        "TCP reliable. UDP fast, no promises.",
+        "Handshake: SYN, SYN-ACK, ACK.",
+        "Window controls sender speed."
+      ],
+      "questionKeys": [
+        "52v0",
+        "123v0",
+        "84v0",
+        "112v0"
+      ]
+    },
+    {
+      "chapter": 15,
+      "title": "Application Layer",
+      "minutes": 6,
+      "intro": "Application layer gives services to users. Examples are web, email and DNS.",
+      "cards": [
+        {
+          "heading": "Client, server and peer-to-peer",
+          "body": "A **client** asks for a service.\nA **server** gives the service.\nWeb browser is client. Web server gives pages.\nIn **peer-to-peer**, devices share directly.\nEach device can be client and server.\nApplication layer is TCP/IP top layer.\nIt equals OSI layers 5, 6 and 7.\nSession, Presentation and Application."
+        },
+        {
+          "heading": "DNS: names to IP",
+          "body": "**DNS** changes names to IP addresses.\nYou type `www.cisco.com`.\nDNS gives IP address for name.\nComputers need IP to send packets.\nDNS uses port 53, UDP and TCP.\nRecord **A**: name to IPv4.\nRecord **AAAA**: name to IPv6.\nRecord **MX**: mail server.\nRecord **NS**: DNS server for domain.",
+          "table": {
+            "headers": [
+              "Record",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "A",
+                "IPv4 address"
+              ],
+              [
+                "AAAA",
+                "IPv6 address"
+              ],
+              [
+                "MX",
+                "Mail server"
+              ],
+              [
+                "NS",
+                "Name server"
+              ]
+            ]
+          },
+          "example": "Ping IP works. Ping name fails.\nCheck DNS settings."
+        },
+        {
+          "heading": "DHCP: automatic IP settings",
+          "body": "**DHCP** gives IP settings automatically.\nIt gives IP address and subnet mask.\nIt gives default gateway and DNS server.\nClient asks with broadcast message.\nServer offers an address.\nSteps: Discover, Offer, Request, Ack.\nShort name: **DORA**.\nDHCP uses UDP ports 67 and 68.\nNo DHCP: host may get `169.254.x.x`."
+        },
+        {
+          "heading": "Web and file transfer",
+          "body": "**HTTP** gives web pages. Port 80.\nHTTP sends data as plain text.\n**HTTPS** is HTTP with encryption.\nHTTPS uses port 443. It is safe.\n**FTP** transfers files. Ports 20 and 21.\nFTP sends passwords as plain text.\n**TFTP** is simple file transfer. UDP 69.\nTFTP has no login. Use only locally.",
+          "table": {
+            "headers": [
+              "Service",
+              "Port",
+              "Safe?"
+            ],
+            "rows": [
+              [
+                "HTTP",
+                "80",
+                "No"
+              ],
+              [
+                "HTTPS",
+                "443",
+                "Yes"
+              ],
+              [
+                "FTP",
+                "20/21",
+                "No"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Email: SMTP, POP3, IMAP",
+          "body": "**SMTP** sends email. Port 25.\nSMTP moves mail between servers too.\n**POP3** downloads email to one device. Port 110.\nPOP3 often deletes mail from server.\n**IMAP** keeps email on server. Port 143.\nIMAP syncs phone, laptop and tablet.\nSmall organisations often prefer IMAP.\nUsers can use many devices easily.",
+          "table": {
+            "headers": [
+              "Protocol",
+              "Job",
+              "Port"
+            ],
+            "rows": [
+              [
+                "SMTP",
+                "Send mail",
+                "25"
+              ],
+              [
+                "POP3",
+                "Download mail",
+                "110"
+              ],
+              [
+                "IMAP",
+                "Sync mail",
+                "143"
+              ]
+            ]
+          }
+        }
+      ],
+      "remember": [
+        "DNS: name to IP, port 53.",
+        "DHCP gives IP, mask, gateway, DNS.",
+        "HTTP 80. HTTPS 443 encrypted.",
+        "SMTP sends. POP3 downloads. IMAP syncs."
+      ],
+      "questionKeys": [
+        "6v0",
+        "125v0",
+        "88v0",
+        "53v0"
+      ]
+    },
+    {
+      "chapter": 16,
+      "title": "Network Security Fundamentals",
+      "minutes": 7,
+      "intro": "Security protects devices and data. Attackers use malware, tricks and weak settings.",
+      "cards": [
+        {
+          "heading": "Threats inside and outside",
+          "body": "A **threat** can harm your network.\nExternal threats come from outside.\nExample: hacker on internet.\nInternal threats come from inside.\nExample: unhappy employee.\nInternal threats can be more dangerous.\nThey already have access.\nWeak passwords help attackers.\nUnpatched software helps attackers too."
+        },
+        {
+          "heading": "Malware types",
+          "body": "**Malware** is malicious software.\n**Virus** attaches to a file. It spreads when file runs.\n**Worm** spreads alone across network.\n**Trojan horse** looks like good software.\nIt hides bad actions inside.\n**Spyware** secretly collects information.\n**Ransomware** locks files. Attacker asks money.",
+          "table": {
+            "headers": [
+              "Type",
+              "Key idea"
+            ],
+            "rows": [
+              [
+                "Virus",
+                "Needs file to run"
+              ],
+              [
+                "Worm",
+                "Spreads alone"
+              ],
+              [
+                "Trojan",
+                "Looks good, is bad"
+              ],
+              [
+                "Ransomware",
+                "Locks files for money"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Network attacks",
+          "body": "**DoS** means denial of service.\nAttacker floods server with traffic.\nReal users cannot use service.\n**DDoS** uses many attacking devices.\n**Reconnaissance** means collecting information first.\nAttacker scans ports and addresses.\n**Social engineering** tricks people.\nExample: fake email asks for password."
+        },
+        {
+          "heading": "Defend against malware",
+          "body": "Two best defences work together.\n1. Keep software updated. Install patches.\n2. Use antivirus and antispyware.\nAlso use firewall to control traffic.\nUse strong, different passwords.\nTrain users. Do not click strange links.\nGive users only needed rights.\nRead-only folder: users cannot change files.",
+          "example": "Public folder is read-only.\nUsers can read files.\nUsers cannot delete files."
+        },
+        {
+          "heading": "Harden devices and use SSH",
+          "body": "**Hardening** means make device safer.\nChange default passwords.\nTurn off unused ports and services.\nUse **SSH**, not Telnet. SSH encrypts.\nSSH needs: hostname, domain name, crypto keys.\nCreate local user with secret password.\nOn VTY lines: `login local`.\nThen `transport input ssh`.\nThis allows SSH only. Telnet is blocked.",
+          "table": {
+            "headers": [
+              "Step",
+              "Command idea"
+            ],
+            "rows": [
+              [
+                "Domain",
+                "ip domain-name example.com"
+              ],
+              [
+                "Keys",
+                "crypto key generate rsa"
+              ],
+              [
+                "User",
+                "username admin secret ..."
+              ],
+              [
+                "VTY",
+                "transport input ssh"
+              ]
+            ]
+          }
+        }
+      ],
+      "remember": [
+        "Virus needs file. Worm spreads alone.",
+        "Trojan looks good but is bad.",
+        "DoS floods service so users cannot use it.",
+        "Update software and use antivirus.",
+        "SSH only: `transport input ssh`."
+      ],
+      "questionKeys": [
+        "10v0",
+        "24v0",
+        "29v0",
+        "57v0"
+      ]
+    },
+    {
+      "chapter": 17,
+      "title": "Build a Small Network",
+      "minutes": 6,
+      "intro": "A small network needs good design. Test step by step when problems happen.",
+      "cards": [
+        {
+          "heading": "Design a small network",
+          "body": "List devices and services first.\nChoose switches for local connections.\nChoose router for other networks and internet.\nPlan IP addresses. Avoid overlaps.\nUse private addresses inside network.\nPlan growth. Leave spare ports and addresses.\nKeep cables neat and labelled.\nDocument addresses, ports and settings."
+        },
+        {
+          "heading": "Traffic and protocol analyser",
+          "body": "Some traffic is time-critical.\nVoice and video need low delay.\n**Delay** means waiting time for data.\nFile transfer can wait more.\nA **protocol analyser** captures packets.\nExample tool: Wireshark.\nIt shows traffic types and amounts.\nCapture near source or destination.\nLook for busy times and errors."
+        },
+        {
+          "heading": "Basic test commands",
+          "body": "Windows: `ipconfig` shows IP settings.\n`ipconfig /all` shows gateway and DNS too.\n**Ping** tests if device answers.\n**Tracert** shows path to destination.\nCisco: `show ip interface brief`.\nIt shows IPs and interface status.\n`show ip route` shows routing table.\n`show running-config` shows current settings.",
+          "table": {
+            "headers": [
+              "Command",
+              "Shows"
+            ],
+            "rows": [
+              [
+                "ipconfig",
+                "Host IP settings"
+              ],
+              [
+                "ping",
+                "Device answers?"
+              ],
+              [
+                "tracert",
+                "Path to destination"
+              ],
+              [
+                "show ip int brief",
+                "Interface IPs and status"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Troubleshoot in order",
+          "body": "1. Check cable and link lights.\n2. Check IP address and mask.\n3. Check default gateway.\n4. Ping gateway.\n5. Ping remote IP.\n6. Ping name. This tests DNS.\nLocal works, remote fails?\nCheck gateway and router first.\nChange one thing at a time."
+        },
+        {
+          "heading": "Delays and busy times",
+          "body": "Users report slow access at busy times.\nCheck traffic amounts at those times.\nCheck which programs use bandwidth.\n**Bandwidth** is data capacity per second.\nWeb page loads but very slowly?\nUse `tracert` to find slow hop.\nAlso check device CPU and memory.\nDocument problem, tests and fix."
+        }
+      ],
+      "remember": [
+        "Plan addresses. Document everything.",
+        "`ipconfig` shows host IP settings.",
+        "Test local, gateway, remote, then name.",
+        "Local ok, remote fails: check gateway."
+      ],
+      "questionKeys": [
+        "8v0",
+        "63v0",
+        "98v0",
+        "154v0"
+      ]
+    }
+  ]
+}

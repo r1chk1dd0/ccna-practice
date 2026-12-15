@@ -1,0 +1,819 @@
+{
+ "hints": {
+  "10v0": {
+   "hint": "Think about bad code on a computer or phone. It hides in a file and runs on the device.",
+   "simple": "A virus is malicious software on an end device. An end device is a computer, phone or similar device. The virus often hides inside another file.",
+   "trap": "A firewall filters traffic to protect a network. A virus is bad code, not a filter."
+  },
+  "11v0": {
+   "hint": "Think about which traffic cannot wait. Live sound breaks if packets arrive late.",
+   "simple": "QoS gives live audio first priority. QoS means giving important traffic better treatment. Financial transactions are second, and web pages are last.",
+   "trap": "Money data is important, but it can wait a short time. Live audio cannot wait."
+  },
+  "12v0": {
+   "hint": "Read the address from left to right. The provider gives the first part, and the company divides the middle part.",
+   "simple": "The global routing prefix comes from the provider. The subnet ID names smaller networks inside the company. The interface ID names one device, like the host part in IPv4.",
+   "trap": "Do not mix subnet ID and interface ID. Subnet ID names a network; interface ID names a device."
+  },
+  "13v0": {
+   "hint": "The TCP/IP model has four layers. Data starts at the top and goes down through every layer.",
+   "simple": "A file transfer uses all four TCP/IP layers. They are application, transport, internet and network access. Each layer adds its own information before sending.",
+   "trap": "Network, data link and physical are OSI layer names. This question asks for TCP/IP layers."
+  },
+  "14v0": {
+   "hint": "One method waits for the full frame and checks it. The other method starts sending very early.",
+   "simple": "Cut-through starts after it reads the destination address, so it is fast. Store-and-forward waits for the whole frame. It checks the size and the CRC error check.",
+   "trap": "Fast does not mean safe. Cut-through can send bad or very short frames."
+  },
+  "15v0": {
+   "hint": "Look at the exhibit and find host H1. Then find the router interface on the same LAN as H1.",
+   "simple": "The gateway is R1 interface G0/0. A LAN is a small local network. The gateway must be on the same LAN as H1.",
+   "trap": "Other router interfaces are on other networks. H1 cannot use them as its gateway."
+  },
+  "16v0": {
+   "hint": "Think about two people typing to each other now. The messages arrive at once, not later like email.",
+   "simple": "Internet Messenger lets people chat in real time. Real time means now, with no long wait. Users send and receive messages at once.",
+   "trap": "Remote access means controlling a far computer. Chatting is not remote access."
+  },
+  "17v0": {
+   "hint": "Start with the network that needs the most hosts. Give big networks big blocks, and small networks small blocks.",
+   "simple": "Network A uses 192.168.0.128/25, with 126 usable hosts. B uses 192.168.0.0/26, and C uses 192.168.0.96/27. D uses 192.168.0.80/30, for a very small link.",
+   "trap": "Do not give every network the same size. A /30 has only 2 usable hosts."
+  },
+  "18v0": {
+   "hint": "Look at the exhibit table columns. It connects IP addresses with MAC addresses.",
+   "simple": "ARP built this table. ARP finds the MAC address for a known IP address. A MAC address is the hardware address of a network card.",
+   "trap": "DNS connects names with IP addresses. ARP connects IP addresses with MAC addresses."
+  },
+  "19v0": {
+   "hint": "The problem started near lights and electrical equipment. Think about outside electrical noise, not cable length.",
+   "simple": "EMI and RFI are electrical noise from outside the cable. Fluorescent lights and motors can make this noise. The noise can change the data signals.",
+   "trap": "Crosstalk is noise between wires inside one cable. Here, the noise comes from nearby equipment."
+  },
+  "1v0": {
+   "hint": "Think about live sound and moving pictures. They must arrive fast and in time.",
+   "simple": "RTP carries live voice and video. A protocol is a set of rules for talking. Late sound is bad, so speed is more important than perfect delivery.",
+   "trap": "Web pages and files must arrive complete. They can wait a little for missing parts."
+  },
+  "20v0": {
+   "hint": "The destination is on a far network. The host must first send the frame to its local gateway.",
+   "simple": "The host asks for the gateway MAC address with ARP. The gateway is the local router. The router then forwards the packet to the far network.",
+   "trap": "ARP cannot find a far device MAC address. ARP works only on the local network."
+  },
+  "22v0": {
+   "hint": "Port 53 is a well-known port. Think about changing names into IP addresses.",
+   "simple": "Port 53 is for DNS. DNS changes names into IP addresses. A port number tells the server which service you want.",
+   "trap": "POP3 and IMAP are email services. They use ports 110 and 143, not 53."
+  },
+  "23v0": {
+   "hint": "Use 2 to the power of host bits, minus 2. Find the first result that is 25 or more.",
+   "simple": "You need 5 host bits. 2 to the power of 5 is 32. 32 minus 2 is 30 hosts. The mask is 255.255.255.224, also called /27. It fits 25 devices with little waste.",
+   "trap": "255.255.255.240 gives only 14 hosts. That is too small for 25 devices."
+  },
+  "24v0": {
+   "hint": "Think about malicious code that looks like a legitimate program. A user opens it, and then it runs.",
+   "simple": "A Trojan horse is malicious software on an end device. It looks like a legitimate program. When you run it, it can steal data or create a backdoor for later access.",
+   "trap": "A DoS attack slows or stops a service. A Trojan hides inside software on a device."
+  },
+  "25v0": {
+   "hint": "Think about web traffic with a lock. The S means the web data is encrypted, or secret.",
+   "simple": "HTTPS sends web data with encryption. Encryption makes data secret so others cannot read it. It protects text, pictures, sound and video on the web.",
+   "trap": "SSH gives secure remote access to devices. HTTPS protects web pages, not device logins."
+  },
+  "26v0": {
+   "hint": "One computer runs many programs at the same time. Each program needs its own number for replies.",
+   "simple": "Each program uses a different source port number. Replies come back to that port number. So each program gets its own correct data.",
+   "trap": "The IP and MAC addresses name the whole computer. They do not separate programs on that computer."
+  },
+  "27v0": {
+   "hint": "Use 2 to the power of host bits, minus 2. Find the first result that is 61 or more.",
+   "simple": "You need 6 host bits, because 64 minus 2 equals 62 hosts. The mask is 255.255.255.192, also called /26. It fits 61 devices with little waste.",
+   "trap": "255.255.255.224 gives only 30 hosts. 255.255.255.128 works, but it wastes many addresses."
+  },
+  "28v0": {
+   "hint": "Start with the network that needs the most hosts. Give big networks big blocks, and small networks small blocks.",
+   "simple": "Network A uses 192.168.0.0/25, with 126 usable hosts. B uses 192.168.0.128/26, and C uses 192.168.0.192/27. D uses 192.168.0.224/30, for a very small link.",
+   "trap": "Do not give every network the same size. A /30 has only 2 usable hosts."
+  },
+  "29v0": {
+   "hint": "Think about an attack that makes a service too busy. Normal users then cannot use it.",
+   "simple": "A DoS attack slows or crashes a device or service. DoS means denial of service. Denial means normal users cannot get the service.",
+   "trap": "Spyware secretly collects information about a user. A DoS attack stops the service instead."
+  },
+  "2v0": {
+   "hint": "Think about small home devices, like lights and sensors. They send very little data and must save battery.",
+   "simple": "ZigBee is for small home devices. It uses very little power. It sends data slowly, but lights and sensors need only small messages.",
+   "trap": "Wi-Fi and 5G are fast, but they use more power. Home sensors do not need that speed."
+  },
+  "30v0": {
+   "hint": "Ask one question for each program. Must all data arrive complete, or is speed more important?",
+   "simple": "TCP checks delivery and resends lost data. Web, email and file programs usually use TCP. UDP is faster with no checks, so name and address services often use UDP.",
+   "trap": "Do not choose by program name only. Choose by need: complete data needs TCP, fast small messages can use UDP."
+  },
+  "31v0": {
+   "hint": "Think about email moving from a client to a server. Then it moves from server to server.",
+   "simple": "SMTP sends email. Your program sends mail to a mail server with SMTP. Servers also use SMTP to pass mail to other servers.",
+   "trap": "POP3 and IMAP get email from a server. SMTP only sends email."
+  },
+  "32v0": {
+   "hint": "Think about two browser windows on one computer. Port numbers send each page to the right window.",
+   "simple": "The transport layer uses port numbers. Each browser window has its own port number. So the correct page goes to the correct window.",
+   "trap": "A MAC address names a network card. It does not separate browser windows."
+  },
+  "33v0": {
+   "hint": "Look at the exhibit addresses for host B, host D and the router. The frame goes to the router, but the packet goes to host D.",
+   "simple": "The Layer 2 destination is the router MAC, 00-00-0c-94-36-ab. The Layer 3 destination is host D, 172.16.20.200. Layer 2 is for the next step; Layer 3 is for the final host.",
+   "trap": "Do not put host D MAC address in the first frame. Host B can only send the frame to its local router."
+  },
+  "34v0": {
+   "hint": "Think about a signal travelling a long copper cable. It gets weaker with distance.",
+   "simple": "Attenuation means the signal loses strength over distance. A weak signal is hard to read. Long cables make this problem worse.",
+   "trap": "Crosstalk is signal leakage between cable pairs. Attenuation is about distance and weak signals."
+  },
+  "35v0": {
+   "hint": "Look at the prompt symbol in the exhibit. A greater-than sign means user EXEC mode, the low mode.",
+   "simple": "The administrator is in user EXEC mode. They must type enable first. That moves them to privileged EXEC mode, where configure terminal works.",
+   "trap": "Config t is a correct short command. The problem is the mode, not the short command."
+  },
+  "36v0": {
+   "hint": "The top TCP/IP layer is the application layer. Think about programs and services users see directly.",
+   "simple": "DNS and POP work at the application layer. DNS finds IP addresses from names. POP gets email from a mail server.",
+   "trap": "TCP and UDP are transport layer protocols. IP is in the internet layer below them."
+  },
+  "37v0": {
+   "hint": "The user already logged in. Now the system decides what the user can read or edit.",
+   "simple": "This is authorization. Authorization decides what you may do after login. Here, most users can read, but only admins can edit.",
+   "trap": "Authentication checks who you are, usually with a password. Authorization checks what you may do."
+  },
+  "38v0": {
+   "hint": "Think about rules for a message itself. How is it coded, how big is it, and who gets it?",
+   "simple": "Protocols define message encoding, size and delivery options. Encoding means changing data into a form for sending. Delivery can be to one, some or all devices.",
+   "trap": "Connectors and media are physical things. This question is about message rules."
+  },
+  "39v0": {
+   "hint": "IP is simple and does its best. It does not promise delivery, and it works on many media types.",
+   "simple": "IP needs no dedicated end-to-end connection. It also works on different media, like copper, fibre and wireless. Media means the path data travels on.",
+   "trap": "TCP resends lost data and fixes order. IP alone does not do those jobs."
+  },
+  "3v0": {
+   "hint": "Think about the job of choosing a path between networks. Which layer finds the way to a far computer?",
+   "simple": "The internet layer finds paths between networks. It uses IP addresses. An IP address is a number name for a device.",
+   "trap": "The transport layer works between programs. It does not choose the path between networks."
+  },
+  "40v0": {
+   "hint": "Look for three clues: password, good video, and a backup link. Match each clue to one network quality.",
+   "simple": "The password shows security. Good video shows quality of service, or QoS. The backup link shows fault tolerance, so work continues after a failure.",
+   "trap": "Scalability means the network can grow easily. This story does not talk about growth."
+  },
+  "41v0": {
+   "hint": "UTP has no metal shield. Think about bad cable ends and cheap parts.",
+   "simple": "Bad termination and low-quality cable or connectors cause problems. Termination means fixing the connector to the cable end. Bad ends make weak, noisy signals.",
+   "trap": "UTP means unshielded, so shielding quality is not the issue. Loss of light is a fibre problem."
+  },
+  "42v0": {
+   "hint": "For each subnet, find its first and last address. Then check if .96 is a usable host inside.",
+   "simple": "192.168.1.64/26 covers .64 to .127. Usable hosts are .65 to .126. So .96 is a usable host in that subnet.",
+   "trap": "The first address names the network, and the last is broadcast. Hosts cannot use those two addresses."
+  },
+  "43v0": {
+   "hint": "Look at the exhibit output lines and times. Count the hops, and check if replies came back.",
+   "simple": "Replies came back, so there is connectivity to 192.168.100.1. The output shows 4 hops. A hop is one router step on the path.",
+   "trap": "Ping success does not prove video calls will work well. Also check the average time in the output carefully."
+  },
+  "44v0": {
+   "hint": "You need a true picture of normal busy traffic. One place and one quiet time will not show everything.",
+   "simple": "Capture traffic at peak times, when the network is busiest. Also capture on different network segments. A segment is one part of the network.",
+   "trap": "Weekends are quiet, so they give a false picture. The data centre alone also misses local traffic."
+  },
+  "45v0": {
+   "hint": "This command turns on IPv6 routing on the router. Think about messages that tell hosts about the router.",
+   "simple": "IPv6 interfaces start sending Router Advertisement messages. These messages tell hosts the router is here. They also help hosts make IPv6 addresses.",
+   "trap": "The command does not turn on all interfaces. It also does not create a global address by itself."
+  },
+  "46v0": {
+   "hint": "TCP/IP has four layers, and OSI has seven. The top TCP/IP layer covers the top three OSI layers.",
+   "simple": "OSI application, presentation and session map to TCP/IP application. Presentation formats data, and session manages conversations. TCP/IP puts all three jobs in one layer.",
+   "trap": "Transport maps to transport in both models. It is not part of the top group."
+  },
+  "47v0": {
+   "hint": "Look at the exhibit link from R1 to the next router. It is a serial link, not Ethernet.",
+   "simple": "R1 removes the Ethernet header. Then it makes a new Layer 2 header for the serial link. Layer 2 headers change at each router step.",
+   "trap": "R1 does not only change the MAC address. The whole Layer 2 header must fit the next link type."
+  },
+  "48v0": {
+   "hint": "Local traffic does not need a gateway. Traffic to remote networks must go through the gateway.",
+   "simple": "The host cannot talk to hosts on other networks. Local hosts still work. The gateway is only needed to leave the local network.",
+   "trap": "Ping to 127.0.0.1 tests the host itself. It does not use the gateway."
+  },
+  "49v0": {
+   "hint": "ARP works on the local network. One device asks everyone, and the owner of the IP address answers.",
+   "simple": "A host broadcasts an ARP request when it needs a MAC address. Broadcast means send to everyone locally. The device with that IP address sends an ARP reply.",
+   "trap": "The MAC table is on a switch. Hosts use the ARP table for IP-to-MAC pairs."
+  },
+  "4v0": {
+   "hint": "Think about records that connect names and addresses. A, AAAA, NS and MX are record names.",
+   "simple": "A DNS server keeps name records. DNS changes a name like cisco.com into an IP address. A is for IPv4, and AAAA is for IPv6.",
+   "trap": "MX is about email, so email looks tempting. But MX is only one DNS record type."
+  },
+  "50v0": {
+   "hint": "Use 2 to the power of host bits, minus 2. Find the first result that is 90 or more.",
+   "simple": "You need 7 host bits, because 128 minus 2 equals 126 hosts. The mask is 255.255.255.128, also called /25. It is the smallest mask that fits 90 devices.",
+   "trap": "255.255.255.224 gives only 30 hosts. That is far too small for 90 devices."
+  },
+  "51v0": {
+   "hint": "IPv6 has neighbour discovery messages. IPv4 used ARP for some of these jobs instead.",
+   "simple": "Neighbor Solicitation and Router Advertisement are new in ICMPv6. They help find neighbours and routers on the local link. IPv4 does not have these messages.",
+   "trap": "Destination Unreachable and Time Exceeded exist in both versions. They are not new IPv6 messages."
+  },
+  "52v0": {
+   "hint": "Port 80 is a well-known port. Think about normal web pages without encryption.",
+   "simple": "Port 80 is for HTTP. HTTP sends web pages and pictures. HTTPS is the secure form and uses port 443.",
+   "trap": "DNS uses port 53, and SMTP uses port 25. Port 80 is for web traffic."
+  },
+  "53v0": {
+   "hint": "Think about reading email on many devices. The mail should stay in one central place.",
+   "simple": "IMAP keeps messages on the mail server. You delete them manually when you choose. So you can read the same mail on many devices.",
+   "trap": "IMAP does not send email; SMTP sends email. IMAP and POP both get email."
+  },
+  "54v0": {
+   "hint": "The IP address works, but the name fails. Think about the system that changes names to addresses.",
+   "simple": "Use nslookup to test DNS. DNS changes names into IP addresses. Nslookup asks DNS servers directly and shows the answer.",
+   "trap": "Ping by IP already works, so the path is fine. The problem is name resolution, not routing."
+  },
+  "55v0": {
+   "hint": "LLC is the upper part of Layer 2. It talks to Layer 3 software above it.",
+   "simple": "LLC identifies which Layer 3 protocol is inside the frame. So IPv4 and IPv6 can share the same medium. Medium means the cable or wireless path.",
+   "trap": "CSMA/CD and MAC addresses belong to the MAC sublayer. LLC works above MAC, near Layer 3."
+  },
+  "55v1": {
+   "hint": "LLC is the upper part of Layer 2. It connects upper software with the network card hardware.",
+   "simple": "LLC handles talk between upper software and the Ethernet NIC. NIC means network interface card. LLC also adds control information for the network protocol data.",
+   "trap": "MAC addresses and the FCS trailer belong to the MAC sublayer. LLC does not add those parts."
+  },
+  "55v2": {
+   "hint": "LLC is the upper part of Layer 2. It marks which Layer 3 protocol is inside.",
+   "simple": "LLC adds control information to network protocol data. It also identifies the Layer 3 protocol in the frame. This lets the receiver pass data to IPv4 or IPv6.",
+   "trap": "Source and destination MAC addresses are MAC sublayer work. CSMA/CD is also MAC work."
+  },
+  "55v3": {
+   "hint": "LLC is the upper part of Layer 2. It lets different Layer 3 protocols share one medium.",
+   "simple": "LLC lets IPv4 and IPv6 use the same physical medium. It also adds Ethernet control information to the data. Medium means the cable or wireless path.",
+   "trap": "MAC addresses and frame structure are MAC sublayer work. LLC works above that level."
+  },
+  "55v4": {
+   "hint": "LLC is the upper part of Layer 2. It connects software above with hardware below.",
+   "simple": "LLC lets IPv4 and IPv6 share the same medium. It also handles talk between upper software and the NIC hardware. NIC means network interface card.",
+   "trap": "Applying MAC addresses is MAC sublayer work. LLC does not do that job."
+  },
+  "56v0": {
+   "hint": "A switch needs a gateway like a host does. Think about managing the switch from a far network.",
+   "simple": "The switch can be managed from another network. Its replies go through gateway 172.16.100.1. The gateway is the router address used for traffic leaving the local network.",
+   "trap": "The gateway address is not the switch address. The switch still needs its own management IP address."
+  },
+  "57v0": {
+   "hint": "SSH is the secure form of remote login. Think about encryption on the vty lines.",
+   "simple": "Remote communication with the switch is encrypted. Encrypted means secret, so others cannot read it. Only SSH connections are allowed on those lines.",
+   "trap": "This command does not turn on an SSH client. It controls incoming remote connections to the switch."
+  },
+  "58v0": {
+   "hint": "Match each threat type to its cause. Ask if the cause is physical, electrical, weather-like, or poor care.",
+   "simple": "Hardware threats damage equipment, and electrical threats come from power problems. Environmental threats come from heat, cold or water. Maintenance threats come from poor handling or poor cable care.",
+   "trap": "Do not mix electrical and environmental causes. Power spikes are electrical; heat and humidity are environmental."
+  },
+  "59v0": {
+   "hint": "The person is only collecting information now. The real hack has not started yet.",
+   "simple": "This is a reconnaissance attack. Reconnaissance means secretly learning about a network first. The attacker collects facts to plan a later attack.",
+   "trap": "A DoS attack stops a service. Here, the person is only gathering information."
+  },
+  "5v0": {
+   "hint": "Think about who controls the rules. Can everyone change them, or only one company?",
+   "simple": "Proprietary means one company owns and controls it. That company decides the rules. Other companies may need permission to use it.",
+   "trap": "TCP/IP is open, not proprietary. Open means many companies can use the rules freely."
+  },
+  "60v0": {
+   "hint": "Think about normal web pages without a lock. Browsers and web servers use these rules.",
+   "simple": "HTTP is the basic rule set for the web. It exchanges text, pictures, sound and video. It does not encrypt the data.",
+   "trap": "Encryption on the web means HTTPS, not HTTP. File transfer between client and server is FTP."
+  },
+  "61v0": {
+   "hint": "Port 67 is a well-known UDP port. Think about a new computer asking for an IP address.",
+   "simple": "Port 67 is for DHCP. DHCP gives a computer its IP address automatically. It also gives the mask, gateway and DNS server.",
+   "trap": "FTP, Telnet and SSH use TCP ports 21, 23 and 22. Port 67 is different."
+  },
+  "62v0": {
+   "hint": "ARP requests are broadcasts to everyone. Every device must stop and process each request.",
+   "simple": "ARP requests flood the whole subnet. A subnet is one small network. All nodes must process every request, so many requests waste time and CPU.",
+   "trap": "ARP messages are very small, not large. The problem is broadcast to everyone, not message size."
+  },
+  "63v0": {
+   "hint": "You need three checks: IP settings, DNS settings, and reachability. Match one Windows command to each check.",
+   "simple": "Ipconfig shows IP settings, and nslookup tests DNS. Ping tests if the local router answers. Together, they check address, name service and local connection.",
+   "trap": "Telnet tests a remote login service, not basic settings. Start with ipconfig, nslookup and ping."
+  },
+  "64v0": {
+   "hint": "The destination network is directly connected to this router. No next router is needed.",
+   "simple": "The router switches the packet to the directly connected interface. An interface is a router port with an IP address. Then it can deliver the packet locally.",
+   "trap": "A next-hop lookup is for far networks. Directly connected networks need no next hop."
+  },
+  "65v0": {
+   "hint": "Think about software on a computer that stops spy programs. Spy programs secretly collect user information.",
+   "simple": "Antispyware protects end devices from malicious software. It looks for programs that secretly collect information. It runs on the computer or phone itself.",
+   "trap": "A firewall filters network traffic. Antispyware works on the end device, not as a network filter."
+  },
+  "66v0": {
+   "hint": "The login and session must stay secret on the network. Think about the encrypted remote login method.",
+   "simple": "Choose SSH for remote CLI access. CLI means typing commands in text. SSH encrypts the user ID, password and session contents.",
+   "trap": "Telnet sends passwords in plain text. Anyone watching the traffic can read them."
+  },
+  "67v0": {
+   "hint": "Malware often exploits known vulnerabilities in software. Think about patching vulnerabilities and detecting malicious software.",
+   "simple": "Update the operating system and applications often. Also install and update antivirus software. Updates close security holes that malware uses.",
+   "trap": "Strong passwords and firewalls help security generally. Updates and antivirus fight malware most directly."
+  },
+  "68v0": {
+   "hint": "A useful add-on secretly does a harmful action. Think about bad code hidden in good software.",
+   "simple": "This is a Trojan horse. It hides harmful code inside useful software. Here, it secretly turns off the firewall.",
+   "trap": "A buffer overflow puts too much data in memory. This story is about hidden harmful software."
+  },
+  "69v0": {
+   "hint": "The sender adds a check value in the frame trailer. The receiver calculates again and compares.",
+   "simple": "The frame check sequence, or FCS, checks for errors. The sender calculates a value from the frame data. If the receiver value differs, the frame changed on the way.",
+   "trap": "FCS detects errors; it does not fix them. Bad frames are normally dropped."
+  },
+  "6v0": {
+   "hint": "Think about typing a name in a browser. The computer needs a number address first.",
+   "simple": "DNS changes names into IP addresses. For example, it changes cisco.com into a number. Computers use the number to find the server.",
+   "trap": "HTTP sends web pages. DNS only finds the address before the page request."
+  },
+  "70v0": {
+   "hint": "Use 2 to the power of host bits, minus 2. Find the first result that is 4 or more.",
+   "simple": "You need 3 host bits, because 8 minus 2 equals 6 hosts. The mask is 255.255.255.248, also called /29. It fits 4 devices with little waste.",
+   "trap": "Bigger masks like /24 also work, but they waste addresses. The question asks for the smallest mask."
+  },
+  "71v0": {
+   "hint": "Think about email moving from a server to your computer. The mail downloads to the local program.",
+   "simple": "POP3 downloads email to the local mail program. By default, it then deletes mail from the server. POP3 uses TCP port 110.",
+   "trap": "SMTP sends email to servers. POP3 gets email from a server."
+  },
+  "72v0": {
+   "hint": "Think about tools for big companies with remote workers. Home users normally use simpler tools.",
+   "simple": "VPNs and intrusion prevention systems are mainly corporate tools. A VPN gives remote workers a secure tunnel into the company. An IPS watches traffic and stops attacks.",
+   "trap": "Antivirus, antispyware and strong passwords are for everyone. They are not corporate-only tools."
+  },
+  "73v0": {
+   "hint": "Think about software on a computer that stops viruses. It protects the device itself.",
+   "simple": "Antivirus software protects end devices from malicious software. It finds and removes viruses and similar malware. It runs on PCs, laptops and phones.",
+   "trap": "A firewall filters traffic entering a network. Antivirus works inside the end device."
+  },
+  "74v0": {
+   "hint": "TTL is a counter in the packet. Each router makes the counter smaller.",
+   "simple": "Each router reduces TTL by 1. If TTL becomes 0, the router drops the packet. It sends a Time Exceeded message to the source.",
+   "trap": "TTL goes down, not up. The message is Time Exceeded, not Destination Unreachable."
+  },
+  "75v0": {
+   "hint": "Port 69 is a well-known UDP port. Think about a simple, small file transfer service.",
+   "simple": "Port 69 is for TFTP. TFTP means Trivial File Transfer Protocol. It is a simple file transfer service using UDP.",
+   "trap": "FTP is the bigger file service on TCP port 21. TFTP is smaller and uses UDP port 69."
+  },
+  "76v0": {
+   "hint": "SSH needs a domain name, keys, and vty lines set for SSH. The user account already exists.",
+   "simple": "Configure the IP domain name, then generate SSH keys. Then enable SSH on the inbound vty lines. Vty lines are for remote login sessions.",
+   "trap": "Do not enable Telnet, because Telnet is not encrypted. Pre-shared keys are not the SSH setup step here."
+  },
+  "77v0": {
+   "hint": "MAC is the lower part of Layer 2. It builds the frame structure and adds the trailer.",
+   "simple": "MAC delimits fields inside the Ethernet frame. Delimit means mark where fields start and end. MAC also adds the FCS trailer for error detection.",
+   "trap": "Identifying the Layer 3 protocol is LLC work. MAC works lower, on frame structure and errors."
+  },
+  "78v0": {
+   "hint": "FF02 means multicast on the local link. The final 2 is for a special group of devices.",
+   "simple": "FF02::2 targets all IPv6 routers on the local link. Multicast means send to a group, not everyone. Routers use this address to hear host messages.",
+   "trap": "FF02::1 is all IPv6 devices on the link. FF02::2 is only the routers."
+  },
+  "79v0": {
+   "hint": "Read the address in three parts. Provider part, company subnet part, then device part.",
+   "simple": "The parts are global routing prefix, subnet ID and interface ID. The provider gives the prefix, often /48. The interface ID names one device.",
+   "trap": "IPv6 global unicast has no broadcast address. It also has no subnet mask part in the address."
+  },
+  "7v0": {
+   "hint": "Port 110 is a well-known port. Think about email programs getting mail from a server.",
+   "simple": "Port 110 is for POP3. POP3 downloads email to your computer. A port number tells the server which program you want.",
+   "trap": "SMTP also works with email. But SMTP sends email; it does not download email."
+  },
+  "80v0": {
+   "hint": "Wireless signals travel through air, not cables. Think about reach, noise and unwanted users.",
+   "simple": "Plan for coverage area, interference and security. Coverage means where the signal reaches. Interference is noise from other devices or networks.",
+   "trap": "Extensive cabling is a wired network concern. Wireless needs very little cabling for users."
+  },
+  "81v0": {
+   "hint": "A banner shows when a user logs in. Think about the fastest way to see a new login screen.",
+   "simple": "Exit privileged EXEC mode and press Enter. The banner message then appears. This is much faster than rebooting the device.",
+   "trap": "Rebooting also shows the banner, but it is slow. It also stops network service for users."
+  },
+  "82v0": {
+   "hint": "Wireless devices cannot easily detect collisions while sending. So they try to avoid collisions before sending.",
+   "simple": "Wireless uses CSMA/CA. CA means collision avoidance, or avoiding crashes before they happen. Devices listen first and wait a short random time.",
+   "trap": "CSMA/CD detects collisions on wired Ethernet. Wireless uses avoidance, not detection."
+  },
+  "8v0": {
+   "hint": "This is a Windows computer, not a Cisco router. Think about a Windows command for IP settings.",
+   "simple": "Use ipconfig on Windows. It shows the IP address, mask and gateway. The gateway is the router address used for traffic leaving the local network.",
+   "trap": "Show commands are for Cisco routers and switches. They do not work in Windows."
+  },
+  "9v0": {
+   "hint": "There is no special server computer here. Normal computers share the printer with each other.",
+   "simple": "This is peer-to-peer, or P2P. Peer means equal. Each computer can share files or a printer, with no main server.",
+   "trap": "Client-server needs one main server computer. Here, a normal home computer shares the printer."
+  },
+  "100v0": {
+   "hint": "The prefix length is /64. Keep the first four groups. Set the last groups to zero.",
+   "simple": "A /64 keeps the first 64 bits. That is four groups of hex digits. The subnet is 2001:DA48:FC5:A4::/64. The last part is the host part.",
+   "trap": "Do not drop the fourth group. The fourth group is the subnet ID. A4 must stay in the answer."
+  },
+  "101v0": {
+   "hint": "Match by what the firewall checks. A firewall is a traffic guard. It can check addresses, apps, web names, or replies.",
+   "simple": "Packet filtering checks IP or MAC addresses. Application filtering checks port numbers for apps. URL filtering checks web addresses or words. Stateful inspection checks if replies match real requests.",
+   "trap": "Do not mix address checks with web checks. Ports point to applications. URLs point to web pages."
+  },
+  "102v0": {
+   "hint": "First ask if this is normal for this network. Normal needs old measured numbers. What record shows normal performance?",
+   "simple": "Check the network performance baseline. A baseline is a record of normal behaviour. It shows normal speed at different times. Then you can see if today is truly abnormal.",
+   "trap": "Logs and packet captures help later. First prove the problem is not normal. Config files do not show normal speed."
+  },
+  "103v0": {
+   "hint": "Think where passwords are saved. A config file holds device settings. What does this command hide in that file?",
+   "simple": "The command encrypts passwords in config files. Encrypt means change text so people cannot read it. Someone seeing the file cannot read plain passwords. It protects saved passwords on the device.",
+   "trap": "It does not encrypt passwords on the network. It does not change how users type passwords. It only hides saved config passwords."
+  },
+  "104v0": {
+   "hint": "Compare field names in both headers. A header is control information at the front. Some names stay, and some names change.",
+   "simple": "Both headers keep a Source Address field. IPv4 Time-to-Live becomes IPv6 Hop Limit. Both fields limit how far packets travel. A packet is a small piece of data.",
+   "trap": "IPv6 has no Header Checksum field. Destination Address is not new in IPv6. Version also stays in IPv6."
+  },
+  "105v0": {
+   "hint": "Use the biggest group first. The biggest group needs 22 addresses. Find host bits for 22 usable addresses.",
+   "simple": "Five host bits give 30 usable addresses. That fits 22 phones and all smaller groups. Five host bits means a /27 mask. The mask is 255.255.255.224.",
+   "trap": "Four host bits give only 14 addresses. That is too small for 22 phones. A /24 mask wastes many addresses."
+  },
+  "106v0": {
+   "hint": "Think of a stolen name and password. Someone uses them as another person. What private things can they open?",
+   "simple": "Identity theft uses stolen credentials to access private data. Credentials are login names and passwords. The thief can act as the real person. They may buy things or open accounts.",
+   "trap": "A traffic filter is a firewall. Fast threat finding is an IPS job. Identity theft is about stolen identity."
+  },
+  "107v0": {
+   "hint": "You need 200 usable host addresses. Try host bits with 2 to the power n minus 2. Find the first value over 200.",
+   "simple": "Seven host bits give 126 usable addresses. That is too small for 200 devices. Eight host bits give 254 usable addresses. So the mask is 255.255.255.0.",
+   "trap": "Do not forget minus 2 in the formula. Network and broadcast addresses cannot go to hosts. Broadcast means sent to all hosts."
+  },
+  "108v0": {
+   "hint": "Think of rules for building cable systems. Rules cover size, ends, and wire order. Which choices fit those three ideas?",
+   "simple": "Cabling standards cover cable lengths, pinouts, and connector types. A pinout is the wire order in a connector. A connector is the plug end of a cable. These rules help cables work well.",
+   "trap": "Price per metre is not a cabling standard. Connector colour is also not the rule. Focus on length, wire order, and plug type."
+  },
+  "109v0": {
+   "hint": "Look closely at the wires in the exhibit. Good twists must stay close to the plug. What looks too open or too long?",
+   "simple": "The untwisted wire length is too long. Twists help stop signal interference. Interference is unwanted signal noise. Long untwisted wires can cause errors.",
+   "trap": "The plug type is not the main problem. Wire thickness is also not shown as wrong. Look at the untwisted part."
+  },
+  "110v0": {
+   "hint": "Separate Layer 2 from Layer 3. Count bits for each address type. Also remember OUI means maker code.",
+   "simple": "IP addresses are in the Layer 3 header. They have 32 or 128 bits. MAC addresses are in the Layer 2 header. They have 48 bits and an OUI maker code.",
+   "trap": "OUI belongs to MAC addresses, not IP addresses. IP has network and host parts. Do not mix bit counts."
+  },
+  "111v0": {
+   "hint": "Port 143 is a well-known mail port. It helps read mail on a server. The mail stays on the server.",
+   "simple": "Port 143 is IMAP. IMAP lets a client read mail on a server. A client asks for a service. The mail can stay on the server.",
+   "trap": "FTP moves files, not mail. SSH and Telnet give remote device access. Port 143 points to mail reading."
+  },
+  "112v0": {
+   "hint": "Think of features in both transport protocols. A protocol is a set of rules. Both need app numbers and error checks.",
+   "simple": "TCP and UDP both use port numbering. Ports point data to the right application. Both also use a checksum. A checksum is a value that checks for damage.",
+   "trap": "Only TCP uses a three-way handshake. A handshake is the opening agreement. Only UDP is connectionless."
+  },
+  "113v0": {
+   "hint": "Ten hosts need four host bits. So the prefix must be /28. Then find free valid /28 network starts.",
+   "simple": "Four host bits give 14 usable addresses. That fits 10 hosts with little waste. Valid free networks include 10.18.10.208/28 and 10.18.10.224/28. Network starts must follow /28 blocks of 16.",
+   "trap": "10.18.10.200 is not a /28 network start. A /27 wastes more addresses. Also avoid address space already used."
+  },
+  "114v0": {
+   "hint": "Port 21 is a well-known control port. It is used before file data moves. Think of the file service name.",
+   "simple": "Port 21 is FTP control. FTP moves files between client and server. Port 21 carries commands and replies. A separate connection carries the file data.",
+   "trap": "LDAP is for directory information. SNMP is for device management. Port 21 points to file transfer."
+  },
+  "115v0": {
+   "hint": "A NIC is a network interface card. Layer 2 uses hardware addresses. Which card attribute is a hardware address?",
+   "simple": "A MAC address places the NIC at Layer 2. A MAC address is the card hardware address. Layer 2 is the data link layer. It uses MAC addresses on local networks.",
+   "trap": "An IP address is Layer 3. Cables and RJ-45 ports are Layer 1. Do not mix physical parts with addresses."
+  },
+  "116v0": {
+   "hint": "You need 10 usable host addresses. Try 2 to the power n minus 2. Find the first value over 10.",
+   "simple": "Three host bits give 6 usable addresses. That is too small for 10 devices. Four host bits give 14 usable addresses. So the mask is 255.255.255.240.",
+   "trap": "A /27 mask gives 30 addresses but wastes space. The question asks for the smallest mask. Smallest here means fewest host addresses that fit."
+  },
+  "117v0": {
+   "hint": "UTP means unshielded twisted pair. Crosstalk is signal leak between wires. What part of UTP fights crosstalk?",
+   "simple": "UTP wires are twisted together in pairs. The twists make magnetic fields cancel out. This reduces crosstalk between wire pairs. Crosstalk is unwanted signal leak.",
+   "trap": "Foil shielding is for shielded cable, not UTP. UTP has no foil shield. The twist itself gives protection."
+  },
+  "118v0": {
+   "hint": "A /29 subnet has blocks of 8 addresses. Count five subnets from subnet zero. Then use first and last usable addresses.",
+   "simple": "The fifth subnet starts at 192.168.10.32. Usable addresses are .33 to .38. The gateway uses .33, the first usable address. The server uses .38 with mask 255.255.255.248.",
+   "trap": "A /29 mask ends in .248, not .240. Do not count subnet zero as subnet one. The broadcast address .39 cannot go to a host."
+  },
+  "119v0": {
+   "hint": "Look at the exhibit local network. ARP requests go to all local devices. Routers do not forward ARP broadcasts.",
+   "simple": "Host A sends an ARP broadcast. Broadcast means sent to all local devices. Hosts B and C receive it, and router R1 receives it. Host D is remote, so D does not receive it.",
+   "trap": "Only the gateway does not receive it alone. All local devices receive a broadcast. The router stops it from going further."
+  },
+  "120v0": {
+   "hint": "Separate network model from application. Ask if one special server must exist. Also ask who can answer each request.",
+   "simple": "In a peer-to-peer network, no dedicated server is required. Dedicated means used for only one job. Devices can be client or server per request. A client asks, and a server answers.",
+   "trap": "A user interface belongs to the application. A background service also belongs to the application. Those are not the network model."
+  },
+  "121v0": {
+   "hint": "First find usable hosts in one /26 subnet. Then multiply by four subnets. Subtract hosts used in the exhibit.",
+   "simple": "A /26 subnet has 62 usable host addresses. Four subnets have 248 usable addresses in total. The exhibit uses 48 addresses. So 248 minus 48 equals 200 unused addresses.",
+   "trap": "Do not count network and broadcast addresses as usable. Each subnet loses two addresses. Also count all four subnets."
+  },
+  "122v0": {
+   "hint": "Think of the plug on an Ethernet cable. It has eight wire positions. It is bigger than a phone plug.",
+   "simple": "Ethernet twisted-pair cable uses an RJ-45 connector. A connector is the plug end of a cable. RJ-45 has eight positions for wires. It is common on LAN cables.",
+   "trap": "RJ-11 is smaller and used for phones. LC and SC are fibre connectors. BNC is for old coaxial cable."
+  },
+  "123v0": {
+   "hint": "Port 22 is for safe remote access. It replaces old unsafe Telnet. Think of the secure shell name.",
+   "simple": "Port 22 is SSH. SSH gives secure remote access to devices. Secure means protected by encryption. Encryption hides data from other people.",
+   "trap": "Telnet uses port 23 and is not secure. HTTPS uses port 443 for web pages. Port 22 points to SSH."
+  },
+  "124v0": {
+   "hint": "IPS means intrusion prevention system. Intrusion means unwanted entry or attack. It watches traffic and can stop threats fast.",
+   "simple": "An IPS identifies fast-spreading threats. It watches traffic for attack patterns. If it sees a threat, it can stop it. This helps protect the network quickly.",
+   "trap": "A VPN makes a secure tunnel for remote users. A firewall filters traffic by rules. An IPS looks for attack patterns."
+  },
+  "125v0": {
+   "hint": "Think of a new device joining a network. It needs an IP address automatically. Which service gives addresses?",
+   "simple": "DHCP dynamically assigns IP addresses to devices. Dynamically means automatically when needed. It also gives mask and gateway settings. The gateway is the router address used for traffic leaving the local network.",
+   "trap": "Remote access is SSH or Telnet. Chat is a different application. DHCP is about address settings."
+  },
+  "126v0": {
+   "hint": "Match each field to its layer. IP fields belong with routing. MAC fields belong with local delivery. Ports belong with applications.",
+   "simple": "Source IP address and TTL are Layer 3 fields. Layer 3 is the network layer. MAC address fields are Layer 2 fields. Port fields are Layer 4 fields.",
+   "trap": "Do not put IP fields at Layer 2. IP is for networks, not local frames. Ports are not IP address fields."
+  },
+  "127v0": {
+   "hint": "Look at the exhibit local network. ARP requests go to all local devices. Routers do not forward ARP broadcasts.",
+   "simple": "Host A sends an ARP broadcast. Broadcast means sent to all local devices. Hosts B and C receive it, and router R1 receives it. Host D is remote, so D does not receive it.",
+   "trap": "The sender does not count as a receiver. All other local devices receive it. The router stops it from going further."
+  },
+  "128v0": {
+   "hint": "Think of small sensors with tiny batteries. They send very little data. Which wireless type saves power?",
+   "simple": "Zigbee uses low power and low data rates. It suits IoT devices like light switches. IoT means small connected devices and sensors. Long battery life is a key benefit.",
+   "trap": "Wi-Fi uses more power and sends more data. WiMAX is for larger area coverage. Bluetooth is common, but Zigbee fits sensors better."
+  },
+  "129v0": {
+   "hint": "IPv6 does not use ARP. It uses Neighbor Discovery messages. Which two messages ask and answer for MAC addresses?",
+   "simple": "Neighbor Solicitation asks for a MAC address. Neighbor Advertisement answers with the MAC address. Together they map IPv6 addresses to MAC addresses. Both must pass through the access list.",
+   "trap": "Echo messages are for ping tests. Router messages find routers and prefixes. Address resolution needs neighbor messages."
+  },
+  "130v0": {
+   "hint": "SLAAC makes an address without a DHCP server. Before use, the client must check for copies. Which message checks if the address is free?",
+   "simple": "The client sends a Neighbor Solicitation message. This is Duplicate Address Detection, or DAD. It checks if another device uses the address. If nobody answers, the client can use it.",
+   "trap": "SLAAC does not ask DHCP for permission. Router Solicitation finds router information earlier. The final check is for duplicate addresses."
+  },
+  "131v0": {
+   "hint": "The outside ping worked through the gateway. So the gateway can forward packets. Why might it not answer its own ping?",
+   "simple": "Security rules may block ping replies on the gateway. The gateway still forwards traffic to outside hosts. So the gateway is working. It just does not answer ping requests.",
+   "trap": "If the gateway was down, outside ping would fail. A wrong gateway address would also break outside access. Working outside access proves forwarding works."
+  },
+  "132v0": {
+   "hint": "A normal IPv6 subnet is /64. The block given is /56. Count bits between /56 and /64.",
+   "simple": "From /56 to /64 is 8 subnet bits. Two to the power 8 equals 256. So the organisation can make 256 subnets. The last 64 bits stay for interface IDs.",
+   "trap": "Do not use bits after /64. Those bits are for the interface ID. Only count bits before /64."
+  },
+  "133v0": {
+   "hint": "You need 40 usable host addresses. Try 2 to the power n minus 2. Find the first value over 40.",
+   "simple": "Five host bits give 30 usable addresses. That is too small for 40 devices. Six host bits give 62 usable addresses. So the mask is 255.255.255.192.",
+   "trap": "A /25 mask gives 126 addresses but wastes space. A /27 mask gives only 30 addresses. Six host bits is the best fit."
+  },
+  "134v0": {
+   "hint": "Look at the exhibit path from A to B. Frames go to the next local device first. Which MAC address is on that next device?",
+   "simple": "Host A sends the frame to its local router interface. In the exhibit, that MAC address is BB:BB:BB:BB:BB:BB. The IP destination is still host B. But the frame destination is local.",
+   "trap": "Do not use host B MAC address from far away. MAC addresses work only on the local network. IP addresses carry the final destination."
+  },
+  "135v0": {
+   "hint": "Cloud means services from a provider over a network. Think about buying servers and hiring staff. What cost can a company avoid?",
+   "simple": "Cloud computing extends network capabilities without new infrastructure. Infrastructure means servers, software, and support systems. A provider gives services on demand. The company does not buy everything itself.",
+   "trap": "Smart appliances are IoT, not cloud benefit here. Personal devices at work means BYOD. Powerline uses home electrical wiring."
+  },
+  "136v0": {
+   "hint": "IP is for the full trip. MAC is for one local step. Ask which address changes at each router.",
+   "simple": "Destination IP stays the same for the full trip. MAC addresses change on each local network. Routers make a new frame for each step. This is true when NAT is not used.",
+   "trap": "MAC addresses do not stay the same across routers. IP addresses do not change at each router. Local and end-to-end jobs are different."
+  },
+  "137v0": {
+   "hint": "Layer 2 sits between IP and physical media. Media means cable or radio. What does Layer 2 hide from upper layers?",
+   "simple": "The data link layer shields upper layers from the physical medium. Upper layers do not need to know cable or radio type. Layer 2 prepares data for the local media. IP can work over many media types.",
+   "trap": "Making electrical signals is Layer 1 work. Choosing remote paths is Layer 3 work. Layer 2 is the local delivery layer."
+  },
+  "138v0": {
+   "hint": "CSMA/CD is for shared Ethernet media. Devices listen before they send. Think about what happens after a crash of signals.",
+   "simple": "Devices listen and wait for quiet media. All devices on the segment see passing data. After a collision, hosts wait a random time. Then they try to send again.",
+   "trap": "A token system is not CSMA/CD. A jam signal does not mean media is clear. There is no higher priority in basic CSMA/CD."
+  },
+  "139v0": {
+   "hint": "Startup means saved for next start. Running means active now in RAM. Where is the startup file saved?",
+   "simple": "Show startup-config displays the saved config in NVRAM. NVRAM keeps data when power is off. This config loads when the device starts. It is not the active running config.",
+   "trap": "Running-config is in RAM and active now. RAM loses data when power is off. Startup-config is the saved copy."
+  },
+  "140v0": {
+   "hint": "This is a Windows host, not a router. Windows uses its own commands. Which two commands show host routes?",
+   "simple": "Windows hosts use route print and netstat -r. Both display the host routing table. A routing table lists paths to networks. They show the same route information.",
+   "trap": "Show ip route is a router command. Tracert shows a path, not the full table. Netstat -s shows protocol statistics."
+  },
+  "141v0": {
+   "hint": "Network layer is Layer 3. It moves packets between networks. It also gives devices network addresses.",
+   "simple": "The network layer directs packets to hosts on other networks. A packet is a small piece of data. It also gives end devices a unique network identifier. That identifier is the IP address.",
+   "trap": "Placing data on media is lower-layer work. Carrying data between processes is Layer 4 work. Layer 3 is about networks and IP addresses."
+  },
+  "142v0": {
+   "hint": "Think of route codes in a router table. C means directly connected. S means static, or set by a person.",
+   "simple": "The routing table stores routes from active router interfaces. A default static route appears with code S. Static means set by an administrator. Directly connected routes use code C.",
+   "trap": "Direct routes do not use both C and S. Lower metric is better, not higher metric. Netstat -r is for Windows hosts."
+  },
+  "142v1": {
+   "hint": "Think of route codes in a router table. C means directly connected. S means static, or set by a person.",
+   "simple": "The routing table stores routes from active router interfaces. A default static route appears with code S. Static means set by an administrator. Directly connected routes use code C.",
+   "trap": "Direct routes do not use both C and S. The table does not list interface MAC addresses. Netstat -r is for Windows hosts."
+  },
+  "143v0": {
+   "hint": "VPN means virtual private network. Think of a safe tunnel over the internet. Who uses it to reach office resources?",
+   "simple": "A VPN is a tunneling protocol for secure remote access. A tunnel protects data across a public network. Remote users can reach organisation resources safely. It feels like they are inside the office network.",
+   "trap": "Traffic filtering is a firewall job. Threat pattern finding is an IPS job. A VPN is about secure remote access."
+  },
+  "144v0": {
+   "hint": "A Layer 2 switch forwards frames without IP. But people must configure it from far away. Why does it need an IP address?",
+   "simple": "A switch needs an IP address for remote management. Management means configuring and checking the device. The IP address goes on a virtual interface. Frame forwarding itself uses MAC addresses.",
+   "trap": "A switch is not normally a default gateway. It does not need IP to receive frames. IP is for management access."
+  },
+  "145v0": {
+   "hint": "Match each process by its action. One puts inside, one breaks apart. One changes format, and one agrees format.",
+   "simple": "Encapsulation places one message format inside another. Segmentation breaks a long message into pieces. Encoding converts information from one format to another. Formatting makes data acceptable for transmission.",
+   "trap": "Do not mix encoding with encapsulation. Encoding changes the format. Encapsulation wraps data inside another format."
+  },
+  "146v0": {
+   "hint": "The web server is on a remote network. Frames only go to the next local device. Which local device takes packets out?",
+   "simple": "The frame destination is the MAC address of the default gateway. The gateway is the router address used for traffic leaving the local network. The IP destination is still the web server. But the frame goes to the gateway first.",
+   "trap": "The frame does not use the remote server MAC address. MAC addresses are local only. The gateway IP address is not in the frame address field."
+  },
+  "147v0": {
+   "hint": "Open standard means many companies can use it. No single company owns the rules. What good result comes from many makers?",
+   "simple": "Open standards encourage competition and promote choices. Many vendors can build products with the same rules. A vendor is a company that sells products. Users are not locked to one company.",
+   "trap": "A monopoly is the opposite of open choice. One-vendor equipment is a proprietary model. Open standards are still managed by standards groups."
+  },
+  "148v0": {
+   "hint": "Ports point to applications, not whole hosts. IP addresses point to hosts. Think about source ports and destination ports.",
+   "simple": "The source port identifies the app for returning data. UDP segments go inside IP packets. The UDP destination port identifies the server application. Ports help data reach the right program.",
+   "trap": "TCP has more overhead than UDP. Overhead means extra control data. A source IP address identifies the sending host."
+  },
+  "149v0": {
+   "hint": "Match each TCP job to its mechanism. TCP is careful data delivery. Jobs include order, replies, speed, and resending.",
+   "simple": "Sequence numbers keep data in order. Acknowledgements confirm data arrived safely. The window controls sending speed. Retransmission resends lost data.",
+   "trap": "Do not mix window with sequence numbers. Window controls amount and speed. Sequence numbers control order."
+  },
+  "150v0": {
+   "hint": "Look at the biggest subnet in the exhibit. It needs space for 100 hosts. Find host bits, then choose the tightest mask.",
+   "simple": "Seven host bits give 126 usable addresses. That fits 100 hosts. Seven host bits means a /25 mask. The mask is 255.255.255.128.",
+   "trap": "Eight host bits fit but make fewer subnets. Six host bits give only 62 addresses. That is too small for 100 hosts."
+  },
+  "151v0": {
+   "hint": "Use the biggest group first. The biggest group needs 10 addresses. Find host bits for 10 usable addresses.",
+   "simple": "Four host bits give 14 usable addresses. That fits 10 phones and smaller groups. Four host bits means a /28 mask. The mask is 255.255.255.240.",
+   "trap": "Three host bits give only 6 addresses. That is too small for 10 phones. A /24 mask wastes many addresses."
+  },
+  "152v0": {
+   "hint": "Physical means real place and cables. Logical means addresses and data paths. Ask if each item is place or address.",
+   "simple": "PC location goes on a physical topology diagram. Cable paths also go on a physical diagram. A server IP address goes on a logical topology. Logical diagrams show addressing and device groupings.",
+   "trap": "Do not put IP addresses on physical diagrams here. Physical diagrams show locations and cabling. Logical diagrams show IP information."
+  },
+  "153v0": {
+   "hint": "Brief means short summary output. It shows address and status columns. What two facts fit a short summary?",
+   "simple": "Show ip interface brief displays IP addresses. It also displays Layer 1 statuses. Status shows if interfaces are up or down. It gives a quick interface summary.",
+   "trap": "MAC addresses need show interfaces. Next-hop addresses are in the routing table. Speed and duplex need more detailed commands."
+  },
+  "154v0": {
+   "hint": "The page loads, but very slowly. You need delay at each step on the path. Which tool lists each router step?",
+   "simple": "Tracert maps the path to the web server. It measures delay at each router step. This helps locate where delay happens. Administrator privileges may be needed on Windows.",
+   "trap": "Ping tests reachability and total delay. It does not show each step. Nslookup checks DNS name answers."
+  },
+  "155v0": {
+   "hint": "Routers reduce one counter by one. The counter stops packets looping forever. A loop means going in circles.",
+   "simple": "Routers decrement the Time-to-Live field by one. Decrement means make the number smaller. At zero, the router drops the packet. It sends an ICMP Time Exceeded message back.",
+   "trap": "Header Length does not count down. Fragment Offset is about packet pieces. Only TTL counts down at routers."
+  },
+  "156v0": {
+   "hint": "Fibre uses light, not electricity. Think about cost and special skills. Also think about interference from electricity.",
+   "simple": "Fibre needs different termination and splicing expertise. Termination means fitting ends to cables. Splicing means joining fibre pieces. Fibre gives higher capacity but costs more than copper.",
+   "trap": "Fibre does not suffer EMI or RFI like copper. EMI and RFI are electrical interference. Fibre also needs careful handling."
+  },
+  "157v0": {
+   "hint": "Look at the first numbers of each address. Special ranges have special jobs. One tests itself, and one is link-local.",
+   "simple": "127.0.0.1 is loopback for testing the local host. 169.254.1.5 is link-local when DHCP fails. 198.133.219.2 is a public address. 240.2.6.255 is in the reserved experimental range.",
+   "trap": "Do not call 169.254 addresses public addresses. They are only for the local link. Loopback never leaves the host."
+  },
+  "158v0": {
+   "hint": "Tracert uses a counter in each packet. Routers reduce that counter by one. When does a router stop forwarding?",
+   "simple": "A router stops forwarding when TTL reaches zero. TTL means Time-to-Live. The router drops the packet at zero. It sends an ICMP Time Exceeded message back.",
+   "trap": "The router sends Time Exceeded, not receives it. RTT is round-trip time, not a counter. Echo Reply comes from the final host."
+  },
+  "159v0": {
+   "hint": "The bad program spreads by itself. It uses network traffic and slows access. Which malware copies itself across networks?",
+   "simple": "A worm may have been introduced. A worm copies itself across networks. This extra traffic can slow network access. It does not need a user to spread each copy.",
+   "trap": "Phishing tricks people for information. Spam is unwanted messages. A virus usually needs a host file or program."
+  },
+  "83v0": {
+   "hint": "Think only about one local network. A frame is one small piece of data. Which job moves frames on that local network?",
+   "simple": "The data link layer moves frames on one local network. A frame is a small piece of data. The media is the cable or radio path. This layer does not plan the full long trip.",
+   "trap": "End-to-end delivery is a higher-layer job. Formatting data for people is also a higher-layer job."
+  },
+  "84v0": {
+   "hint": "Think about a receiver with too much data. TCP is a careful way to send data. How can the receiver ask for less speed?",
+   "simple": "The TCP sliding window controls sending speed. The receiver can make the window smaller. A smaller window means the sender sends less data. This stops the receiver from getting too much data.",
+   "trap": "Numbering pieces helps put them in order. That is not the window job. A special end signal closes the talk."
+  },
+  "85v0": {
+   "hint": "The name gives a clue: it secretly monitors the user. What information does it collect?",
+   "simple": "Spyware is malicious software on a user device. It secretly collects information about the user. For example, it can watch web pages and passwords. The user often does not know it is there.",
+   "trap": "A firewall filters traffic at the network edge. A firewall is a guard for network traffic. Spyware lives on the device and watches the user."
+  },
+  "86v0": {
+   "hint": "FCS is a check value in a frame. A frame is a small piece of data. Which method waits for the full frame first?",
+   "simple": "Store-and-forward switching waits for the full frame. It then checks the FCS value. FCS means a value that checks for damage. Bad frames are dropped and not sent on.",
+   "trap": "Cut-through switching starts sending very early. It does not wait to check for damage. Speed is its main benefit."
+  },
+  "87v0": {
+   "hint": "Link-local means local link only. A link is one local connection. Remember the special IPv6 start for local links.",
+   "simple": "IPv6 link-local addresses use FE80::/10. These addresses work only on the local link. Every IPv6 interface normally has one. An interface is a network connection point.",
+   "trap": "FF00::/8 is for multicast, not one interface. Multicast means one message for a group. FEC0::/10 is old and not used now."
+  },
+  "88v0": {
+   "hint": "Look at the letters in the name. The name has words about files. What does a client do with files?",
+   "simple": "FTP lets a client move files with a server. A client asks for a service. A server gives a service. Users can upload files and download files.",
+   "trap": "Web page rules are for HTTP or HTTPS. Chat is a different service. FTP is only about file transfer."
+  },
+  "89v0": {
+   "hint": "The address uses a name, not numbers. The web server is far away. What two things help find and reach it?",
+   "simple": "The host needs a DNS server and a default gateway. DNS changes a name into an IP address. The gateway is the router address used for traffic leaving the local network. The name gives the address, and the gateway sends it out.",
+   "trap": "The host does not need to be a web server. Its MAC address is already on its network card. A MAC address is the card hardware address."
+  },
+  "90v0": {
+   "hint": "NAT changes private addresses to public addresses. Private means inside only. Think of one good result and one bad result.",
+   "simple": "NAT lets many private hosts share few public addresses. This slows the end of free IPv4 addresses. But NAT hides the real inside address. Some apps need direct end-to-end contact and can break.",
+   "trap": "NAT does not add login safety. It also does not make packets faster. A packet is a small piece of data."
+  },
+  "91v0": {
+   "hint": "Use the EUI-64 steps in order. First change one bit in the first byte. Then put FFFE in the middle.",
+   "simple": "Start with 1C-6F-65-C2-BD-F8. Change the seventh bit, so 1C becomes 1E. Put FFFE in the middle. The result is 1E6F:65FF:FEC2:BDF8.",
+   "trap": "Do not change the wrong bit. Only the seventh bit changes. The FFFE part goes in the exact middle."
+  },
+  "92v0": {
+   "hint": "Look at the exhibit and find PC2. ARP asks, who has this IP address? Who owns that IP address?",
+   "simple": "PC1 sends an ARP request to all local devices. PC2 owns the IP address in the request. So PC2 replies with its own MAC address. A MAC address is a network card address.",
+   "trap": "The switch does not answer for PC2. The router also does not answer here. PC1 and PC2 are on the same network."
+  },
+  "93v0": {
+   "hint": "This is an old service before DHCP. Think of a computer with no disk. What must it learn at start?",
+   "simple": "BOOTP helps a diskless computer start. Diskless means it has no local disk. It learns its IP address from the network. It also finds a server with start files.",
+   "trap": "File transfer is FTP, not BOOTP. Web page rules are HTTP. BOOTP is about starting a computer."
+  },
+  "94v0": {
+   "hint": "Think of malicious software on a user device. It watches the user in secret. What information does it collect?",
+   "simple": "Adware is software on a user device. In this course, it collects information about the user. It can show unwanted adverts too. It often works without clear user permission.",
+   "trap": "A traffic filter is a firewall job. Stolen login use is identity theft. Adware is software on the device."
+  },
+  "95v0": {
+   "hint": "Too many errors means speed is not safe. The switch must check full frames. Which slower method checks errors?",
+   "simple": "The switch changes back to store-and-forward switching. This method waits for the full frame. It checks the frame for errors. Bad frames are dropped.",
+   "trap": "Fast-forward and fragment-free are cut-through types. They send before a full error check. Too many errors need full checking."
+  },
+  "96v0": {
+   "hint": "Separate network model from application. A network model is the sharing plan. Ask if one special server must exist.",
+   "simple": "In a peer-to-peer network, no dedicated server is required. Dedicated means used for only one job. Devices can be client or server per request. A client asks, and a server answers.",
+   "trap": "A user interface belongs to the application. A background service also belongs to the application. Those are not the network model."
+  },
+  "97v0": {
+   "hint": "MAC is the lower part of Layer 2. Think of making frames and using the cable. A frame is a small piece of data.",
+   "simple": "The MAC sublayer does data encapsulation and media access. Encapsulation means putting data inside a frame. Media access means controlling use of cable or radio. It decides how the card sends and receives.",
+   "trap": "Logical addressing means IP addressing. That is Layer 3, not MAC. Error detection is part of encapsulation here."
+  },
+  "98v0": {
+   "hint": "Look at Vlan1 in the exhibit. Also look for up and up ports. Up and up means the link works.",
+   "simple": "Vlan1 is the default SVI on the switch. An SVI is a virtual switch interface. With an IP address, you can manage it remotely. One physical port is up, so one device is connected.",
+   "trap": "This output does not show passwords. It also does not prove two devices are connected. Count only ports that are up and up."
+  },
+  "99v0": {
+   "hint": "Match by job, not by field name. Ask what each field does. One field points, one checks, one names the type.",
+   "simple": "The address field directs the frame to its destination. The FCS field checks for damage in transfer. The type field tells LLC the Layer 3 protocol. The start field marks the beginning of the frame.",
+   "trap": "Do not mix the type field with the address field. Type says what is inside. Address says where it goes."
+  }
+ }
+}
